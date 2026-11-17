@@ -1,40 +1,52 @@
 import time
 from datetime import datetime, timezone
 
+# Study: Reuse the client and database objects created by clients.py for provider requests and persistence.
 from agapai_api.clients import client, db, mongo_connected
 from agapai_api.config import DEFAULT_GRAPH_MEMBER_LIMIT, GRAPH_PAGE_LIMIT, SEARCH_POSTS_PAGE_LIMIT
 from agapai_api.corpus import get_multilingual_disaster_terms
 from agapai_api.geography import PSGC_CEBU_CITIES_MUNICIPALITIES, format_location_name, get_cebu_location_search_terms
 
+# Study: Read fields from either dictionaries or SDK objects using the same retrieval code.
 def get_attr(obj, name, default=None):
     if isinstance(obj, dict):
         return obj.get(name, default)
     return getattr(obj, name, default)
 
 
+# Study: Fetch available pages for one query within its date window and per-query result cap.
 def search_bluesky_posts(search_term, max_posts, since=None, until=None):
     from agapai_api.retrieval import logger
     logger.debug("[RETRIEVAL_TRACE] SEARCH_QUERY query=%r since=%s until=%s", search_term, since, until)
+    # Study: Accumulate result pages for this query before returning candidates to retrieval.py.
     posts = []
     cursor = None
+    # Study: Fetch further pages until the result cap or the available result stream ends.
     while True:
+        # Study: Treat a negative or missing cap as unlimited and otherwise calculate the remaining allowance.
         remaining = None if max_posts is None or max_posts < 0 else max_posts - len(posts)
         if remaining is not None and remaining <= 0:
             break
 
         try:
+            # Study: Prepare one request using the query and search page size from config.py.
             params = {
                 "q": search_term,
                 "limit": SEARCH_POSTS_PAGE_LIMIT if remaining is None else min(SEARCH_POSTS_PAGE_LIMIT, remaining),
             }
+            # Study: Include the lower date bound supplied by the retrieval pass.
             if since:
                 params["since"] = since
+            # Study: Include the upper date bound supplied by the retrieval pass.
             if until:
                 params["until"] = until
+            # Study: Send the continuation cursor to retrieve the next page.
             if cursor:
                 params["cursor"] = cursor
 
+            # Study: Send the actual search request through the shared client from clients.py.
             response = client.app.bsky.feed.search_posts(params=params)
+        # Study: Raise a query failure for the main collection loops to log before trying another query.
         except Exception as search_err:
             error_message = repr(search_err)
             logger.warning("[RETRIEVAL_TRACE] ERROR stage=SEARCH_QUERY query=%r error=%s",
@@ -43,23 +55,28 @@ def search_bluesky_posts(search_term, max_posts, since=None, until=None):
                 f"Bluesky search failed for term '{search_term}': {error_message}"
             ) from search_err
 
+        # Study: Read the returned page and stop if it contains no posts.
         page_posts = get_attr(response, 'posts', []) or []
         if not page_posts:
             break
 
+        # Study: Append the page and read the next cursor to decide whether pagination can continue.
         posts.extend(page_posts)
         cursor = get_attr(response, 'cursor')
         if not cursor:
             break
 
     logger.debug("[RETRIEVAL_TRACE] SEARCH_RESULTS query=%r candidates_returned=%d", search_term, len(posts))
+    # Study: Return candidates that still need duplicate, keyword, location, and semantic checks.
     return posts
 
 
+# Study: Format ISO dates or datetimes as UTC search bounds while treating naive inputs as UTC.
 def format_bluesky_date_bound(value, end_of_day=False):
     """Formats a date/datetime value into the ISO 8601 string Bluesky's search API expects for since/until."""
     parsed = value if isinstance(value, datetime) else datetime.fromisoformat(str(value))
 
+    # Study: Apply UTC and optional end-of-day handling only to inputs without a timezone.
     if parsed.tzinfo is None:
         if end_of_day:
             parsed = parsed.replace(hour=23, minute=59, second=59, microsecond=999000)
@@ -68,18 +85,21 @@ def format_bluesky_date_bound(value, end_of_day=False):
     return parsed.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
+# Study: Find the newest saved creation timestamp for incremental collection.
 def get_latest_saved_post_created_at(collection):
 
     latest = collection.find_one(sort=[("created_at", -1)])
     return latest.get("created_at") if latest else None
 
 
+# Study: Use the latest saved timestamp instead of the requested start when one exists without clamping the interval.
 def resolve_incremental_since(collection, fallback_since):
 
     latest_created_at = get_latest_saved_post_created_at(collection)
     return latest_created_at if latest_created_at else fallback_since
 
 
+# Study: Read a reply parent URI for storage without fetching parent text in the main two-pass flow.
 def get_reply_parent_uri(post_view):
     """Extracts reply.parent.uri from a post's record, if this post is a reply."""
     record = get_attr(post_view, "record")
@@ -114,6 +134,7 @@ def resolve_parent_post_texts(parent_uris):
     return resolved
 
 
+# Study: Provide a separate location-search helper that deduplicates results without the main eligibility evaluator.
 def search_cebu_location_posts(start_date, end_date, max_posts=-1, location_terms=None):
 
     since_value = format_bluesky_date_bound(start_date)
@@ -133,6 +154,7 @@ def search_cebu_location_posts(start_date, end_date, max_posts=-1, location_term
     return list(posts_by_uri.values())
 
 
+# Study: Build alternative location-plus-Cebu-plus-disaster queries outside the main two-pass endpoint.
 def build_dialect_aware_cebu_queries(location_names=None, multilingual_terms=None, max_queries=None):
 
     location_names = location_names if location_names is not None else sorted(PSGC_CEBU_CITIES_MUNICIPALITIES)
@@ -151,6 +173,7 @@ def build_dialect_aware_cebu_queries(location_names=None, multilingual_terms=Non
     return queries
 
 
+# Study: Run an alternative helper sharing the evaluator but saving accepted posts to raw_posts and posts.
 def fetch_and_persist_dialect_aware_cebu_posts(start_date, end_date, max_posts=-1, queries=None):
 
     since_value = format_bluesky_date_bound(start_date)
@@ -220,8 +243,10 @@ def fetch_and_persist_dialect_aware_cebu_posts(start_date, end_date, max_posts=-
         return accepted_posts
 
 
+# Study: Retry rate-limited context calls with increasing delays while re-raising other failures.
 def _call_with_rate_limit_retry(fn, *args, max_retries=3, base_delay_seconds=2, **kwargs):
 
+    # Study: Retry only rate-limit errors until the configured attempt count is exhausted.
     for attempt in range(max_retries):
         try:
             return fn(*args, **kwargs)
@@ -229,37 +254,46 @@ def _call_with_rate_limit_retry(fn, *args, max_retries=3, base_delay_seconds=2, 
             is_rate_limited = "RateLimit" in repr(call_error) or "429" in repr(call_error)
             if not is_rate_limited or attempt == max_retries - 1:
                 raise
+            # Study: Wait exponentially longer before each additional rate-limit retry.
             time.sleep(base_delay_seconds * (2 ** attempt))
 
 
+# Study: Fetch a profile description for retrieval.py to check supporting Cebu context.
 def get_author_bio_text(actor):
 
+    # Study: Return empty context when no author identifier is available.
     if not actor:
         return ""
     try:
+        # Study: Fetch the profile with rate-limit retries before reading its description.
         profile = _call_with_rate_limit_retry(
             client.app.bsky.actor.get_profile, params={"actor": actor}
         )
+    # Study: Return empty text on profile failure so unavailable context does not count as Cebu evidence.
     except Exception as profile_error:
         from agapai_api.retrieval import logger
         logger.warning("[RETRIEVAL_TRACE] ERROR stage=AUTHOR_BIO error=%s", type(profile_error).__name__)
         return ""
     return get_attr(profile, "description", "") or ""
 
+# Study: Fetch one author-feed page and return eligible original texts for the context cascade.
 def get_recent_post_texts(actor, limit=5):
 
     if not actor:
         return []
     try:
+        # Study: Request one feed page rather than paging until five original texts are obtained.
         feed_response = _call_with_rate_limit_retry(
             client.app.bsky.feed.get_author_feed, params={"actor": actor, "limit": limit}
         )
+    # Study: Return no recent evidence when the feed request fails.
     except Exception as feed_error:
         from agapai_api.retrieval import logger
         logger.warning("[RETRIEVAL_TRACE] ERROR stage=AUTHOR_RECENT_POSTS error=%s", type(feed_error).__name__)
         return []
 
     texts = []
+    # Study: Inspect feed items and skip repost entries or posts attributed to another actor.
     for item in get_attr(feed_response, "feed", []) or []:
         post = get_attr(item, "post")
         author = get_attr(post, "author") if post else None
@@ -269,6 +303,7 @@ def get_recent_post_texts(actor, limit=5):
             continue
         record = get_attr(post, "record") if post else None
         text = get_attr(record, "text", "") if record else ""
+        # Study: Keep nonempty eligible texts for the geographic context check.
         if text:
             texts.append(text)
     return texts

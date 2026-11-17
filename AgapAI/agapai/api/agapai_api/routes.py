@@ -113,7 +113,9 @@ def parse_bluesky_datetime(value):
     return parsed.astimezone(timezone.utc)
 
 
+# Study: Parse supported date formats into UTC so request dates can be validated.
 def parse_date_filter(value, end_of_day=False):
+    # Study: List accepted alternative date formats.
     supported_formats = (
         "%Y-%m-%d",
         "%m/%d/%Y",
@@ -124,8 +126,10 @@ def parse_date_filter(value, end_of_day=False):
     cleaned_value = value.strip()
     parsed = None
 
+    # Study: Try ISO parsing before checking the alternative formats.
     try:
         parsed = datetime.fromisoformat(cleaned_value)
+    # Study: Try alternative formats if ISO parsing fails.
     except ValueError:
         for date_format in supported_formats:
             try:
@@ -134,16 +138,19 @@ def parse_date_filter(value, end_of_day=False):
             except ValueError:
                 continue
 
+    # Study: Reject a date when none of the supported formats could parse it.
     if parsed is None:
         raise HTTPException(
             status_code=422,
             detail="Invalid date format. Use YYYY-MM-DD, MM/DD/YYYY, or Month DD YYYY.",
         )
 
+    # Study: Treat naive dates as UTC and optionally set the end of the day.
     if parsed.tzinfo is None:
         if end_of_day:
             parsed = parsed.replace(hour=23, minute=59, second=59, microsecond=999000)
         parsed = parsed.replace(tzinfo=timezone.utc)
+    # Study: Return the UTC datetime used for validating the date interval.
     return parsed.astimezone(timezone.utc)
 
 
@@ -730,6 +737,7 @@ def get_disaster_posts(
         )
 
 
+# Study: Receive the retrieval request, run both discovery passes in order, and return their summaries.
 @router.get("/ingest/cebu-posts")
 def ingest_cebu_posts(
     start_date: str,
@@ -739,23 +747,28 @@ def ingest_cebu_posts(
 ):
 
     try:
+        # Study: Stop if the connection supplied by clients.py is unavailable.
         if not mongo_connected or db is None:
             raise HTTPException(
                 status_code=503,
                 detail="MongoDB is not connected. Start MongoDB on localhost:27017 and restart the API.",
             )
 
+        # Study: Parse dates for validation while passing the original arguments to retrieval.py below.
         since_dt_utc = parse_date_filter(start_date)
         until_dt_utc = parse_date_filter(end_date, end_of_day=True)
+        # Study: Reject a start date later than the end date.
         if since_dt_utc > until_dt_utc:
             raise HTTPException(
                 status_code=422,
                 detail="start_date must be earlier than or equal to end_date.",
             )
 
+        # Study: Ask clients.py to log in when the shared session is unauthenticated.
         if not is_bluesky_authenticated():
             authenticate_bluesky()
 
+        # Study: Stop if the authentication attempt did not establish a Bluesky session.
         if not is_bluesky_authenticated():
             raise HTTPException(
                 status_code=503,
@@ -765,16 +778,20 @@ def ingest_cebu_posts(
                 ),
             )
 
+        # Study: Ask geography.py to prepare Cebu location queries with the requested barangay option.
         location_terms = get_cebu_location_search_terms(include_barangays=include_barangays)
 
+        # Study: Run the location-query pass in retrieval.py and wait for its summary.
         anchored_result = retrieve_and_filter_cebu_disaster_posts(
             start_date, end_date, max_posts=max_posts, location_terms=location_terms
         )
 
+        # Study: Run the disaster-query pass in retrieval.py after the first pass finishes.
         cascade_result = retrieve_and_cascade_filter_disaster_posts(
             start_date, end_date, max_posts=max_posts, include_barangays=include_barangays
         )
 
+        # Study: Combine both pass counters and return their individual summaries.
         return {
             "status": "success",
             "source": "bluesky_dual_condition_filter_plus_cascade",
@@ -789,8 +806,10 @@ def ingest_cebu_posts(
             "anchored_search": anchored_result,
             "cascade_search": cascade_result,
         }
+    # Study: Preserve deliberate HTTP errors for invalid inputs or unavailable services.
     except HTTPException:
         raise
+    # Study: Convert other unhandled failures into a retrieval error response.
     except Exception as e:
         raise HTTPException(
             status_code=400, detail=f"API Processing Error Trace: {str(e)}"
