@@ -1,0 +1,15 @@
+2026-11-25 14:33:31,818 [SNA] run=0c000dc72e INFO Log file: C:\AgapAII\AgapAI_Thesis2026-2027\AgapAI\agapai\api\logs\sna\sna_queue_20261125_143331_815924_0c000dc72e.log
+2026-11-25 14:33:31,819 [SNA] run=0c000dc72e INFO START queue {"start": null, "end": null, "author": null}
+2026-11-25 14:33:31,824 [SNA] run=0c000dc72e INFO [SNA QUEUE] total=0 checked=0 role_victim=0 intent_need=0 needs=0 final=0
+2026-11-25 14:33:31,824 [SNA] run=0c000dc72e INFO RESULT
+{
+  "counts": {
+    "total_posts": 0,
+    "checked": 0,
+    "role_victims": 0,
+    "intent_needs": 0,
+    "needs_found": 0,
+    "final_incidents": 0
+  }
+}
+2026-11-25 14:33:31,828 [SNA] run=0c000dc72e INFO END queue elapsed_seconds=0.014

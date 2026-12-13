@@ -51,16 +51,17 @@ def is_outgoing_aid_post(text):
     _label, score = classify_with_threshold(text, [OUTGOING_AID_HYPOTHESIS], 0.0)
     return score >= OUTGOING_AID_THRESHOLD
 
-
+#dawaton ang text sa routes.py nga endpoint
 def evaluate_post(raw_text, parent_text=None):
     if not raw_text or not raw_text.strip():
+        #return na if empty or whitespace lang ang text
         return {
             "is_disaster": False,
             "disaster_type": "none",
             "disaster_type_confidence": 0.0,
             "extracted_locations": [],
         }
-
+    #ex "CEBU CITY - baha diri tungod sa kusog nga uwan" 
     raw_text = strip_dateline(raw_text)
 
     if is_confidently_foreign_language(raw_text):

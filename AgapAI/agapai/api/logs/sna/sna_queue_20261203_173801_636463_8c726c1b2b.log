@@ -1,0 +1,160 @@
+2026-12-03 17:38:01,638 [SNA] run=8c726c1b2b INFO Log file: C:\AgapAII\AgapAI_Thesis2026-2027\AgapAI\agapai\api\logs\sna\sna_queue_20261203_173801_636463_8c726c1b2b.log
+2026-12-03 17:38:01,638 [SNA] run=8c726c1b2b INFO START queue {"start": null, "end": null, "author": null}
+2026-12-03 17:38:01,646 [SNA] run=8c726c1b2b INFO [SNA QUEUE] khearin24.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,647 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,648 [SNA] run=8c726c1b2b INFO [SNA QUEUE] khearin24.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,648 [SNA] run=8c726c1b2b INFO [SNA QUEUE] earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,649 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,650 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,650 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,650 [SNA] run=8c726c1b2b INFO [SNA QUEUE] vicsnatesting.bsky.social role=Victim intent=need needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,651 [SNA] run=8c726c1b2b INFO [SNA QUEUE] vicsnatesting.bsky.social role=Victim intent=need needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,651 [SNA] run=8c726c1b2b INFO [SNA QUEUE] killbaitphi.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,651 [SNA] run=8c726c1b2b INFO [SNA QUEUE] themanilatimes.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,652 [SNA] run=8c726c1b2b INFO [SNA QUEUE] killbaitphi.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,652 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,653 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,653 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,654 [SNA] run=8c726c1b2b INFO [SNA QUEUE] icyrizz.bsky.social role=None intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,654 [SNA] run=8c726c1b2b INFO [SNA QUEUE] icyrizz.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,654 [SNA] run=8c726c1b2b INFO [SNA QUEUE] yzaaa08.bsky.social role=Volunteer intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,655 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,656 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,656 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,656 [SNA] run=8c726c1b2b INFO [SNA QUEUE] thepeoplesadvertiser.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,657 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,657 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,658 [SNA] run=8c726c1b2b INFO [SNA QUEUE] netasgardusa.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,659 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=Victim intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,659 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,660 [SNA] run=8c726c1b2b INFO [SNA QUEUE] netasgardusa.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,661 [SNA] run=8c726c1b2b INFO [SNA QUEUE] netasgardusa.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,661 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=Victim intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,662 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,662 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,662 [SNA] run=8c726c1b2b INFO [SNA QUEUE] icyrizz.bsky.social role=Victim intent=need needs=['clothing and bedding'] INCLUDED
+2026-12-03 17:38:01,662 [SNA] run=8c726c1b2b INFO [SNA QUEUE] vicsnatesting.bsky.social role=Victim intent=need needs=['clothing and bedding'] INCLUDED
+2026-12-03 17:38:01,663 [SNA] run=8c726c1b2b INFO [SNA QUEUE] volsnatesting.bsky.social role=Volunteer intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,663 [SNA] run=8c726c1b2b INFO [SNA QUEUE] vicsnatesting.bsky.social role=Victim intent=need needs=['clothing and bedding'] INCLUDED
+2026-12-03 17:38:01,663 [SNA] run=8c726c1b2b INFO [SNA QUEUE] khearin24.bsky.social role=Victim intent=need needs=['clothing and bedding'] INCLUDED
+2026-12-03 17:38:01,663 [SNA] run=8c726c1b2b INFO [SNA QUEUE] khearin24.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,663 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,664 [SNA] run=8c726c1b2b INFO [SNA QUEUE] khearin24.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,664 [SNA] run=8c726c1b2b INFO [SNA QUEUE] joserodribeiro.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,664 [SNA] run=8c726c1b2b INFO [SNA QUEUE] khearin24.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,665 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,665 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,665 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,665 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,666 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,666 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,666 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,666 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,667 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,667 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,667 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,667 [SNA] run=8c726c1b2b INFO [SNA QUEUE] minipeony.bsky.social role=Victim intent=need needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,667 [SNA] run=8c726c1b2b INFO [SNA QUEUE] minipeony.bsky.social role=Victim intent=need needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,668 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,668 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,668 [SNA] run=8c726c1b2b INFO [SNA QUEUE] netasgardusa.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,668 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mariacie.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,668 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,669 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,669 [SNA] run=8c726c1b2b INFO [SNA QUEUE] cnobkc2.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,669 [SNA] run=8c726c1b2b INFO [SNA QUEUE] snowwhitex.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,669 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,669 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,670 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mariacie.bsky.social role=Victim intent=need needs=['food'] INCLUDED
+2026-12-03 17:38:01,670 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mariacie.bsky.social role=Victim intent=need needs=['clothing and bedding'] INCLUDED
+2026-12-03 17:38:01,671 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,671 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,672 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,672 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,672 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['shelter'] INCLUDED
+2026-12-03 17:38:01,672 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,673 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,673 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,673 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,673 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,673 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,673 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,674 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,674 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['rescue', 'water'] INCLUDED
+2026-12-03 17:38:01,674 [SNA] run=8c726c1b2b INFO [SNA QUEUE] azmlle.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,675 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,675 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,677 [SNA] run=8c726c1b2b INFO [SNA QUEUE] vcuuut.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,677 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mariacie.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,678 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,678 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,679 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,679 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mariacie.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,679 [SNA] run=8c726c1b2b INFO [SNA QUEUE] icyrizz.bsky.social role=Victim intent=need needs=['food'] INCLUDED
+2026-12-03 17:38:01,687 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,734 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,750 [SNA] run=8c726c1b2b INFO [SNA QUEUE] themanilatimes.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,766 [SNA] run=8c726c1b2b INFO [SNA QUEUE] themanilatimes.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,798 [SNA] run=8c726c1b2b INFO [SNA QUEUE] itsangel001.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,814 [SNA] run=8c726c1b2b INFO [SNA QUEUE] minipeony.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,830 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,831 [SNA] run=8c726c1b2b INFO [SNA QUEUE] netasgardusa.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,831 [SNA] run=8c726c1b2b INFO [SNA QUEUE] yzaaa08.bsky.social role=Volunteer intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,832 [SNA] run=8c726c1b2b INFO [SNA QUEUE] quakercutiee.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,838 [SNA] run=8c726c1b2b INFO [SNA QUEUE] azmlle.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,838 [SNA] run=8c726c1b2b INFO [SNA QUEUE] azmlle.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,840 [SNA] run=8c726c1b2b INFO [SNA QUEUE] azmlle.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,840 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mlopez004.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,841 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mlopez004.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,841 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mlopez004.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,841 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mlopez004.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,842 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mlopez004.bsky.social role=Victim intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,842 [SNA] run=8c726c1b2b INFO [SNA QUEUE] itsangel001.bsky.social role=Victim intent=need needs=['water', 'rescue'] INCLUDED
+2026-12-03 17:38:01,843 [SNA] run=8c726c1b2b INFO [SNA QUEUE] itsangel001.bsky.social role=Victim intent=need needs=['clothing and bedding'] INCLUDED
+2026-12-03 17:38:01,843 [SNA] run=8c726c1b2b INFO [SNA QUEUE] itsangel001.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,844 [SNA] run=8c726c1b2b INFO [SNA QUEUE] itsangel001.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,845 [SNA] run=8c726c1b2b INFO [SNA QUEUE] itsangel001.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,846 [SNA] run=8c726c1b2b INFO [SNA QUEUE] cylette.bsky.social role=Victim intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,847 [SNA] run=8c726c1b2b INFO [SNA QUEUE] cylette.bsky.social role=Victim intent=need needs=['sanitation'] INCLUDED
+2026-12-03 17:38:01,848 [SNA] run=8c726c1b2b INFO [SNA QUEUE] cylette.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:01,848 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['medicines/medical care'] INCLUDED
+2026-12-03 17:38:01,849 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,850 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=need needs=['water'] INCLUDED
+2026-12-03 17:38:01,850 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,850 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,850 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,878 [SNA] run=8c726c1b2b INFO [SNA QUEUE] maryj002.bsky.social role=Victim intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,941 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,956 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:01,987 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,003 [SNA] run=8c726c1b2b INFO [SNA QUEUE] dmjumbo.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,035 [SNA] run=8c726c1b2b INFO [SNA QUEUE] dmjumbo.bsky.social role=Volunteer intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,052 [SNA] run=8c726c1b2b INFO [SNA QUEUE] dmjumbo.bsky.social role=Volunteer intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,082 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,083 [SNA] run=8c726c1b2b INFO [SNA QUEUE] rubycake0.bsky.social role=Victim intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,083 [SNA] run=8c726c1b2b INFO [SNA QUEUE] rubycake0.bsky.social role=Victim intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,084 [SNA] run=8c726c1b2b INFO [SNA QUEUE] rubycake0.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:02,084 [SNA] run=8c726c1b2b INFO [SNA QUEUE] vquinz.bsky.social role=Victim intent=need needs=['rescue', 'water'] INCLUDED
+2026-12-03 17:38:02,085 [SNA] run=8c726c1b2b INFO [SNA QUEUE] vquinz.bsky.social role=Victim intent=offer needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,085 [SNA] run=8c726c1b2b INFO [SNA QUEUE] philippines.earthquakes.live role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,086 [SNA] run=8c726c1b2b INFO [SNA QUEUE] ews.volcanoyt.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,087 [SNA] run=8c726c1b2b INFO [SNA QUEUE] vquinz.bsky.social role=Victim intent=need needs=['rescue'] INCLUDED
+2026-12-03 17:38:02,087 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,088 [SNA] run=8c726c1b2b INFO [SNA QUEUE] en-ph.pds.netasgard.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,089 [SNA] run=8c726c1b2b INFO [SNA QUEUE] mjcuizon26.bsky.social role=Victim intent=need needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,089 [SNA] run=8c726c1b2b INFO [SNA QUEUE] marytest.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,090 [SNA] run=8c726c1b2b INFO [SNA QUEUE] rankednews.bsky.social role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,091 [SNA] run=8c726c1b2b INFO [SNA QUEUE] newsanalysis.com role=None intent=none needs=[] EXCLUDED: not help-seeking
+2026-12-03 17:38:02,092 [SNA] run=8c726c1b2b INFO [SNA QUEUE] total=145 checked=145 role_victim=66 intent_need=53 needs=46 final=46
+2026-12-03 17:38:02,094 [SNA] run=8c726c1b2b INFO RESULT
+{
+  "counts": {
+    "total_posts": 145,
+    "checked": 145,
+    "role_victims": 66,
+    "intent_needs": 53,
+    "needs_found": 46,
+    "final_incidents": 46
+  }
+}
+2026-12-03 17:38:02,095 [SNA] run=8c726c1b2b INFO END queue elapsed_seconds=0.460

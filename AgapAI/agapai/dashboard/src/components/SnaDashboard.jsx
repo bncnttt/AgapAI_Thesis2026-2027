@@ -25,6 +25,7 @@ const pendingMatches = new Map();
 
 function calculateMatch(incident) {
   const key = incident._id;
+  ///reuse na ang completed graph if available
   if (graphCache[key]) return Promise.resolve(graphCache[key]);
   if (!pendingMatches.has(key)) {
     const request = fetch(`${API_BASE}/api/sna/graph/${encodeURIComponent(incident.author_did)}?post_id=${encodeURIComponent(key)}`)
@@ -38,7 +39,7 @@ function calculateMatch(incident) {
   }
   return pendingMatches.get(key);
 }
-
+//so mao ni ang ga basa sa storage sa mga available matches if wla sa storage gamiton ang in memory cache
 function restoreMatches() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(MATCH_STORAGE_KEY) || "{}");
@@ -55,6 +56,7 @@ function saveMatch(postId, graph) {
   try {
     const summaries = restoreMatches();
     const saved = Object.fromEntries(Object.entries(summaries).map(([id, result]) => (
+      // preparation sa pag save
       [id, { match: result.match || null }]
     )));
     sessionStorage.setItem(MATCH_STORAGE_KEY, JSON.stringify(saved));
@@ -64,11 +66,13 @@ function saveMatch(postId, graph) {
   return entry;
 }
 
+//mo dawat sa data
 export default function SnaDashboard({ posts, startDate = "", endDate = "", searchTerm }) {
   const [incidents, setIncidents] = useState([]);
   const [selectedVictim, setSelectedVictim] = useState(null);
   const [error, setError] = useState("");
   const [fallbackSearch, setFallbackSearch] = useState("");
+                                          //tawagon ang initialize para ibalik ang avaialble matches sa storage
   const [matchResults, setMatchResults] = useState(restoreMatches);
   const rememberGraph = useCallback((postId, graph) => {
     const entry = saveMatch(postId, graph);
@@ -112,22 +116,21 @@ export default function SnaDashboard({ posts, startDate = "", endDate = "", sear
     input.addEventListener("input", syncSearch);
     return () => input.removeEventListener("input", syncSearch);
   }, [searchTerm]);
-
+  //mo prepare sa incidents request
   useEffect(() => {
     const params = new URLSearchParams();
-    // Never send an invalid date interval to the SNA API. The Posts view can
-    // still contain the last successfully loaded incident set while a user is
-    // editing the date controls, so SNA falls back to its available queue.
     if (startDate && endDate && startDate <= endDate) {
       params.set("start", startDate);
       params.set("end", endDate);
     }
     const activeSearch = String(searchTerm ?? fallbackSearch).trim();
     if (activeSearch) params.set("author", activeSearch);
+    //mao nani ang mo padala sa request ngadto sa backend
     const query = params.toString();
     const incidentsUrl = `${API_BASE}/api/sna/incidents${query ? `?${query}` : ""}`;
     let cancelled = false;
     setError("");
+    //mao nani ang mo fetch gikan sa backend
     fetch(incidentsUrl)
       .then(async (response) => {
         const data = await response.json();
@@ -137,6 +140,7 @@ export default function SnaDashboard({ posts, startDate = "", endDate = "", sear
         }
         const loadedIds = Array.isArray(posts) ? new Set(posts.map((post) => String(post._id))) : null;
         if (!cancelled) setIncidents((data.incidents || [])
+
           .filter((incident) => !loadedIds || loadedIds.has(String(incident._id)))
           .sort((first, second) => (
             (URGENCY_ORDER[first.urgency_level || first.urgency] ?? 3)
@@ -155,7 +159,7 @@ export default function SnaDashboard({ posts, startDate = "", endDate = "", sear
 
   return (
     <main className="sna-dashboard">
-      <header className="sna-header"><div><p className="eyebrow">AgapAI / response coordination</p><h1>SNA Dispatch Console</h1><p>Item-matched volunteers, scored by social-bridge proximity to each victim.</p></div><span className="sna-sync-state">{`${incidents.length} victim incidents synced`}</span></header>
+      <header className="sna-header"><div><p className="eyebrow">AgapAI / response coordination</p><h1>SNA</h1><p>Item-matched volunteers, scored by social-bridge proximity to each victim.</p></div><span className="sna-sync-state">{`${incidents.length} victim incidents synced`}</span></header>
       <div className="sna-layout">
         <section className="sna-panel queue-panel full-width">
           <div className="panel-heading"><div><p className="eyebrow">Live queue</p><h2>Victim incidents</h2></div><strong>{incidents.length}</strong></div>
@@ -172,7 +176,7 @@ export default function SnaDashboard({ posts, startDate = "", endDate = "", sear
                     <th>Matched volunteer</th>
                     <th aria-label="Actions" />
                   </tr>
-                </thead>
+                </thead>  
                 <tbody>
                   {incidents.map((incident) => {
                     const urgency = incident.urgency_level || incident.urgency || "Low";
@@ -201,6 +205,7 @@ export default function SnaDashboard({ posts, startDate = "", endDate = "", sear
                             ) : "No eligible volunteer found"
                           ) : "Waiting to calculate..."}
                         </td>
+                        
                         <td>
                           <button
                             type="button"

@@ -1,0 +1,113 @@
+2026-11-27 15:51:38,090 [SNA] run=0625a381c6 INFO Log file: C:\AgapAII\AgapAI_Thesis2026-2027\AgapAI\agapai\api\logs\sna\sna_graph_20261127_155138_087103_0625a381c6.log
+2026-11-27 15:51:38,091 [SNA] run=0625a381c6 INFO START graph {"user_did": "did:plc:cwjvp47lgxbvmxt4l4cg6yzq", "hop": 1, "post_id": "at://did:plc:cwjvp47lgxbvmxt4l4cg6yzq/app.bsky.feed.post/3msb4cmqb6e2p"}
+2026-11-27 15:51:38,475 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=maryj002.bsky.social DID=did:plc:cwjvp47lgxbvmxt4l4cg6yzq stored followers=2 live followers=2 success=True stored following=6 live following=6 success=True persisted followers=2 following=6 mutuals=2
+2026-11-27 15:51:38,503 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:cwjvp47lgxbvmxt4l4cg6yzq: matched=1 modified=1 upserted=None
+2026-11-27 15:51:39,908 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=bsky.app DID=did:plc:z72i7hdynmk6r22z27h6tvur stored followers=500 live followers=500 success=True stored following=44 live following=44 success=True persisted followers=500 following=44 mutuals=0
+2026-11-27 15:51:39,911 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:z72i7hdynmk6r22z27h6tvur: matched=1 modified=1 upserted=None
+2026-11-27 15:51:40,276 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=mariacie.bsky.social DID=did:plc:fg46udt5qaflnix2oujf2biu stored followers=2 live followers=2 success=True stored following=6 live following=6 success=True persisted followers=2 following=6 mutuals=1
+2026-11-27 15:51:40,279 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:fg46udt5qaflnix2oujf2biu: matched=1 modified=1 upserted=None
+2026-11-27 15:51:40,659 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=cylette.bsky.social DID=did:plc:3742jgxmnhyxhzijwz3ysm4e stored followers=1 live followers=1 success=True stored following=4 live following=4 success=True persisted followers=1 following=4 mutuals=1
+2026-11-27 15:51:40,662 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:3742jgxmnhyxhzijwz3ysm4e: matched=1 modified=1 upserted=None
+2026-11-27 15:51:41,034 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=mlopez004.bsky.social DID=did:plc:trarvw4gbugibtkusoolsufj stored followers=2 live followers=2 success=True stored following=1 live following=1 success=True persisted followers=2 following=1 mutuals=0
+2026-11-27 15:51:41,038 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:trarvw4gbugibtkusoolsufj: matched=1 modified=1 upserted=None
+2026-11-27 15:51:41,402 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=marytest.bsky.social DID=did:plc:cnrneoabiu2m7so4f5f4cli7 stored followers=1 live followers=1 success=True stored following=1 live following=1 success=True persisted followers=1 following=1 mutuals=0
+2026-11-27 15:51:41,405 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:cnrneoabiu2m7so4f5f4cli7: matched=1 modified=1 upserted=None
+2026-11-27 15:51:41,760 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=digitalluv.bsky.social DID=did:plc:5nobzqb7agfswme7xj7z7g5n stored followers=4 live followers=4 success=True stored following=12 live following=12 success=True persisted followers=4 following=12 mutuals=3
+2026-11-27 15:51:41,763 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:5nobzqb7agfswme7xj7z7g5n: matched=1 modified=1 upserted=None
+2026-11-27 15:51:44,535 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=molly.wiki DID=did:plc:exrxvyu6bpoym6mbnctke5tn stored followers=500 live followers=500 success=True stored following=500 live following=500 success=True persisted followers=500 following=500 mutuals=1
+2026-11-27 15:51:44,539 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:exrxvyu6bpoym6mbnctke5tn: matched=1 modified=1 upserted=None
+2026-11-27 15:51:45,160 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=aquoxisreviews.bsky.social DID=did:plc:zk2l4z7vn7etrzl24ozfzo24 stored followers=104 live followers=104 success=True stored following=4 live following=4 success=True persisted followers=104 following=4 mutuals=0
+2026-11-27 15:51:45,163 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:zk2l4z7vn7etrzl24ozfzo24: matched=1 modified=1 upserted=None
+2026-11-27 15:51:45,524 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=liljon7.bsky.social DID=did:plc:nmzq6325a2vwfyplx4rl3ayy stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:45,528 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:nmzq6325a2vwfyplx4rl3ayy: matched=1 modified=1 upserted=None
+2026-11-27 15:51:45,888 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=sss888-02.bsky.social DID=did:plc:ishsvu5i22eiwcszk3hxchau stored followers=0 live followers=0 success=True stored following=2 live following=2 success=True persisted followers=0 following=2 mutuals=0
+2026-11-27 15:51:45,891 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:ishsvu5i22eiwcszk3hxchau: matched=1 modified=1 upserted=None
+2026-11-27 15:51:46,268 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=abrahamamam.bsky.social DID=did:plc:nkpqncdnl7doeip5fvc2to6e stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:46,271 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:nkpqncdnl7doeip5fvc2to6e: matched=1 modified=1 upserted=None
+2026-11-27 15:51:46,641 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=laserthewolf.bsky.social DID=did:plc:d2sxvxtrrhyttntvpxakckfp stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:46,644 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:d2sxvxtrrhyttntvpxakckfp: matched=1 modified=1 upserted=None
+2026-11-27 15:51:49,450 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=rose.bsky.team DID=did:plc:qjeavhlw222ppsre4rscd3n2 stored followers=500 live followers=500 success=True stored following=500 live following=500 success=True persisted followers=500 following=500 mutuals=4
+2026-11-27 15:51:49,453 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:qjeavhlw222ppsre4rscd3n2: matched=1 modified=1 upserted=None
+2026-11-27 15:51:49,816 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=wisetoy3697.bsky.social DID=did:plc:cueohv4yfnjzb4bo5nwzmcxq stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:49,819 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:cueohv4yfnjzb4bo5nwzmcxq: matched=1 modified=1 upserted=None
+2026-11-27 15:51:50,179 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=qwerty99947373.bsky.social DID=did:plc:voylziuf4yuc55fqumx5jqq2 stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:50,182 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:voylziuf4yuc55fqumx5jqq2: matched=1 modified=1 upserted=None
+2026-11-27 15:51:50,543 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=mubra04.bsky.social DID=did:plc:f2fkil5raucirno3ipvhk6tn stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:50,546 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:f2fkil5raucirno3ipvhk6tn: matched=1 modified=1 upserted=None
+2026-11-27 15:51:50,912 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=nicklasnor.bsky.social DID=did:plc:75dzbpw7nvaplnetlpuovsd5 stored followers=0 live followers=0 success=True stored following=2 live following=2 success=True persisted followers=0 following=2 mutuals=0
+2026-11-27 15:51:50,915 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:75dzbpw7nvaplnetlpuovsd5: matched=1 modified=1 upserted=None
+2026-11-27 15:51:51,297 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=haoyxy.bsky.social DID=did:plc:2j44kcndpvmhlovqlrpx2zjx stored followers=0 live followers=0 success=True stored following=2 live following=2 success=True persisted followers=0 following=2 mutuals=0
+2026-11-27 15:51:51,300 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:2j44kcndpvmhlovqlrpx2zjx: matched=1 modified=1 upserted=None
+2026-11-27 15:51:51,664 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=767676-00.bsky.social DID=did:plc:zic3ezeca7moesma2wvhvbr3 stored followers=2 live followers=2 success=True stored following=1 live following=1 success=True persisted followers=2 following=1 mutuals=0
+2026-11-27 15:51:51,667 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:zic3ezeca7moesma2wvhvbr3: matched=1 modified=1 upserted=None
+2026-11-27 15:51:52,026 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=tiarapets.bsky.social DID=did:plc:hlukxfwpfuln4luhs3ri6clm stored followers=0 live followers=0 success=True stored following=11 live following=11 success=True persisted followers=0 following=11 mutuals=0
+2026-11-27 15:51:52,029 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:hlukxfwpfuln4luhs3ri6clm: matched=1 modified=1 upserted=None
+2026-11-27 15:51:52,402 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=ngobik.bsky.social DID=did:plc:pnj2qdsdbfbium5fkpy3gniq stored followers=0 live followers=0 success=True stored following=11 live following=11 success=True persisted followers=0 following=11 mutuals=0
+2026-11-27 15:51:52,405 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:pnj2qdsdbfbium5fkpy3gniq: matched=1 modified=1 upserted=None
+2026-11-27 15:51:52,762 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=iamsostrong.bsky.social DID=did:plc:urfszr2zgwjyrk2we3iroh7f stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:52,765 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:urfszr2zgwjyrk2we3iroh7f: matched=1 modified=1 upserted=None
+2026-11-27 15:51:53,126 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=savvanhchen.bsky.social DID=did:plc:exlezfputujt345cv3oyz2ng stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:53,129 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:exlezfputujt345cv3oyz2ng: matched=1 modified=1 upserted=None
+2026-11-27 15:51:53,508 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=mbella52.bsky.social DID=did:plc:m2wkungbydqf6z7assyjowwj stored followers=0 live followers=0 success=True stored following=5 live following=5 success=True persisted followers=0 following=5 mutuals=0
+2026-11-27 15:51:53,511 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:m2wkungbydqf6z7assyjowwj: matched=1 modified=1 upserted=None
+2026-11-27 15:51:53,871 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=vn39ceotonyha.bsky.social DID=did:plc:iyit76wytiqzwyt6gm3oulxo stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:53,876 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:iyit76wytiqzwyt6gm3oulxo: matched=1 modified=1 upserted=None
+2026-11-27 15:51:56,477 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=cpsc.gov DID=did:plc:wbmw5r5a2j7txv72ggne2uoe stored followers=500 live followers=500 success=True stored following=500 live following=500 success=True persisted followers=500 following=500 mutuals=0
+2026-11-27 15:51:56,481 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:wbmw5r5a2j7txv72ggne2uoe: matched=1 modified=1 upserted=None
+2026-11-27 15:51:57,051 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=yuuyook.bsky.social DID=did:plc:mwvlqlznk5sumbuhkf6s7dvm stored followers=91 live followers=91 success=True stored following=5 live following=5 success=True persisted followers=91 following=5 mutuals=4
+2026-11-27 15:51:57,054 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:mwvlqlznk5sumbuhkf6s7dvm: matched=1 modified=1 upserted=None
+2026-11-27 15:51:57,420 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=maultaschenheld.bsky.social DID=did:plc:evvwofzrcis4ho7ndvuhqrho stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:57,423 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:evvwofzrcis4ho7ndvuhqrho: matched=1 modified=1 upserted=None
+2026-11-27 15:51:57,768 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=hsu20170830.bsky.social DID=did:plc:bps3kv7ca7bvzc46q3vnwn7a stored followers=0 live followers=0 success=True stored following=2 live following=2 success=True persisted followers=0 following=2 mutuals=0
+2026-11-27 15:51:57,772 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:bps3kv7ca7bvzc46q3vnwn7a: matched=1 modified=1 upserted=None
+2026-11-27 15:51:58,127 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=queque-raven.bsky.social DID=did:plc:b35dyorztppk2yurqwxokyc2 stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:58,130 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:b35dyorztppk2yurqwxokyc2: matched=1 modified=1 upserted=None
+2026-11-27 15:51:58,488 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=idk1234heyy.bsky.social DID=did:plc:l7xba73nthamaqqcsxzjkybo stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:58,491 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:l7xba73nthamaqqcsxzjkybo: matched=1 modified=1 upserted=None
+2026-11-27 15:51:58,853 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=jhest05.bsky.social DID=did:plc:iatjae3s43z2xnbp4uqxzcyh stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:58,856 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:iatjae3s43z2xnbp4uqxzcyh: matched=1 modified=1 upserted=None
+2026-11-27 15:51:59,206 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=anon26-96.bsky.social DID=did:plc:g7dh6zldwnri6q5mzlphqwbe stored followers=0 live followers=0 success=True stored following=1 live following=1 success=True persisted followers=0 following=1 mutuals=0
+2026-11-27 15:51:59,209 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:g7dh6zldwnri6q5mzlphqwbe: matched=1 modified=1 upserted=None
+2026-11-27 15:51:59,569 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=ming355.bsky.social DID=did:plc:mezkxr5qfhvpozfsxudexjug stored followers=0 live followers=0 success=True stored following=8 live following=8 success=True persisted followers=0 following=8 mutuals=0
+2026-11-27 15:51:59,573 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:mezkxr5qfhvpozfsxudexjug: matched=1 modified=1 upserted=None
+2026-11-27 15:52:01,189 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=safety.bsky.app DID=did:plc:eon2iu7v3x2ukgxkqaf7e5np stored followers=500 live followers=500 success=True stored following=2 live following=2 success=True persisted followers=500 following=2 mutuals=0
+2026-11-27 15:52:01,192 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:eon2iu7v3x2ukgxkqaf7e5np: matched=1 modified=1 upserted=None
+2026-11-27 15:52:02,586 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=jp.bsky.app DID=did:plc:ry3hbexak5ytsum7aazhpkbv stored followers=500 live followers=500 success=True stored following=7 live following=7 success=True persisted followers=500 following=7 mutuals=0
+2026-11-27 15:52:02,590 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:ry3hbexak5ytsum7aazhpkbv: matched=1 modified=1 upserted=None
+2026-11-27 15:52:02,954 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=bbc7590.bsky.social DID=did:plc:kesr65gmzjptixw5ousdd5em stored followers=0 live followers=0 success=True stored following=2 live following=2 success=True persisted followers=0 following=2 mutuals=0
+2026-11-27 15:52:02,957 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:kesr65gmzjptixw5ousdd5em: matched=1 modified=1 upserted=None
+2026-11-27 15:52:03,319 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=raidentameemon538.bsky.social DID=did:plc:wvfzavix2ylka3pddkz75w4c stored followers=0 live followers=0 success=True stored following=2 live following=2 success=True persisted followers=0 following=2 mutuals=0
+2026-11-27 15:52:03,322 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:wvfzavix2ylka3pddkz75w4c: matched=1 modified=1 upserted=None
+2026-11-27 15:52:06,432 [SNA] run=0625a381c6 INFO [SNA SOCIAL] Actor=surf.social DID=did:plc:34isotrs7rzjd3czk44hnkxh stored followers=500 live followers=500 success=True stored following=460 live following=460 success=True persisted followers=500 following=460 mutuals=29
+2026-11-27 15:52:06,460 [SNA] run=0625a381c6 INFO [SNA SOCIAL] persisted did:plc:34isotrs7rzjd3czk44hnkxh: matched=1 modified=1 upserted=None
+2026-11-27 15:52:06,464 [SNA] run=0625a381c6 INFO [SNA] Build bounded NetworkX graph: 28.35s
+2026-11-27 15:52:06,468 [SNA] run=0625a381c6 INFO SNA debug: {'selected_victim': 'maryj002.bsky.social', 'post': 'Flood alert sa Subangdaku, Mandaue City karong 9:16 AM. Amping mo tanan.', 'semantic_role': 'Victim', 'extracted_needs': ['Water'], 'extracted_offers': [], 'followers_count': 2, 'following_count': 6, 'mutual_count': 2, 'graph_type': 'Graph', 'networkx_nodes': 5328, 'networkx_edges': 5740, 'root_neighbors': ['did:plc:3742jgxmnhyxhzijwz3ysm4e', 'did:plc:5nobzqb7agfswme7xj7z7g5n', 'did:plc:cnrneoabiu2m7so4f5f4cli7', 'did:plc:fg46udt5qaflnix2oujf2biu', 'did:plc:trarvw4gbugibtkusoolsufj', 'did:plc:z72i7hdynmk6r22z27h6tvur'], 'volunteer_candidates': 0, 'resource_compatible_candidates': [], 'candidates_by_hop': {'1': [], '2': [], '3': []}, 'selected_volunteer': None, 'selected_path': None, 'jaccard': None}
+2026-11-27 15:52:06,469 [SNA] run=0625a381c6 INFO [SNA] Selected-user request completed in 28.38s
+2026-11-27 15:52:06,492 [SNA] run=0625a381c6 INFO RESULT
+{
+  "target": {
+    "did": "did:plc:cwjvp47lgxbvmxt4l4cg6yzq",
+    "handle": "maryj002.bsky.social",
+    "role": "Victim",
+    "urgency_level": "Very High",
+    "needed_items": [
+      "Water"
+    ],
+    "offered_items": [],
+    "location": "Subangdaku",
+    "post_id": "at://did:plc:cwjvp47lgxbvmxt4l4cg6yzq/app.bsky.feed.post/3msb4cmqb6e2p",
+    "post_text": "Flood alert sa Subangdaku, Mandaue City karong 9:16 AM. Amping mo tanan."
+  },
+  "matches": [],
+  "jaccard": {
+    "formula": "|N(A) ∩ N(B)| / |N(A) ∪ N(B)|",
+    "algorithm": "NetworkX jaccard_coefficient on the undirected social graph",
+    "best_match": null
+  },
+  "graph_stats": {
+    "nodes": 5328,
+    "edges": 5740,
+    "max_supported_hops": 3
+  }
+}
+2026-11-27 15:52:06,493 [SNA] run=0625a381c6 INFO END graph elapsed_seconds=28.408

@@ -1,0 +1,74 @@
+# AgapAI classifier log (run) started 2026-12-03 17:46:12
+# CODE MAP  AT STARTUP (runs once): Classifier.__init__() -> MultiTaskXLMR
+# CODE MAP  FOR EVERY POST: predict() -> clean_text() -> tokenizer -> forward() -> select_topk_resources() -> final row
+# CODE MAP  CONNECTED TO THE SYSTEM: Dashboard -> /classifier/predict -> classify() / get_classifier() -> Classifier table
+17:46:12.290 [CLF API | classify() / get_classifier()] classify() called with 'Linog na-feel sa Poblacion Occidental, Consolacion karong 9:51 AM. kinahanglan n'
+17:46:12.290 [CLF MAP] ==== FOR EVERY POST ====
+17:46:12.307 [CLF STEP 1 | predict()] received 1 text(s)
+17:46:12.307 [CLF STEP 1 | predict()]   [0] 'Linog na-feel sa Poblacion Occidental, Consolacion karong 9:51 AM. kinahanglan namo ug medicines ug foods.'
+17:46:12.307 [CLF STEP 2 | clean_text()] cleaning (excel escapes -> ftfy=OFF, not installed -> strip)
+17:46:12.307 [CLF STEP 2 | clean_text()]   [0] changed = False
+17:46:12.307 [CLF STEP 2 | clean_text()]   [0] cleaned = 'Linog na-feel sa Poblacion Occidental, Consolacion karong 9:51 AM. kinahanglan namo ug medicines ug foods.'
+17:46:12.309 [CLF STEP 3 | tokenizer] tokenized. input_ids shape = (1, 33) (batch, padded_len)
+17:46:12.310 [CLF STEP 3 | tokenizer]   [0] 33 tokens kept (full length 33, max 256, truncated = False)
+17:46:12.310 [CLF STEP 3 | tokenizer]   [0] tokens = ['<s>', '▁Li', 'nog', '▁na', '-', 'fe', 'el', '▁sa', '▁Pobla', 'cion', '▁Occidental', ',', '▁Con', 'sola', 'cion', '▁karo', 'ng', '▁9', ':51', '▁AM', '.', '▁kina', 'hang', 'lan', '▁namo', '▁ug', '▁medicine', 's', '▁ug', '▁food', 's', '.', '</s>']
+17:46:12.358 [CLF STEP 4 | forward()] forward pass done (encoder -> cls+mean pooling -> heads). logits shapes:
+17:46:12.358 [CLF STEP 4 | forward()]   role: (1, 3)
+17:46:12.358 [CLF STEP 4 | forward()]   urgency: (1, 4)
+17:46:12.359 [CLF STEP 4 | forward()]   disaster: (1, 6)
+17:46:12.359 [CLF STEP 4 | forward()]   intent: (1, 3)
+17:46:12.359 [CLF STEP 4 | forward()]   extraction: (1, 8)
+17:46:12.359 [CLF STEP 4 | forward()]   resource_count: (1, 1)
+17:46:12.367 [CLF STEP 5 | forward()] [0] softmax per classification task (sorted, best first):
+17:46:12.368 [CLF STEP 5 | forward()]   role       -> Victim 0.977 | Volunteer 0.013 | General Info 0.010
+17:46:12.368 [CLF STEP 5 | forward()]   urgency    -> Very High 0.620 | Low 0.200 | High 0.143 | Medium 0.037
+17:46:12.368 [CLF STEP 5 | forward()]   disaster   -> landslide 0.343 | fire 0.297 | earthquake 0.136 | typhoon 0.093 | general disaster 0.075 | flood 0.057
+17:46:12.368 [CLF STEP 5 | forward()]   intent     -> need 0.799 | none 0.107 | offer 0.095
+17:46:12.368 [CLF STEP 6 | select_topk_resources()] [0] resource_count regression output = 0.458 -> rounded/clamped k = 0
+17:46:12.369 [CLF STEP 6 | select_topk_resources()] [0] top-10 extraction sigmoid probs ('*' = selected by top-k):
+17:46:12.369 [CLF STEP 6 | select_topk_resources()]     Food                         0.886
+17:46:12.369 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.598
+17:46:12.369 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.532
+17:46:12.369 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.523
+17:46:12.369 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.330
+17:46:12.370 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.314
+17:46:12.370 [CLF STEP 6 | select_topk_resources()]     Water                        0.237
+17:46:12.370 [CLF STEP 6 | select_topk_resources()]     General Relief               0.135
+17:46:12.372 [CLF STEP 7 | select_topk_resources()] [0] intent = 'need' (id 0); selected resource ids = []
+17:46:12.373 [CLF STEP 8 | select_topk_resources()] [0] routed to: needs -> {}
+17:46:12.373 [CLF STEP 9 | final row] [0] FINAL = {"role": "Victim", "role_conf": 0.9774456024169922, "urgency": "Very High", "urgency_conf": 0.6198039054870605, "disaster": "landslide", "disaster_conf": 0.34298276901245117, "intent": "need", "intent_conf": 0.7985907196998596, "resource_count": 0, "needs": {}, "offers": {}}
+17:46:12.373 [CLF API | classify() / get_classifier()] classify() called with 'Linog na-feel sa Poblacion Occidental, Consolacion karong 9:51 AM. kinahanglan n'
+17:46:12.373 [CLF MAP] ==== FOR EVERY POST ====
+17:46:12.373 [CLF STEP 1 | predict()] received 1 text(s)
+17:46:12.373 [CLF STEP 1 | predict()]   [0] 'Linog na-feel sa Poblacion Occidental, Consolacion karong 9:51 AM. kinahanglan namo ug medicines ug foods.'
+17:46:12.373 [CLF STEP 2 | clean_text()] cleaning (excel escapes -> ftfy=OFF, not installed -> strip)
+17:46:12.373 [CLF STEP 2 | clean_text()]   [0] changed = False
+17:46:12.374 [CLF STEP 2 | clean_text()]   [0] cleaned = 'Linog na-feel sa Poblacion Occidental, Consolacion karong 9:51 AM. kinahanglan namo ug medicines ug foods.'
+17:46:12.374 [CLF STEP 3 | tokenizer] tokenized. input_ids shape = (1, 33) (batch, padded_len)
+17:46:12.375 [CLF STEP 3 | tokenizer]   [0] 33 tokens kept (full length 33, max 256, truncated = False)
+17:46:12.375 [CLF STEP 3 | tokenizer]   [0] tokens = ['<s>', '▁Li', 'nog', '▁na', '-', 'fe', 'el', '▁sa', '▁Pobla', 'cion', '▁Occidental', ',', '▁Con', 'sola', 'cion', '▁karo', 'ng', '▁9', ':51', '▁AM', '.', '▁kina', 'hang', 'lan', '▁namo', '▁ug', '▁medicine', 's', '▁ug', '▁food', 's', '.', '</s>']
+17:46:12.415 [CLF STEP 4 | forward()] forward pass done (encoder -> cls+mean pooling -> heads). logits shapes:
+17:46:12.415 [CLF STEP 4 | forward()]   role: (1, 3)
+17:46:12.415 [CLF STEP 4 | forward()]   urgency: (1, 4)
+17:46:12.415 [CLF STEP 4 | forward()]   disaster: (1, 6)
+17:46:12.415 [CLF STEP 4 | forward()]   intent: (1, 3)
+17:46:12.416 [CLF STEP 4 | forward()]   extraction: (1, 8)
+17:46:12.416 [CLF STEP 4 | forward()]   resource_count: (1, 1)
+17:46:12.416 [CLF STEP 5 | forward()] [0] softmax per classification task (sorted, best first):
+17:46:12.416 [CLF STEP 5 | forward()]   role       -> Victim 0.977 | Volunteer 0.013 | General Info 0.010
+17:46:12.416 [CLF STEP 5 | forward()]   urgency    -> Very High 0.620 | Low 0.200 | High 0.143 | Medium 0.037
+17:46:12.416 [CLF STEP 5 | forward()]   disaster   -> landslide 0.343 | fire 0.297 | earthquake 0.136 | typhoon 0.093 | general disaster 0.075 | flood 0.057
+17:46:12.416 [CLF STEP 5 | forward()]   intent     -> need 0.799 | none 0.107 | offer 0.095
+17:46:12.417 [CLF STEP 6 | select_topk_resources()] [0] resource_count regression output = 0.458 -> rounded/clamped k = 0
+17:46:12.417 [CLF STEP 6 | select_topk_resources()] [0] top-10 extraction sigmoid probs ('*' = selected by top-k):
+17:46:12.417 [CLF STEP 6 | select_topk_resources()]     Food                         0.886
+17:46:12.417 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.598
+17:46:12.417 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.532
+17:46:12.417 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.523
+17:46:12.418 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.330
+17:46:12.418 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.314
+17:46:12.418 [CLF STEP 6 | select_topk_resources()]     Water                        0.237
+17:46:12.418 [CLF STEP 6 | select_topk_resources()]     General Relief               0.135
+17:46:12.418 [CLF STEP 7 | select_topk_resources()] [0] intent = 'need' (id 0); selected resource ids = []
+17:46:12.418 [CLF STEP 8 | select_topk_resources()] [0] routed to: needs -> {}
+17:46:12.419 [CLF STEP 9 | final row] [0] FINAL = {"role": "Victim", "role_conf": 0.9774456024169922, "urgency": "Very High", "urgency_conf": 0.6198039054870605, "disaster": "landslide", "disaster_conf": 0.34298276901245117, "intent": "need", "intent_conf": 0.7985907196998596, "resource_count": 0, "needs": {}, "offers": {}}

@@ -1,0 +1,39 @@
+2026-12-14 05:21:38,222 [SNA] run=ba5c320863 INFO Log file: C:\AgapAII\AgapAI_Thesis2026-2027\AgapAI\agapai\api\logs\sna\sna_graph_20261214_052138_220483_ba5c320863.log
+2026-12-14 05:21:38,222 [SNA] run=ba5c320863 INFO START graph {"user_did": "did:plc:r3w2aelexyh5xk76emjfr2lj", "hop": 1, "post_id": "at://did:plc:r3w2aelexyh5xk76emjfr2lj/app.bsky.feed.post/3mvf656n7ss2x"}
+2026-12-14 05:21:38,667 [SNA] run=ba5c320863 INFO [SNA SOCIAL] Actor=dmjumbo.bsky.social DID=did:plc:2gugjx6x6nhgkqj2kybwp36g stored followers=6 live followers=6 success=True stored following=2 live following=2 success=True persisted followers=6 following=2 mutuals=0
+2026-12-14 05:21:38,669 [SNA] run=ba5c320863 INFO [SNA SOCIAL] persisted did:plc:2gugjx6x6nhgkqj2kybwp36g: matched=1 modified=1 upserted=None
+2026-12-14 05:21:39,103 [SNA] run=ba5c320863 INFO [SNA SOCIAL] Actor=cnobkc2.bsky.social DID=did:plc:r3w2aelexyh5xk76emjfr2lj stored followers=1 live followers=1 success=True stored following=1 live following=1 success=True persisted followers=1 following=1 mutuals=1
+2026-12-14 05:21:39,107 [SNA] run=ba5c320863 INFO [SNA SOCIAL] persisted did:plc:r3w2aelexyh5xk76emjfr2lj: matched=1 modified=1 upserted=None
+2026-12-14 05:21:39,565 [SNA] run=ba5c320863 INFO [SNA SOCIAL] Actor=vcuuut.bsky.social DID=did:plc:72mfyyuprw24i2mkh2mkkg6d stored followers=1 live followers=1 success=True stored following=1 live following=1 success=True persisted followers=1 following=1 mutuals=1
+2026-12-14 05:21:39,567 [SNA] run=ba5c320863 INFO [SNA SOCIAL] persisted did:plc:72mfyyuprw24i2mkh2mkkg6d: matched=1 modified=1 upserted=None
+2026-12-14 05:21:39,569 [SNA] run=ba5c320863 INFO [SNA] Build bounded NetworkX graph: 1.33s
+2026-12-14 05:21:39,569 [SNA] run=ba5c320863 INFO SNA debug: {'selected_victim': 'cnobkc2.bsky.social', 'post': 'Sa Poblacion, Carmen, Cebu, 5:15 PM, lubog na po ang aming bahay. May sanggol po kami at kailangan ng ligtas na evacuation area.', 'semantic_role': 'Victim', 'extracted_needs': ['Rescue'], 'extracted_offers': [], 'followers_count': 1, 'following_count': 1, 'mutual_count': 1, 'graph_type': 'Graph', 'networkx_nodes': 11, 'networkx_edges': 9, 'root_neighbors': ['did:plc:72mfyyuprw24i2mkh2mkkg6d'], 'volunteer_candidates': 1, 'resource_compatible_candidates': ['dmjumbo.bsky.social'], 'candidates_by_hop': {'1': [], '2': [], '3': []}, 'selected_volunteer': None, 'selected_path': None, 'jaccard': None}
+2026-12-14 05:21:39,570 [SNA] run=ba5c320863 INFO [SNA] Selected-user request completed in 1.35s
+2026-12-14 05:21:39,573 [SNA] run=ba5c320863 INFO RESULT
+{
+  "target": {
+    "did": "did:plc:r3w2aelexyh5xk76emjfr2lj",
+    "handle": "cnobkc2.bsky.social",
+    "role": "Victim",
+    "urgency_level": "Very High",
+    "needed_items": [
+      "Rescue"
+    ],
+    "offered_items": [],
+    "location": "Poblacion",
+    "post_id": "at://did:plc:r3w2aelexyh5xk76emjfr2lj/app.bsky.feed.post/3mvf656n7ss2x",
+    "post_text": "Sa Poblacion, Carmen, Cebu, 5:15 PM, lubog na po ang aming bahay. May sanggol po kami at kailangan ng ligtas na evacuation area."
+  },
+  "matches": [],
+  "jaccard": {
+    "formula": "|N(A) ∩ N(B)| / |N(A) ∪ N(B)|",
+    "algorithm": "NetworkX jaccard_coefficient on the undirected social graph",
+    "best_match": null
+  },
+  "graph_stats": {
+    "nodes": 11,
+    "edges": 9,
+    "max_supported_hops": 3
+  }
+}
+2026-12-14 05:21:39,573 [SNA] run=ba5c320863 INFO END graph elapsed_seconds=1.354

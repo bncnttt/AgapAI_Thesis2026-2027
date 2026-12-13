@@ -42,10 +42,8 @@ def get_zero_shot_classifier():
     return _zero_shot_classifier
 
 
-# Study: Map detected English or Tagalog to their codes and use Cebuano for all other results or detection failures.
 def detect_source_language_code(text):
 
-    # Study: Attempt language detection while allowing a fallback if detection fails.
     try:
         detected = langdetect.detect(text)
     except Exception:
@@ -55,7 +53,6 @@ def detect_source_language_code(text):
         return "eng_Latn"
     if detected == "tl":
         return "tgl_Latn"
-    # Study: Fall back to Cebuano rather than proving that every other language result is Cebuano.
     return "ceb_Latn"
 
 CLEARLY_FOREIGN_LANGUAGE_CODES = {
@@ -141,7 +138,6 @@ def restore_locations(translated_text, placeholder_map):
     return restored
 
 
-# Study: Remove URL and mention patterns, retain hashtag words, and normalize whitespace before scoring.
 def clean_for_classification(text):
 
     text = re.sub(r"https?://\S+|www\.\S+", "", text)

@@ -234,6 +234,7 @@ class Classifier:
         trace("STEP 4", "forward pass done (encoder -> cls+mean pooling -> heads). logits shapes:")
         for name, tensor in logits.items():
             trace("STEP 4", f"  {name}: {tuple(tensor.shape)}")
+    
 
         cls_tasks = list(self.label2id)
         probs = {t: torch.softmax(logits[t], -1).cpu() for t in cls_tasks}

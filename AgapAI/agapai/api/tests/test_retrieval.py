@@ -361,6 +361,21 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(len(result["posts_collection"]), 1)
         self.assertEqual(set(ns["posts_col"].docs), {"valid"})
 
+    def test_dashboard_search_uses_requested_range_not_latest_saved_timestamp(self):
+        ns = self.route_namespace()
+        ns["resolve_incremental_since"] = Mock(return_value="2026-11-27T00:00:00Z")
+        ns["search_bluesky_posts"] = Mock(return_value=[])
+        result = ns["get_disaster_posts"](
+            start="2026-09-01", end="2026-09-10",
+            force_refresh=True, include_graph=False,
+        )
+        ns["resolve_incremental_since"].assert_not_called()
+        self.assertTrue(ns["search_bluesky_posts"].called)
+        for call in ns["search_bluesky_posts"].call_args_list:
+            self.assertEqual(call.kwargs["since"], "2026-09-01T00:00:00Z")
+            self.assertTrue(call.kwargs["until"].startswith("2026-09-10T23:59:59"))
+        self.assertFalse(result["database_preview"]["used_incremental_fetch"])
+
     def test_raw_ingestion_and_dialect_helper_persist_only_valid(self):
         rules.logger.setLevel(logging.DEBUG)
         for name in ("retrieve_and_filter_cebu_disaster_posts", "retrieve_and_cascade_filter_disaster_posts",

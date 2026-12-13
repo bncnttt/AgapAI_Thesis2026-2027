@@ -28,6 +28,7 @@ router = APIRouter(prefix="/api/sna", tags=["sna"])
 _sna_run = ContextVar("sna_log_run", default=None)
 
 
+# Ibutang ang run ID sa logs aron dili magsagol ang lain-laing SNA requests.
 class _SnaRunFilter(logging.Filter):
     def __init__(self, run_id=None):
         super().__init__()
@@ -49,6 +50,7 @@ logger.setLevel(logging.INFO)
 logger.propagate = False
 
 
+# I-wrap ang endpoint aron ma-log ang sugod, resulta, errors ug gidugayon sa request.
 def log_sna_analysis(operation):
     """Capture each request independently, including simultaneous analyses."""
     def decorate(function):
@@ -107,6 +109,7 @@ GENERAL_RELIEF_ITEM = "general relief"
 NO_POST_TEXT = "No post text available."
 DID_PATTERN = re.compile(r"^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$")
 
+# Kuhaon ang identifier ug himoon nga string bisan dict, SDK object o plain value.
 def as_string(value: Any) -> str:
     """Return a stable string identifier from dicts, SDK models, or plain values."""
     if value is None:
@@ -121,17 +124,20 @@ def as_string(value: Any) -> str:
             return str(attr)
     return str(value)
 
+# Himoon nga unique strings ang supplied list; walay nakitang runtime caller niini.
 def as_string_set(values: Any) -> Set[str]:
     if not isinstance(values, (list, tuple, set)):
         return set()
     return {s for s in map(as_string, values) if s}
 
 
+# Susihon kung valid DID format ang identifier, dili handle o post URI.
 def is_bluesky_did(value: Any) -> bool:
     """Social graph nodes are actor DIDs, never handles, URLs, or AT URIs."""
     return bool(DID_PATTERN.fullmatch(as_string(value).strip()))
 
 
+# Tipigan lang ang valid unique DIDs gikan sa stored relationship list.
 def as_did_set(values: Any) -> Set[str]:
     if not isinstance(values, (list, tuple, set)):
         return set()
@@ -141,6 +147,7 @@ def as_did_set(values: Any) -> Set[str]:
         if is_bluesky_did(value)
     }
 
+# Himoon nga consistent lowercase item list ang resources para sakto ang comparison.
 def normalize_items(value: Any) -> List[str]:
     if not value:
         return []
@@ -152,17 +159,21 @@ def normalize_items(value: Any) -> List[str]:
         values = str(value).replace(";", ",").split(",")
     return [str(item).strip().lower() for item in values if str(item).strip()]
 
+# Himoon nga title case ang resource names para readable sa dashboard.
 def display_items(items: List[str]) -> List[str]:
     return [item.title() for item in items]
 
+# I-standardize ang urgency label; Low ang fallback kung dili recognized.
 def normalize_urgency(value: Any) -> str:
     text = str(value or "").strip().title()
     return text if text in URGENCY_RANK else "Low"
 
+# I-standardize ang Victim o Volunteer label; None kung dili recognized.
 def normalize_role(value: Any) -> Optional[str]:
     text = str(value or "").strip().lower()
     return {"victim": "Victim", "volunteer": "Volunteer"}.get(text)
 
+# Kuhaon ang available location label sa post para ipakita sa queue o node.
 def get_post_location(post: Dict[str, Any]) -> str:
     location = post.get("location") or post.get("location_name") or ""
     if isinstance(location, dict):
@@ -172,9 +183,9 @@ def get_post_location(post: Dict[str, Any]) -> str:
 _analysis_cache: Dict[str, Dict[str, Any]] = {}
 _social_cache: Dict[str, Dict[str, Set[str]]] = {}
 
-
+#iya i read ang mga post nga na classify na
+# Gikan sa queue ug matching: basahon ang na-save nga classifier role, intent, needs ug offers.
 def stored_semantic_result(post: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """Read semantic fields already persisted during ingestion."""
     result = post.get("classifier_prediction") or post.get("classification")
     if not isinstance(result, dict):
         result = {}
@@ -213,6 +224,7 @@ def stored_semantic_result(post: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         "urgency": result.get("urgency") or post.get("urgency"),
     }
 
+# Kung walay stored prediction, gamiton ang cached analysis o classify(text) sa classify.py.
 def analyze_post_text(post: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     text = str(post.get("text") or "").strip()
     if not text:
@@ -229,6 +241,7 @@ def analyze_post_text(post: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     _analysis_cache[text] = result
     return result
 
+# Gitawag sa resource matching: i-classify by batch ang texts nga kulang og stored prediction.
 def warm_analysis_cache(posts: List[Dict[str, Any]]) -> None:
     texts = [
         t
@@ -248,6 +261,7 @@ def warm_analysis_cache(posts: List[Dict[str, Any]]) -> None:
     except Exception:
         logger.exception("SNA could not prepare classifier results")
 
+# Basahon ang unang nonempty stored item field; test ra ang nakitang caller niini.
 def _stored_items(post: Dict[str, Any], keys) -> List[str]:
     """Stored metadata: only a fallback when the post text cannot be analyzed."""
     for key in keys:
@@ -256,6 +270,7 @@ def _stored_items(post: Dict[str, Any], keys) -> List[str]:
             return items
     return []
 
+# Kuhaon ang needs gikan sa stored prediction, o classifier analysis kung wala.
 def infer_needed_items(post: Dict[str, Any]) -> List[str]:
     stored = stored_semantic_result(post)
     if stored is not None:
@@ -265,6 +280,7 @@ def infer_needed_items(post: Dict[str, Any]) -> List[str]:
         return normalize_items(list(analysis.get("needs") or {}))
     return []
 
+# Kuhaon ang offers gikan sa stored prediction, o classifier analysis kung wala.
 def infer_offered_items(post: Dict[str, Any]) -> List[str]:
     stored = stored_semantic_result(post)
     if stored is not None:
@@ -274,6 +290,7 @@ def infer_offered_items(post: Dict[str, Any]) -> List[str]:
         return normalize_items(list(analysis.get("offers") or {}))
     return []
 
+# Basahon ang classifier role; lahi kini sa need o offer nga intent.
 def infer_post_role(post: Dict[str, Any]) -> Optional[str]:
     """Use the classifier role independently of its need/offer intent."""
     prediction = stored_semantic_result(post)
@@ -282,6 +299,7 @@ def infer_post_role(post: Dict[str, Any]) -> Optional[str]:
     return normalize_role(prediction.get("role")) if prediction else None
 
 
+# Pangitaon ang saved user pinaagi sa _id, did o handle.
 def get_user_document(identifier: str) -> Dict[str, Any]:
     identifier = as_string(identifier)
     if users_col is None or not identifier:
@@ -293,6 +311,7 @@ def get_user_document(identifier: str) -> Dict[str, Any]:
             return doc
     return {}
 
+# Sulayan pag-resolve sa account identifier gamit stored user o Bluesky profile.
 def resolve_actor_id(identifier: str) -> str:
     """Normalize a route input that may be either a DID or a Bluesky handle."""
     identifier = as_string(identifier).strip()
@@ -315,6 +334,7 @@ def resolve_actor_id(identifier: str) -> str:
 
     return identifier
 
+# Ibutang ang node sa lookup ug prefer higher closeness_score; walay nakitang runtime caller niini.
 def add_node(nodes_by_id: Dict[str, Dict[str, Any]], node: Dict[str, Any]) -> None:
     node_id = as_string(node.get("id"))
     if not node_id:
@@ -326,6 +346,7 @@ def add_node(nodes_by_id: Dict[str, Dict[str, Any]], node: Dict[str, Any]) -> No
     ):
         nodes_by_id[node_id] = node
 
+# Eligible kung Victim ang role, need ang intent ug naay extracted needs.
 def is_help_seeking_victim(post: Dict[str, Any]) -> bool:
     prediction = stored_semantic_result(post)
     if prediction is None:
@@ -339,10 +360,10 @@ def is_help_seeking_victim(post: Dict[str, Any]) -> bool:
     )
 
 
+# Gikan sa SnaDashboard.jsx request sa /api/sna/incidents: himoon ang victim queue.
 @router.get("/incidents")
 @log_sna_analysis("queue")
 def get_sna_incidents(start: Optional[str] = None, end: Optional[str] = None, author: Optional[str] = None):
-    """Build the victim queue from saved posts and the shared classifier."""
     if not mongo_connected or posts_col is None:
         raise HTTPException(status_code=503, detail="MongoDB is not connected.")
     if bool(start) != bool(end):
@@ -355,22 +376,28 @@ def get_sna_incidents(start: Optional[str] = None, end: Optional[str] = None, au
         query["created_at"] = {"$gte": f"{start}T00:00:00Z", "$lte": f"{end}T23:59:59.999Z"}
     if author and author.strip():
         pattern = re.escape(author.strip())
+        #search author text                              #case insensitives
         query["$or"] = [
-            {"author_handle": {"$regex": pattern, "$options": "i"}},
+            {"author_handle": {"$regex": pattern, "$options": "i"}}, 
             {"posted_by": {"$regex": pattern, "$options": "i"}},
             {"author_did": {"$regex": pattern, "$options": "i"}},
         ]
 
+     #prepare counters and queue list
     total = posts_col.count_documents(query)
     checked = role_victims = intent_needs = needs_found = 0
     incidents: List[Dict[str, Any]] = []
+    #newest first
     for post in posts_col.find(query).sort("created_at", -1):
         checked += 1
+        #try usable stored precidction
+        # Basahon una ang saved classifier output; analyze_post_text ang sunod kung None.
         prediction = stored_semantic_result(post)
         if prediction is None:
             prediction = analyze_post_text(post)
         if prediction is None:
             continue
+        #prepare ni for checking, before comparing dapat naa ni sila
         role = normalize_role(prediction.get("role"))
         intent = str(prediction.get("intent") or "").lower()
         needs = normalize_items(prediction.get("needs"))
@@ -380,6 +407,8 @@ def get_sna_incidents(start: Optional[str] = None, end: Optional[str] = None, au
             intent_needs += 1
         if needs:
             needs_found += 1
+        #main queue condition
+        # Tanan tulo required para maapil: Victim, need intent ug nonempty needs.
         included = role == "Victim" and intent == "need" and bool(needs)
         handle = as_string(post.get("author_handle") or post.get("posted_by") or post.get("author_did"))
         logger.info("[SNA QUEUE] %s role=%s intent=%s needs=%s %s", handle, role, intent, needs,
@@ -399,10 +428,13 @@ def get_sna_incidents(start: Optional[str] = None, end: Optional[str] = None, au
         })
     logger.info("[SNA QUEUE] total=%s checked=%s role_victim=%s intent_need=%s needs=%s final=%s",
                 total, checked, role_victims, intent_needs, needs_found, len(incidents))
+    #so iya nani i return sa frontend
     return {"incidents": incidents, "counts": {"total_posts": total, "checked": checked,
             "role_victims": role_victims, "intent_needs": intent_needs,
             "needs_found": needs_found, "final_incidents": len(incidents)}}
 
+#parehas ra sa stored preciction pero para sa volunteer
+# Eligible kung Volunteer ang role, offer ang intent ug naay extracted offers.
 def is_offering_volunteer(post: Dict[str, Any]) -> bool:
     prediction = stored_semantic_result(post)
     if prediction is None:
@@ -415,15 +447,18 @@ def is_offering_volunteer(post: Dict[str, Any]) -> bool:
         and bool(normalize_items(prediction.get("offers")))
     )
 
+# Gitawag sa get_sna_graph: kuhaon ang exact eligible post nga i-match.
 def find_target_post(user_identifier: str, post_id: Optional[str] = None) -> Dict[str, Any]:
     if not mongo_connected or posts_col is None:
         raise HTTPException(status_code=503, detail="MongoDB is not connected.")
 
+    #keep supplied identifier and ang resolve account id
     identifiers = {as_string(user_identifier)}
     resolved = resolve_actor_id(user_identifier)
     if resolved:
         identifiers.add(resolved)
 
+    #i search niya ang posts nga author_did nga naa sa identifiers
     author = {"author_did": {"$in": list(identifiers)}}
     if post_id:
         post = posts_col.find_one({**author, "_id": post_id})
@@ -435,7 +470,7 @@ def find_target_post(user_identifier: str, post_id: Optional[str] = None) -> Dic
                 detail="This post is not a request for help or an offer of help.",
             )
         return post
-
+    #kung wlay post_id, i search niya ang pinaka latest nga post nga naa sa author nga help-seeking or help-offering
     for post in posts_col.find(author).sort("created_at", -1):
         if is_help_seeking_victim(post) or is_offering_volunteer(post):
             return post
@@ -443,20 +478,24 @@ def find_target_post(user_identifier: str, post_id: Optional[str] = None) -> Dic
         status_code=404,
         detail="No help-seeking (Victim) or help-offering (Volunteer) post found for this user.",
     )
-
+#ang dawaton niya
+# Gitawag sa get_sna_graph: pangitaon ang opposite-role users nga compatible og resources.
 def get_item_matched_counterparts(
     target_role: str,
     target_items: List[str],
     limit: int = 30,
 ) -> List[Dict[str, Any]]:
-    """Return semantically valid, resource-compatible users for either direction."""
+    #ug wala, walay pangitaon nga match
     if posts_col is None or not target_items:
         return []
+    #prepare resource ug pangitaon ang role
     target_set = set(normalize_items(target_items))
     counterpart_role = "Victim" if target_role == "Volunteer" else "Volunteer"
     infer = infer_needed_items if counterpart_role == "Victim" else infer_offered_items
     # Text is the source of truth, so do not pre-filter by possibly stale role/item fields.
+    # Default: inspect kutob 600 posts aron makakuha kutob 30 resource-compatible users.
     candidate_posts = list(posts_col.find({}).sort("created_at", -1).limit(limit * 20))
+    #reuse ra niya ang analysis sa classifier para sa mga post nga naa sa candidate_posts
     warm_analysis_cache(candidate_posts)
     matches: List[Dict[str, Any]] = []
     seen_dids: Set[str] = set()
@@ -470,7 +509,10 @@ def get_item_matched_counterparts(
             continue
         counterpart_items = infer(post)
         counterpart_set = set(counterpart_items)
+        #kani ang pangitaon niya ang parehas nga items sa target ug counterpart
+        # Intersection: resources nga naa sa target ug candidate.
         overlap = sorted(target_set.intersection(counterpart_set))
+        # Special rule: general relief mahimong compatible bisan walay exact item overlap.
         if not overlap and GENERAL_RELIEF_ITEM in counterpart_set and target_set:
             overlap = sorted(target_set)
         elif not overlap and GENERAL_RELIEF_ITEM in target_set and counterpart_set:
@@ -499,11 +541,13 @@ def get_item_matched_counterparts(
             break
     return matches
 
+# Kuhaon ang field gikan sa API response bisan dictionary o SDK object.
 def _response_field(response: Any, attribute: str) -> Any:
     if isinstance(response, dict):
         return response.get(attribute)
     return getattr(response, attribute, None)
 
+# Gitawag sa get_social_sets: kuhaon page by page ang live follower o following DIDs.
 def _fetch_live_follows(actor: str, followers: bool) -> tuple[bool, Set[str]]:
     edges: Set[str] = set()
     try:
@@ -533,6 +577,7 @@ def _fetch_live_follows(actor: str, followers: bool) -> tuple[bool, Set[str]]:
         return False, edges
     return True, edges
 
+# I-save ang selected social lists; counts diri kay collected IDs, dili guaranteed profile totals.
 def persist_social_snapshot(
     did: str,
     followers: Set[str],
@@ -598,6 +643,7 @@ def persist_social_snapshot(
         logger.warning("[SNA] Could not persist social snapshot for %s: %s", did, error)
 
 
+# Cache una, dayon live relationships; stored list ang fallback kung failed ang live fetch.
 def get_social_sets(did: str) -> Dict[str, Set[str]]:
     did = as_string(did)
     if not did:
@@ -611,6 +657,7 @@ def get_social_sets(did: str) -> Dict[str, Set[str]]:
 
     followers_succeeded, live_followers = _fetch_live_follows(did, True)
     following_succeeded, live_following = _fetch_live_follows(did, False)
+    # Live list kung successful; stored list kung failed, separately sa matag relationship.
     followers = live_followers if followers_succeeded else stored_followers
     following = live_following if following_succeeded else stored_following
     data = {
@@ -631,16 +678,19 @@ def get_social_sets(did: str) -> Dict[str, Set[str]]:
     _social_cache[did] = data
     return data
 
+# Gitawag sa graph builder: hiusa ang followers ug following aron makuha ang neighbors.
 def get_all_network_edges(did: str) -> Set[str]:
     social = get_social_sets(did)
     return social["followers"] | social["following"]
 
+# Gitawag sa get_sna_graph: himoon ang undirected NetworkX graph para sa social paths.
 def build_social_graph(
     root_did: str,
     max_hops: int = MAX_HOPS,
     priority_nodes: Optional[Set[str]] = None,
 ) -> nx.Graph:
     """Build one undirected NetworkX graph from stored and live Bluesky relationships."""
+    # Undirected: follow sa bisan usa ka direction mahimong social connection.
     graph = nx.Graph()
     graph.add_node(root_did)
     priority_nodes = set(priority_nodes or set())
@@ -668,6 +718,7 @@ def build_social_graph(
         logger.warning("NetworkX social expansion failed: %s", error)
     return graph
 
+# Shared neighbors divided by unique combined neighbors; dili chance nga makatabang.
 def jaccard_similarity(graph: nx.Graph, left: str, right: str) -> float:
     """NetworkX Jaccard coefficient: |N(left) ∩ N(right)| / |N(left) ∪ N(right)|."""
     if left not in graph or right not in graph or left == right:
@@ -678,6 +729,7 @@ def jaccard_similarity(graph: nx.Graph, left: str, right: str) -> float:
     except (StopIteration, nx.NetworkXError, nx.NodeNotFound):
         return 0.0
 
+# Gitawag sa evaluate_counterpart: pangitaon ang shortest path sulod sa max_hops.
 def shortest_social_path(
     graph: nx.Graph,
     source: str,
@@ -691,21 +743,24 @@ def shortest_social_path(
     try:
         path = nx.shortest_path(graph, source=source, target=target)
     except (nx.NetworkXNoPath, nx.NodeNotFound):
-        return None
+        return None 
 
     return path if len(path) - 1 <= max_hops else None
 
+# Kuhaon ang latest saved post sa account para sa node details.
 def get_latest_post_for_user(did: str) -> Dict[str, Any]:
     if posts_col is None:
         return {}
     return posts_col.find_one({"author_did": did}, sort=[("created_at", -1)]) or {}
 
+# I-label ang contact isip mutual o one-way relative sa root social lists.
 def classify_bridge_node(victim_did: str, candidate_did: str) -> Dict[str, str]:
     social = get_social_sets(victim_did)
     if candidate_did in social["mutuals"]:
         return {"role": "Mutual Connection", "color": "#0099cc"}
     return {"role": "1-Way Link", "color": "#81d873"}
 
+# Susihon kung naay available social evidence nga ang account a nag-follow sa b.
 def _follows(a: str, b: str) -> bool:
     """True when stored or live Bluesky data says a follows b."""
     a_social = get_social_sets(a)
@@ -714,20 +769,24 @@ def _follows(a: str, b: str) -> bool:
     b_social = get_social_sets(b)
     return a in b_social["followers"]
 
+# Mutual ang edge kung both accounts nag-follow sa usag usa; otherwise one-way.
 def classify_bridge_edge(prev_did: str, did: str) -> Dict[str, str]:
     """Mutual Connection only when both accounts really follow each other."""
     if _follows(prev_did, did) and _follows(did, prev_did):
         return {"role": "Mutual Connection", "color": "#0099cc"}
     return {"role": "1-Way Link", "color": "#81d873"}
 
+# Himoon nga readable label ang Jaccard ug hop count para sa display.
 def score_badge_for(jaccard: float, hop: Optional[int]) -> str:
     if hop is None:
         return "⚪ No Social Path"
     return f"Jaccard {jaccard:.2f} · {hop} Hop" + ("" if hop == 1 else "s")
 
+# Pili-on ang display color base sa Victim o Volunteer role.
 def _role_color(role: str) -> str:
     return "#ff2a2a" if role == "Victim" else "#00b85c"
 
+# Andamon ang account, role, resources ug post details nga ipakita sa graph node.
 def _node_payload(
     root_did: str,
     did: str,
@@ -821,6 +880,7 @@ def _node_payload(
         "location": get_post_location(post),
     }
 
+# Sulayan kuha ang handle sa Bluesky; DID ang fallback kung dili makuha.
 def _lookup_handle(did: str) -> str:
     """Resolve a readable handle for a path node that has no stored post/user."""
     try:
@@ -831,12 +891,14 @@ def _lookup_handle(did: str) -> str:
     except Exception:
         return did
 
+# Gamiton ang saved handle o tawagon ang _lookup_handle kung kulang.
 def _display_handle(did: str) -> str:
     """Prefer a stored handle; resolve live only when the user is not in MongoDB."""
     user_doc = get_user_document(did)
     handle = as_string(user_doc.get("handle"))
     return handle or _lookup_handle(did)
 
+# Pili-on ang displayed social IDs, unahon ang priority nodes ug sundon ang limit.
 def _sample_social_ids(values: Set[str], priority: Optional[Set[str]] = None,
                        exclude: Optional[Set[str]] = None,
                        limit: int = NEIGHBOR_SAMPLE_LIMIT) -> List[str]:
@@ -847,6 +909,7 @@ def _sample_social_ids(values: Set[str], priority: Optional[Set[str]] = None,
     candidates.sort(key=lambda did: (did not in priority, did))
     return candidates[:limit]
 
+# Andamon ang expandable followers ug following sa root o matched account.
 def build_anchor_neighborhood(
     anchor_did: str,
     anchor_role: str,
@@ -943,6 +1006,7 @@ def build_anchor_neighborhood(
         "links": links,
     }
 
+# Himoon ang links sa visible accounts base sa available follow evidence.
 def build_visible_social_links(
     graph: nx.Graph,
     visible_ids: Set[str],
@@ -983,6 +1047,7 @@ def build_visible_social_links(
         existing_pairs.add(pair)
     return links
 
+# Human sa ranking: himoon ang nodes ug links sa best candidate sa exact hop view.
 def build_path_view(
     graph: nx.Graph,
     root_did: str,
@@ -1051,6 +1116,7 @@ def build_path_view(
         "message": None,
     }
 
+# Kada adjacent pair sa path kinahanglan naay follow evidence bisan usa ka direksyon.
 def verify_social_path(path: List[str]) -> bool:
 
     if not path or len(path) < 2:
@@ -1065,6 +1131,7 @@ def verify_social_path(path: List[str]) -> bool:
             return False
     return True
 
+# Gitawag sa get_sna_graph: require verified path, dayon compute hops ug Jaccard.
 def evaluate_counterpart(
     graph: nx.Graph,
     root_did: str,
@@ -1078,6 +1145,7 @@ def evaluate_counterpart(
     if not path or not verify_social_path(path):
         return None
 
+    # Hops kay ihap sa edges sa path, dili kilometers.
     hop = len(path) - 1
     jaccard = jaccard_similarity(graph, root_did, candidate_did)
 
@@ -1098,6 +1166,7 @@ def evaluate_counterpart(
         "post_text": counterpart["post_text"],
     }
 
+# Gitawag sa get_sna_graph: resource coverage una, sunod fewer hops, dayon higher Jaccard.
 def rank_counterparts(evaluations: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
     Resource coverage is primary.
@@ -1118,12 +1187,15 @@ def rank_counterparts(evaluations: List[Dict[str, Any]]) -> List[Dict[str, Any]]
     target_item_count = max(
         int(item.get("target_item_count", 0)) for item in evaluations
     )
+    # Kung daghang target resources, prefer at least duha ka matches.
     preferred_min = 2 if target_item_count >= 2 else 1
 
     preferred = [
         item for item in evaluations
         if int(item.get("matched_count", 0)) >= preferred_min
     ]
+    #dawaton if naay at least 1 pero prioritize ang 2
+    # Kung walay path-valid candidate sa preferred tier, dawaton ang at least usa ka match.
     eligible = preferred or [
         item for item in evaluations
         if int(item.get("matched_count", 0)) >= 1
@@ -1138,6 +1210,7 @@ def rank_counterparts(evaluations: List[Dict[str, Any]]) -> List[Dict[str, Any]]
         ),
     )
 
+# Gikan sa frontend graph request: coordinator sa target, resources, social paths ug ranking.
 @router.get("/graph/{user_did}")
 @log_sna_analysis("graph")
 def get_sna_graph(
@@ -1149,6 +1222,8 @@ def get_sna_graph(
 
     _social_cache.clear()  # pick up newly created Bluesky follows on each dashboard request
     requested_identifier = as_string(user_did)
+                  #mao ni mo get sa exact eligble post
+    # Sugdan sa exact post kay lahi-lahi og needs o offers ang posts sa same author.
     target_post = find_target_post(requested_identifier, post_id)
 
     root_did = as_string(
@@ -1175,6 +1250,7 @@ def get_sna_graph(
 
     # 2. Build one NetworkX graph and prioritize those counterpart accounts during live hydration.
     graph_started = perf_counter()
+    # Resource-compatible users ang priority sa pagkuha sa bounded social graph.
     graph = build_social_graph(root_did, max_hops=MAX_HOPS, priority_nodes=set(counterpart_lookup))
     logger.info("[SNA] Build bounded NetworkX graph: %.2fs", perf_counter() - graph_started)
 
@@ -1187,6 +1263,7 @@ def get_sna_graph(
         )
         if result
     ]
+    # Verified-path candidates ra ang i-rank; ang first result mao ang overall best match.
     ranked_matches = rank_counterparts(evaluations)
     best_match = ranked_matches[0] if ranked_matches else None
 
@@ -1220,6 +1297,7 @@ def get_sna_graph(
     logger.info("[SNA] Selected-user request completed in %.2fs", perf_counter() - request_started)
 
     # 4. Build all three dashboard views from the same NetworkX graph.
+    # Lahi ang display hop view sa overall matching search nga kutob MAX_HOPS.
     hop_views = {
         str(level): build_path_view(
             graph, root_did, level, target_role, target_post, counterpart_lookup,

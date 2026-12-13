@@ -300,62 +300,63 @@ class RetrievalRun:
         self.log("CASCADE_LEVEL=" + stage, post_id=post_id, cebu_verified=cache[actor])
         return cache[actor]
 
-    # Study: Apply the shared disaster-keyword, Cebu verification, and semantic gates.
+    #main filtering logic if accepted or rejected
     def evaluate(self, text, post_id=None, actor=None, available_bio=None, *,
                  author_did=None, author_handle=None, search_query=None, search_term=None):
-        # Study: Preserve original text while removing HTTP links and normalizing the text used by rules.
+        
         original_text = text
+        #ge remove ang links sa text
         text = normalize(re.sub(r"https?://\S+", " ", text or ""))
         self.counts["candidates"] += 1
         self.log("CANDIDATE_FOUND", post_id=post_id)
-        # Study: Apply corpus.py-backed keywords before author requests or semantic inference.
+        #check disaster keywords, if wala na match, reject na for keyword ra dili final disaster check
         disaster = disaster_matches(text)
         self.log("DISASTER_CHECK", post_id=post_id, matched=bool(disaster), matches=disaster)
+        #para rani sa inital value
         locations, explicit, verification = [], [], None
-        # Study: Default to keyword rejection until a later gate establishes another result.
         reason = "NO_DISASTER_MATCH"
-        # Study: Check geography only after a supported disaster keyword matches.
+        #Check geography only after a supported disaster keyword matches.
         if disaster:
-            # Study: Find supported locality names and direct Cebu or landmark markers in the candidate itself.
+            #para sa location evidence, check if naay cebu location sa text, or explicit cebu mention
             locations, explicit = locality_matches(text), explicit_matches(text)
             self.log("LOCATION_CHECK", post_id=post_id, source="CEBU_GAZETTEER",
                      locations=locations, explicit_cebu=bool(explicit))
-            # Study: Reject conflicts before a positive marker or author context can verify Cebu.
+            # reject bisan adunay place name nga parehas sa naa sa Cebu.
             if conflicting_location(text, locations):
                 reason = "CONFLICTING_LOCATION"
-            # Study: Reject absent candidate geography without consulting the author bio or recent posts.
+            # Reject if the post has no location evidence
             elif not locations and not explicit:
                 reason = "NO_GAZETTEER_LOCATION"
-            # Study: Verify Cebu directly from the candidate marker or configured landmark.
+            # naay explicit marker ug wala ni fail sa previous checks
             elif explicit:
                 verification = "EXPLICIT_CEBU"
-            # Study: Try author-bio evidence for a candidate locality lacking a direct marker.
+
+            # So check nata sa semantic
             elif actor and self.context(actor, "AUTHOR_BIO", post_id, available_bio):
                 verification = "AUTHOR_BIO"
-            # Study: Try recent author context only when the bio did not verify Cebu.
+            # if wla sa bio or dili enough,
             elif actor and self.context(actor, "AUTHOR_RECENT_POSTS", post_id):
                 verification = "AUTHOR_RECENT_POSTS"
             else:
                 reason = "CEBU_NOT_VERIFIED"
         semantic = None
-        # Study: Run semantic relevance only after keyword and geographic verification succeed.
+        #i run ra ang semantic only after checking sa cebu verification
         if verification is not None:
             self.log("SEMANTIC_CHECK_START", detail=False, post_id=post_id)
             try:
-                # Study: Delegate meaning analysis to relevance.py and its local model helpers.
+                #icall ni didto sa relevance.py para ma check if relevant
                 semantic = analyze_disaster_relevance(text)
                 self.log("SEMANTIC_CHECK", detail=False, post_id=post_id, **semantic)
-                # Study: Reject when semantic output fails the winning-disaster-label and score rule.
+                #reject kung ang result is dili relevant
                 if not semantic["relevant"]:
                     reason = "MODEL_NOT_DISASTER"
-            # Study: Reject translation or inference failure instead of bypassing the semantic gate.
             except Exception as error:
                 semantic = None
                 self.error("SEMANTIC_CHECK", error, post_id)
                 reason = "MODEL_CHECK_FAILED"
-        # Study: Accept only after keyword-driven geographic verification and a positive semantic result.
+
+        #Acceptance decision
         accepted = verification is not None and semantic is not None and semantic["relevant"]
-        # Study: Count acceptance by verification method or rejection by decision reason.
         if accepted:
             reason = "DISASTER_AND_VERIFIED_CEBU_LOCATION"
             self.counts["accepted"] += 1
@@ -363,7 +364,7 @@ class RetrievalRun:
         else:
             self.counts["rejected"] += 1
             self.counts[reason] += 1
-        # Study: Preserve author identifiers, the query, and original content for decision inspection.
+        #identifying details para sa logs
         post_details = {
             "author_did": author_did or (actor if actor and actor.startswith("did:") else None),
             "author_handle": author_handle or (actor if actor and not actor.startswith("did:") else None),
@@ -372,7 +373,7 @@ class RetrievalRun:
         }
         self.log("DECISION=" + ("ACCEPT" if accepted else "REJECT"), post_id=post_id,
                  reason=reason, verification=verification, **post_details)
-        # Study: Convert internal reason codes into readable decision explanations.
+        
         reason_description = {
             "DISASTER_AND_VERIFIED_CEBU_LOCATION": "Disaster keywords, Cebu verification, and model relevance checks passed.",
             "MODEL_NOT_DISASTER": "The model did not confidently identify a literal disaster-related post.",
@@ -382,7 +383,7 @@ class RetrievalRun:
             "NO_GAZETTEER_LOCATION": "No Cebu gazetteer location or explicit Cebu mention was found.",
             "CEBU_NOT_VERIFIED": "The location could not be verified as being in Cebu.",
         }[reason]
-        # Study: Describe how the candidate location was verified for the readable log.
+
         verification_description = {
             "EXPLICIT_CEBU": "Explicit Cebu mention in the post",
             "AUTHOR_BIO": "Cebu location verified through the author's bio",
@@ -390,7 +391,7 @@ class RetrievalRun:
             None: "Not verified",
         }[verification]
 
-        # Study: Log the query, result, author, evidence method, and original text together.
+        #detailed
         logger.info(
             "[RETRIEVAL POST] run=%s\n"
             "Search query: %s\n"
@@ -410,14 +411,13 @@ class RetrievalRun:
             reason_description, verification_description, original_text or "",
             extra={"retrieval_run": self.id},
         )
-        # Study: Return the decision and evidence to the collection loop that controls saving.
+        #return nani sa routes.py
         return {"accepted": accepted, "reason": reason, "verification": verification,
                 "locations": sorted(set(locations + explicit)), "disasters": disaster,
                 "semantic_relevance": semantic}
 
-    # Study: Write final counters once and close the handler while restoring previous run context.
     def finish(self):
-        # Study: Prevent repeated summaries when explicit finish and context exit both call cleanup.
+        #Prevent repeated summaries when explicit finish and context exit both call cleanup.
         if not self.closed:
             self.closed = True
             try:
@@ -721,6 +721,7 @@ def retrieve_and_cascade_filter_disaster_posts(
         # Study: Log final save and already-stored skip counts.
         run.log("PERSISTENCE_SUMMARY", saved=matched_count,
                 skipped_already_saved=skipped_already_saved)
+
 
         run.finish()
         # Study: Return counters and the effective start bound to routes.py.

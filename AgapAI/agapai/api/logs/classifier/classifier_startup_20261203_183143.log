@@ -1,0 +1,19 @@
+# AgapAI classifier log (startup) started 2026-12-03 18:31:43
+# CODE MAP  AT STARTUP (runs once): Classifier.__init__() -> MultiTaskXLMR
+# CODE MAP  FOR EVERY POST: predict() -> clean_text() -> tokenizer -> forward() -> select_topk_resources() -> final row
+# CODE MAP  CONNECTED TO THE SYSTEM: Dashboard -> /classifier/predict -> classify() / get_classifier() -> Classifier table
+18:31:43.482 [CLF API | classify() / get_classifier()] get_classifier(): first call, loading model from C:\AgapAII\AgapAI_Thesis2026-2027\AgapAI\agapai\api\agapai_api\models\agapai_multitask_xlmr
+18:31:43.483 [CLF MAP] ==== AT STARTUP (runs once) ====
+18:31:43.483 [CLF LOAD 1/5 | Classifier.__init__()] export_dir = C:\AgapAII\AgapAI_Thesis2026-2027\AgapAI\agapai\api\agapai_api\models\agapai_multitask_xlmr
+18:31:43.484 [CLF LOAD 1/5 | Classifier.__init__()] device = cpu
+18:31:43.484 [CLF LOAD 2/5 | Classifier.__init__()] meta.json read. keys = ['label2id', 'extraction_labels', 'head_sizes', 'resource_selection', 'pooling', 'max_length', 'dropout', 'best_epoch', 'best_val_loss', 'saved_fp16', 'test_results']
+18:31:43.484 [CLF LOAD 3/5 | Classifier.__init__()] classification tasks = ['role', 'urgency', 'disaster', 'intent']
+18:31:43.485 [CLF LOAD 3/5 | Classifier.__init__()]   role: ['Victim', 'Volunteer', 'General Info']
+18:31:43.485 [CLF LOAD 3/5 | Classifier.__init__()]   urgency: ['Very High', 'High', 'Medium', 'Low']
+18:31:43.485 [CLF LOAD 3/5 | Classifier.__init__()]   disaster: ['earthquake', 'fire', 'flood', 'general disaster', 'landslide', 'typhoon']
+18:31:43.485 [CLF LOAD 3/5 | Classifier.__init__()]   intent: ['need', 'offer', 'none']
+18:31:43.487 [CLF LOAD 3/5 | Classifier.__init__()] extraction labels (8) = ['Clothing and Bedding', 'Food', 'General Relief', 'Medicines/Medical Care', 'Rescue', 'Sanitation', 'Shelter', 'Water']
+18:31:43.496 [CLF LOAD 3/5 | Classifier.__init__()] max_length = 256, need_id = 0, offer_id = 1
+18:31:46.909 [CLF LOAD 4/5 | Classifier.__init__()] tokenizer loaded from C:\AgapAII\AgapAI_Thesis2026-2027\AgapAI\agapai\api\agapai_api\models\agapai_multitask_xlmr\encoder
+18:31:48.493 [CLF LOAD 5/5 | Classifier.__init__()] encoder + heads loaded. head sizes = {'role': 3, 'urgency': 4, 'disaster': 6, 'intent': 3, 'extraction': 8, 'resource_count': 1}
+18:31:48.493 [CLF LOAD 5/5 | Classifier.__init__()] model ready (eval mode, fp32)

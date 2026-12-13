@@ -1,0 +1,108 @@
+2026-12-14 05:27:53,647 [SNA] run=b96836eff8 INFO Log file: C:\AgapAII\AgapAI_Thesis2026-2027\AgapAI\agapai\api\logs\sna\sna_graph_20261214_052753_644445_b96836eff8.log
+2026-12-14 05:27:53,648 [SNA] run=b96836eff8 INFO START graph {"user_did": "did:plc:ngf3wvfn27e4z4fcc7x7ytbi", "hop": 1, "post_id": "at://did:plc:ngf3wvfn27e4z4fcc7x7ytbi/app.bsky.feed.post/3mv2it5mek42s"}
+2026-12-14 05:27:53,670 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:ngf3wvfn27e4z4fcc7x7ytbi: 
+2026-12-14 05:27:53,676 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:ngf3wvfn27e4z4fcc7x7ytbi: 
+2026-12-14 05:27:53,680 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:2br4xcdfepih3iqdueg6zwqb: 
+2026-12-14 05:27:53,686 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:2br4xcdfepih3iqdueg6zwqb: 
+2026-12-14 05:27:53,690 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:onhb2ifyxwcrv2qt7up2p4zb: 
+2026-12-14 05:27:53,693 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:onhb2ifyxwcrv2qt7up2p4zb: 
+2026-12-14 05:27:53,697 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:tb3b3rgtnso2wefpba3cowv2: 
+2026-12-14 05:27:53,700 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:tb3b3rgtnso2wefpba3cowv2: 
+2026-12-14 05:27:53,704 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:zhidchre4iawo7el4atwmfsz: 
+2026-12-14 05:27:53,706 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:zhidchre4iawo7el4atwmfsz: 
+2026-12-14 05:27:53,710 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:5nbktccibqpdhz44h7tih2gp: 
+2026-12-14 05:27:53,712 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:5nbktccibqpdhz44h7tih2gp: 
+2026-12-14 05:27:53,716 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:dowfcgv7h2h2z3nmgjavzevy: 
+2026-12-14 05:27:53,718 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:dowfcgv7h2h2z3nmgjavzevy: 
+2026-12-14 05:27:53,724 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:icuv2e7e6sbfjlzgwganzga5: 
+2026-12-14 05:27:53,726 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:icuv2e7e6sbfjlzgwganzga5: 
+2026-12-14 05:27:53,732 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:3feov22sthbhflznfj3wxfsz: 
+2026-12-14 05:27:53,737 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:3feov22sthbhflznfj3wxfsz: 
+2026-12-14 05:27:53,740 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:gynf6nxjpjh33rywe25buuf3: 
+2026-12-14 05:27:53,742 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:gynf6nxjpjh33rywe25buuf3: 
+2026-12-14 05:27:53,746 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:esxogfsuoaekd6tfii7bbov5: 
+2026-12-14 05:27:53,747 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:esxogfsuoaekd6tfii7bbov5: 
+2026-12-14 05:27:53,751 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:2gugjx6x6nhgkqj2kybwp36g: 
+2026-12-14 05:27:53,754 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:2gugjx6x6nhgkqj2kybwp36g: 
+2026-12-14 05:27:53,758 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:5nobzqb7agfswme7xj7z7g5n: 
+2026-12-14 05:27:53,760 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:5nobzqb7agfswme7xj7z7g5n: 
+2026-12-14 05:27:53,765 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:z72i7hdynmk6r22z27h6tvur: 
+2026-12-14 05:27:53,767 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:z72i7hdynmk6r22z27h6tvur: 
+2026-12-14 05:27:53,773 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:o5oq4orxcb23lebwd2zk54oe: 
+2026-12-14 05:27:53,775 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:o5oq4orxcb23lebwd2zk54oe: 
+2026-12-14 05:27:53,780 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:3742jgxmnhyxhzijwz3ysm4e: 
+2026-12-14 05:27:53,782 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:3742jgxmnhyxhzijwz3ysm4e: 
+2026-12-14 05:27:53,786 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:s7zby43e2h6go4ih7373bhw5: 
+2026-12-14 05:27:53,789 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:s7zby43e2h6go4ih7373bhw5: 
+2026-12-14 05:27:53,794 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:erjml4y7vgnwgq6njobw772e: 
+2026-12-14 05:27:53,797 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:erjml4y7vgnwgq6njobw772e: 
+2026-12-14 05:27:53,801 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:s3cked7koaldcuwnvw6x4tq3: 
+2026-12-14 05:27:53,804 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:s3cked7koaldcuwnvw6x4tq3: 
+2026-12-14 05:27:53,807 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:fg46udt5qaflnix2oujf2biu: 
+2026-12-14 05:27:53,810 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:fg46udt5qaflnix2oujf2biu: 
+2026-12-14 05:27:53,813 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:6hy2z5okmlm6rmftayntfu4k: 
+2026-12-14 05:27:53,816 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:6hy2z5okmlm6rmftayntfu4k: 
+2026-12-14 05:27:53,821 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:da5kv7ike6uxvzpuwmw7jwx2: 
+2026-12-14 05:27:53,823 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:da5kv7ike6uxvzpuwmw7jwx2: 
+2026-12-14 05:27:53,828 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:varupdsdkmeiet3d4jmzmblb: 
+2026-12-14 05:27:53,840 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:varupdsdkmeiet3d4jmzmblb: 
+2026-12-14 05:27:53,845 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:lxzdvpgjg4pjluwotouroywu: 
+2026-12-14 05:27:53,847 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:lxzdvpgjg4pjluwotouroywu: 
+2026-12-14 05:27:53,850 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:odctl6e5kvhjrdfbkcdd3qqd: 
+2026-12-14 05:27:53,852 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:odctl6e5kvhjrdfbkcdd3qqd: 
+2026-12-14 05:27:53,855 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:acch3ksdgqv53a5zqxzt2mkb: 
+2026-12-14 05:27:53,858 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:acch3ksdgqv53a5zqxzt2mkb: 
+2026-12-14 05:27:53,861 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:agvjowjnwfgdsi7r3ztx3d6o: 
+2026-12-14 05:27:53,863 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:agvjowjnwfgdsi7r3ztx3d6o: 
+2026-12-14 05:27:53,867 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:ir7yxfu4a4ghgu3ya76ejmja: 
+2026-12-14 05:27:53,869 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:ir7yxfu4a4ghgu3ya76ejmja: 
+2026-12-14 05:27:53,874 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:psihzxlvcb64kn2kh34hr74y: 
+2026-12-14 05:27:53,876 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:psihzxlvcb64kn2kh34hr74y: 
+2026-12-14 05:27:53,883 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:z3253inv4tb5d42mik7vlfk2: 
+2026-12-14 05:27:53,891 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:z3253inv4tb5d42mik7vlfk2: 
+2026-12-14 05:27:53,898 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:2rowit3g2gzodn2lkpergkx3: 
+2026-12-14 05:27:53,908 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:2rowit3g2gzodn2lkpergkx3: 
+2026-12-14 05:27:53,912 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:o3zotm7tytrarycedegq2iya: 
+2026-12-14 05:27:53,915 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:o3zotm7tytrarycedegq2iya: 
+2026-12-14 05:27:53,919 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:j4c5e35wsorzlcns5birdapx: 
+2026-12-14 05:27:53,922 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:j4c5e35wsorzlcns5birdapx: 
+2026-12-14 05:27:53,926 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:em6jq342umsgzqxe3ztrwxgj: 
+2026-12-14 05:27:53,928 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:em6jq342umsgzqxe3ztrwxgj: 
+2026-12-14 05:27:53,932 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:x2fo2autuxhxucxo2o74e63c: 
+2026-12-14 05:27:53,935 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] following fetch failed for did:plc:x2fo2autuxhxucxo2o74e63c: 
+2026-12-14 05:27:53,939 [SNA] run=b96836eff8 WARNING [SNA SOCIAL] followers fetch failed for did:plc:wvlqzbsegbh55kdzd27i6ppj: 
+2026-12-14 05:27:54,169 [SNA] run=b96836eff8 INFO [SNA SOCIAL] Actor=nolan001-04.bsky.social DID=did:plc:wvlqzbsegbh55kdzd27i6ppj stored followers=1 live followers=0 success=False stored following=1 live following=1 success=True persisted followers=1 following=1 mutuals=0
+2026-12-14 05:27:54,250 [SNA] run=b96836eff8 INFO [SNA SOCIAL] persisted did:plc:wvlqzbsegbh55kdzd27i6ppj: matched=1 modified=1 upserted=None
+2026-12-14 05:27:54,719 [SNA] run=b96836eff8 INFO [SNA SOCIAL] Actor=ez2code.bsky.social DID=did:plc:2ahwyi5qcmq37mvjd4pb2p7r stored followers=1 live followers=1 success=True stored following=1 live following=1 success=True persisted followers=1 following=1 mutuals=0
+2026-12-14 05:27:54,776 [SNA] run=b96836eff8 INFO [SNA SOCIAL] persisted did:plc:2ahwyi5qcmq37mvjd4pb2p7r: matched=1 modified=1 upserted=None
+2026-12-14 05:27:54,790 [SNA] run=b96836eff8 INFO [SNA] Build bounded NetworkX graph: 1.12s
+2026-12-14 05:27:54,801 [SNA] run=b96836eff8 INFO SNA debug: {'selected_victim': 'azmlle.bsky.social', 'post': 'Marami ang na stranded dito sa Consolacion, Cebu dahil sa mataas na baha ngayong 2am. Nangayo mi ug tabang para maka evacuate also kinahanglan mi ug tubig and foods, gutom na ang mga bata nga kuyog namo.', 'semantic_role': 'Victim', 'extracted_needs': ['Water'], 'extracted_offers': [], 'followers_count': 4, 'following_count': 13, 'mutual_count': 3, 'graph_type': 'Graph', 'networkx_nodes': 4071, 'networkx_edges': 4193, 'root_neighbors': ['did:plc:2br4xcdfepih3iqdueg6zwqb', 'did:plc:2gugjx6x6nhgkqj2kybwp36g', 'did:plc:3feov22sthbhflznfj3wxfsz', 'did:plc:5nbktccibqpdhz44h7tih2gp', 'did:plc:5nobzqb7agfswme7xj7z7g5n', 'did:plc:dowfcgv7h2h2z3nmgjavzevy', 'did:plc:esxogfsuoaekd6tfii7bbov5', 'did:plc:gynf6nxjpjh33rywe25buuf3', 'did:plc:icuv2e7e6sbfjlzgwganzga5', 'did:plc:o5oq4orxcb23lebwd2zk54oe', 'did:plc:onhb2ifyxwcrv2qt7up2p4zb', 'did:plc:tb3b3rgtnso2wefpba3cowv2', 'did:plc:z72i7hdynmk6r22z27h6tvur', 'did:plc:zhidchre4iawo7el4atwmfsz'], 'volunteer_candidates': 0, 'resource_compatible_candidates': [], 'candidates_by_hop': {'1': [], '2': [], '3': []}, 'selected_volunteer': None, 'selected_path': None, 'jaccard': None}
+2026-12-14 05:27:54,806 [SNA] run=b96836eff8 INFO [SNA] Selected-user request completed in 1.16s
+2026-12-14 05:27:55,164 [SNA] run=b96836eff8 INFO RESULT
+{
+  "target": {
+    "did": "did:plc:ngf3wvfn27e4z4fcc7x7ytbi",
+    "handle": "azmlle.bsky.social",
+    "role": "Victim",
+    "urgency_level": "Very High",
+    "needed_items": [
+      "Water"
+    ],
+    "offered_items": [],
+    "location": "Consolacion",
+    "post_id": "at://did:plc:ngf3wvfn27e4z4fcc7x7ytbi/app.bsky.feed.post/3mv2it5mek42s",
+    "post_text": "Marami ang na stranded dito sa Consolacion, Cebu dahil sa mataas na baha ngayong 2am. Nangayo mi ug tabang para maka evacuate also kinahanglan mi ug tubig and foods, gutom na ang mga bata nga kuyog namo."
+  },
+  "matches": [],
+  "jaccard": {
+    "formula": "|N(A) ∩ N(B)| / |N(A) ∪ N(B)|",
+    "algorithm": "NetworkX jaccard_coefficient on the undirected social graph",
+    "best_match": null
+  },
+  "graph_stats": {
+    "nodes": 4071,
+    "edges": 4193,
+    "max_supported_hops": 3
+  }
+}
+2026-12-14 05:27:55,179 [SNA] run=b96836eff8 INFO END graph elapsed_seconds=1.562

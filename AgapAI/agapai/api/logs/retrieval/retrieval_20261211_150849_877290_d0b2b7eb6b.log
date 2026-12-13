@@ -1,0 +1,453 @@
+[RETRIEVAL_TRACE] run=d0b2b7eb6b START_RETRIEVAL {"log_file": "C:\\AgapAII\\AgapAI_Thesis2026-2027\\AgapAI\\agapai\\api\\logs\\retrieval\\retrieval_20261211_150849_877290_d0b2b7eb6b.log"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b BUILD_SEARCH_VOCABULARY {}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DATE_WINDOW {"incremental": false, "since": null, "until": null}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEARCH_QUERY {"candidates_returned": null, "query": "Alcantara Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Alcantara Cebu' since=None until=None
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Alcantara Cebu' candidates_returned=3
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEARCH_QUERY {"candidates_returned": 3, "query": "Alcantara Cebu"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:mvg52yz6axuvdgxr7euudwdc/app.bsky.feed.post/3m6q55jqse224"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:mvg52yz6axuvdgxr7euudwdc/app.bsky.feed.post/3m6q55jqse224"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:mvg52yz6axuvdgxr7euudwdc", "author_handle": "main.drpsphca.com", "post_id": "at://did:plc:mvg52yz6axuvdgxr7euudwdc/app.bsky.feed.post/3m6q55jqse224", "reason": "NO_DISASTER_MATCH", "search_query": "Alcantara Cebu", "text": "#PBBGen11: Rainah turns 19 today (b. November 29, 2006) - Happy Birthday to our Cheerfu-Langga of Cebu, singer-songwriter behind the b luvd EP and CRAZY, and Olivia Alcantara of Love At First Spike, #RainCelmar!\n\nPHCA CID: PHCA-2025H2-7914", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alcantara Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:mvg52yz6axuvdgxr7euudwdc/app.bsky.feed.post/3m6q55jqse224
+Author DID: did:plc:mvg52yz6axuvdgxr7euudwdc
+Author handle: main.drpsphca.com
+Search query: Alcantara Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+#PBBGen11: Rainah turns 19 today (b. November 29, 2006) - Happy Birthday to our Cheerfu-Langga of Cebu, singer-songwriter behind the b luvd EP and CRAZY, and Olivia Alcantara of Love At First Spike, #RainCelmar!
+
+PHCA CID: PHCA-2025H2-7914
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEARCH_QUERY {"candidates_returned": null, "query": "Alcoy Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Alcoy Cebu' since=None until=None
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Alcoy Cebu' candidates_returned=2
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEARCH_QUERY {"candidates_returned": 2, "query": "Alcoy Cebu"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:qtodtq7iivnueyy5yvmquyhi/app.bsky.feed.post/3lie2zga2sc2y"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:qtodtq7iivnueyy5yvmquyhi/app.bsky.feed.post/3lie2zga2sc2y"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:qtodtq7iivnueyy5yvmquyhi", "author_handle": "justchad78.bsky.social", "post_id": "at://did:plc:qtodtq7iivnueyy5yvmquyhi/app.bsky.feed.post/3lie2zga2sc2y", "reason": "NO_DISASTER_MATCH", "search_query": "Alcoy Cebu", "text": "I found myself catching the sunrise on this peak in Alcoy, Cebu.\n\nThe dawn air is crisp and bitingly cold as I make my way up to Kanlahing's peak.\n\nBring a flask of coffee when you go up and wear some warm clothes.", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alcoy Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:qtodtq7iivnueyy5yvmquyhi/app.bsky.feed.post/3lie2zga2sc2y
+Author DID: did:plc:qtodtq7iivnueyy5yvmquyhi
+Author handle: justchad78.bsky.social
+Search query: Alcoy Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+I found myself catching the sunrise on this peak in Alcoy, Cebu.
+
+The dawn air is crisp and bitingly cold as I make my way up to Kanlahing's peak.
+
+Bring a flask of coffee when you go up and wear some warm clothes.
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:56dqzh3kf3vckhvsliztklp7/app.bsky.feed.post/3lf4t6beimc2l"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:56dqzh3kf3vckhvsliztklp7/app.bsky.feed.post/3lf4t6beimc2l"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:56dqzh3kf3vckhvsliztklp7", "author_handle": "zympaolo.bsky.social", "post_id": "at://did:plc:56dqzh3kf3vckhvsliztklp7/app.bsky.feed.post/3lf4t6beimc2l", "reason": "NO_DISASTER_MATCH", "search_query": "Alcoy Cebu", "text": "More church photos!\n\n\ud83d\udccdMonastery of the Holy Eucharist (Simala Shrine), Sibonga, Cebu\n\ud83d\udccdSan Guillermo Church, Dalaguete, Cebu\n\ud83d\udccdSt. Rose of Lima Parish, Alcoy, Cebu\n\ud83d\udccdNuestra Se\u00f1ora Patrocinio de Maria Santisima Shrine, Boljoon, Cebu", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alcoy Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:56dqzh3kf3vckhvsliztklp7/app.bsky.feed.post/3lf4t6beimc2l
+Author DID: did:plc:56dqzh3kf3vckhvsliztklp7
+Author handle: zympaolo.bsky.social
+Search query: Alcoy Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+More church photos!
+
+📍Monastery of the Holy Eucharist (Simala Shrine), Sibonga, Cebu
+📍San Guillermo Church, Dalaguete, Cebu
+📍St. Rose of Lima Parish, Alcoy, Cebu
+📍Nuestra Señora Patrocinio de Maria Santisima Shrine, Boljoon, Cebu
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEARCH_QUERY {"candidates_returned": null, "query": "Alegria Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Alegria Cebu' since=None until=None
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Alegria Cebu' candidates_returned=9
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEARCH_QUERY {"candidates_returned": 9, "query": "Alegria Cebu"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3mxstkf672s24"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3mxstkf672s24"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:uf47ftrc23tu3xodw2bxda24", "author_handle": "en-ph.pds.netasgard.com", "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3mxstkf672s24", "reason": "NO_DISASTER_MATCH", "search_query": "Alegria Cebu", "text": "Cebu \u2014 Energy Secretary Sharon Garin delays Cebu refinery timeline amid verification needs #Cebu #News", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alegria Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3mxstkf672s24
+Author DID: did:plc:uf47ftrc23tu3xodw2bxda24
+Author handle: en-ph.pds.netasgard.com
+Search query: Alegria Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Cebu — Energy Secretary Sharon Garin delays Cebu refinery timeline amid verification needs #Cebu #News
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:w3tm4xu2rkt7jng2tfhj2py7/app.bsky.feed.post/3mvodrz4pvr2h"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:w3tm4xu2rkt7jng2tfhj2py7/app.bsky.feed.post/3mvodrz4pvr2h"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:w3tm4xu2rkt7jng2tfhj2py7", "author_handle": "appsgadget.bsky.social", "post_id": "at://did:plc:w3tm4xu2rkt7jng2tfhj2py7/app.bsky.feed.post/3mvodrz4pvr2h", "reason": "NO_DISASTER_MATCH", "search_query": "Alegria Cebu", "text": "When the Sun Meets the Rain: How Tuburan Is Turning Clean Energy Into Community Resilience \n\nIn a Cebu facing electricity supply pressure and a strengthening El Ni\u00f1o, Barangay Alegria is testing an idea that goes beyond renewable energy: use the sun to power resilience, and cap\u2026", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alegria Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:w3tm4xu2rkt7jng2tfhj2py7/app.bsky.feed.post/3mvodrz4pvr2h
+Author DID: did:plc:w3tm4xu2rkt7jng2tfhj2py7
+Author handle: appsgadget.bsky.social
+Search query: Alegria Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+When the Sun Meets the Rain: How Tuburan Is Turning Clean Energy Into Community Resilience 
+
+In a Cebu facing electricity supply pressure and a strengthening El Niño, Barangay Alegria is testing an idea that goes beyond renewable energy: use the sun to power resilience, and cap…
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3msjgf2a7bh23"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3msjgf2a7bh23"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:qvidzz7dm76lanyikijwp4c4", "author_handle": "themanilatimes.bsky.social", "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3msjgf2a7bh23", "reason": "NO_DISASTER_MATCH", "search_query": "Alegria Cebu", "text": "CORDOVA, Cebu \u2014 A pile of used syringes, empty intravenous bottles and other medical waste discovered on a vacant lot in Barangay Alegria on Aug. 3 has raised concerns among local officials, prompting the local government unit to launch an investigation.\n\nREAD more: https://mrf.lu/21XJd", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alegria Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3msjgf2a7bh23
+Author DID: did:plc:qvidzz7dm76lanyikijwp4c4
+Author handle: themanilatimes.bsky.social
+Search query: Alegria Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+CORDOVA, Cebu — A pile of used syringes, empty intravenous bottles and other medical waste discovered on a vacant lot in Barangay Alegria on Aug. 3 has raised concerns among local officials, prompting the local government unit to launch an investigation.
+
+READ more: https://mrf.lu/21XJd
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:rmnefjdlagarypuzeblo4qje/app.bsky.feed.post/3mbzgp45tl22q"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:rmnefjdlagarypuzeblo4qje/app.bsky.feed.post/3mbzgp45tl22q"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:rmnefjdlagarypuzeblo4qje", "author_handle": "denimcatfish.bsky.social", "post_id": "at://did:plc:rmnefjdlagarypuzeblo4qje/app.bsky.feed.post/3mbzgp45tl22q", "reason": "NO_DISASTER_MATCH", "search_query": "Alegria Cebu", "text": "Staying by the sea and in the City until they're done getting busy \ud83d\ude06", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alegria Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:rmnefjdlagarypuzeblo4qje/app.bsky.feed.post/3mbzgp45tl22q
+Author DID: did:plc:rmnefjdlagarypuzeblo4qje
+Author handle: denimcatfish.bsky.social
+Search query: Alegria Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Staying by the sea and in the City until they're done getting busy 😆
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:2qjij4etp5jrqyelyynq7eoc/app.bsky.feed.post/3m5uwkcal6325"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:2qjij4etp5jrqyelyynq7eoc/app.bsky.feed.post/3m5uwkcal6325"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:2qjij4etp5jrqyelyynq7eoc", "author_handle": "bworldph.bsky.social", "post_id": "at://did:plc:2qjij4etp5jrqyelyynq7eoc/app.bsky.feed.post/3m5uwkcal6325", "reason": "NO_DISASTER_MATCH", "search_query": "Alegria Cebu", "text": "ALTERNERGY Holdings Corp., through its wind subsidiary, is acquiring a majority stake in the developer of the 80-megawatt (MW) Alegria Cebu Wind Project, marking its entry into the Visayas renewable energy market. zurl.co/suZKu", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alegria Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:2qjij4etp5jrqyelyynq7eoc/app.bsky.feed.post/3m5uwkcal6325
+Author DID: did:plc:2qjij4etp5jrqyelyynq7eoc
+Author handle: bworldph.bsky.social
+Search query: Alegria Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+ALTERNERGY Holdings Corp., through its wind subsidiary, is acquiring a majority stake in the developer of the 80-megawatt (MW) Alegria Cebu Wind Project, marking its entry into the Visayas renewable energy market. zurl.co/suZKu
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:o6ggjvnj4ze3mnrpnv5oravg/app.bsky.feed.post/3m5ut2v3hxy2h"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:o6ggjvnj4ze3mnrpnv5oravg/app.bsky.feed.post/3m5ut2v3hxy2h"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:o6ggjvnj4ze3mnrpnv5oravg", "author_handle": "longtail-news.bsky.social", "post_id": "at://did:plc:o6ggjvnj4ze3mnrpnv5oravg/app.bsky.feed.post/3m5ut2v3hxy2h", "reason": "NO_DISASTER_MATCH", "search_query": "Alegria Cebu", "text": "Feed: \"BusinessWorld Online\"\nBy: BusinessWorld on Monday, November 17, 2025", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alegria Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:o6ggjvnj4ze3mnrpnv5oravg/app.bsky.feed.post/3m5ut2v3hxy2h
+Author DID: did:plc:o6ggjvnj4ze3mnrpnv5oravg
+Author handle: longtail-news.bsky.social
+Search query: Alegria Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Feed: "BusinessWorld Online"
+By: BusinessWorld on Monday, November 17, 2025
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:izxlnpvkiegvf5kevevneqeu/app.bsky.feed.post/3m5tmq365lv2x"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:izxlnpvkiegvf5kevevneqeu/app.bsky.feed.post/3m5tmq365lv2x"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:izxlnpvkiegvf5kevevneqeu", "author_handle": "2daystream.bsky.social", "post_id": "at://did:plc:izxlnpvkiegvf5kevevneqeu/app.bsky.feed.post/3m5tmq365lv2x", "reason": "NO_DISASTER_MATCH", "search_query": "Alegria Cebu", "text": "Alternergy unit to acquire 80-MW Seibu wind\u00a0project\n\nAlternergy Holdings Corp., through its wind subsidiary, is acquiring a majority stake in the developer of the 80-megawatt (MW) Alegria Cebu Wind Project, marking its entry into the Visayas renewable energy market. In a stock exchange disclosure\u2026", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alegria Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:izxlnpvkiegvf5kevevneqeu/app.bsky.feed.post/3m5tmq365lv2x
+Author DID: did:plc:izxlnpvkiegvf5kevevneqeu
+Author handle: 2daystream.bsky.social
+Search query: Alegria Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Alternergy unit to acquire 80-MW Seibu wind project
+
+Alternergy Holdings Corp., through its wind subsidiary, is acquiring a majority stake in the developer of the 80-megawatt (MW) Alegria Cebu Wind Project, marking its entry into the Visayas renewable energy market. In a stock exchange disclosure…
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:bfxgvmoaq4vnifldlmj3qdxe/app.bsky.feed.post/3lc7noprkrc2i"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:bfxgvmoaq4vnifldlmj3qdxe/app.bsky.feed.post/3lc7noprkrc2i"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:bfxgvmoaq4vnifldlmj3qdxe", "author_handle": "cdclpdt.bsky.social", "post_id": "at://did:plc:bfxgvmoaq4vnifldlmj3qdxe/app.bsky.feed.post/3lc7noprkrc2i", "reason": "NO_DISASTER_MATCH", "search_query": "Alegria Cebu", "text": "Un ceb\u00fa desaparece mientras los ni\u00f1os lo dibujan. Lo encuentran de nuevo en el bosque. Las notas de un arpa acompa\u00f1an su alegr\u00eda multicolor. Este cortometraje fue realizado con ni\u00f1os de una guarder\u00eda de Mantua. Jugando con los colores, los ni\u00f1os parecen conquistar el mundo.", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alegria Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:bfxgvmoaq4vnifldlmj3qdxe/app.bsky.feed.post/3lc7noprkrc2i
+Author DID: did:plc:bfxgvmoaq4vnifldlmj3qdxe
+Author handle: cdclpdt.bsky.social
+Search query: Alegria Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Un cebú desaparece mientras los niños lo dibujan. Lo encuentran de nuevo en el bosque. Las notas de un arpa acompañan su alegría multicolor. Este cortometraje fue realizado con niños de una guardería de Mantua. Jugando con los colores, los niños parecen conquistar el mundo.
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:dsdb6cgq27jo25ia7mpx6qtd/app.bsky.feed.post/3lay3erjvxb2r"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:dsdb6cgq27jo25ia7mpx6qtd/app.bsky.feed.post/3lay3erjvxb2r"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:dsdb6cgq27jo25ia7mpx6qtd", "author_handle": "zurin.bsky.social", "post_id": "at://did:plc:dsdb6cgq27jo25ia7mpx6qtd/app.bsky.feed.post/3lay3erjvxb2r", "reason": "NO_DISASTER_MATCH", "search_query": "Alegria Cebu", "text": "Last year, in the river canyons of #Cebu! \ud83c\udfde\ufe0f \n\nWe just booked our flights to the #Philippines for next month and I absolutely cannot wait to finish off 2024 back in paradise (and someplace where they didn't vote for the pu-TANG-elect \ud83c\udf4a\ud83d\ude1c)", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Alegria Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:dsdb6cgq27jo25ia7mpx6qtd/app.bsky.feed.post/3lay3erjvxb2r
+Author DID: did:plc:dsdb6cgq27jo25ia7mpx6qtd
+Author handle: zurin.bsky.social
+Search query: Alegria Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Last year, in the river canyons of #Cebu! 🏞️ 
+
+We just booked our flights to the #Philippines for next month and I absolutely cannot wait to finish off 2024 back in paradise (and someplace where they didn't vote for the pu-TANG-elect 🍊😜)
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEARCH_QUERY {"candidates_returned": null, "query": "Aloguinsan Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Aloguinsan Cebu' since=None until=None
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Aloguinsan Cebu' candidates_returned=5
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEARCH_QUERY {"candidates_returned": 5, "query": "Aloguinsan Cebu"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:2gugjx6x6nhgkqj2kybwp36g/app.bsky.feed.post/3mrpmzpzcjs2m"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:2gugjx6x6nhgkqj2kybwp36g/app.bsky.feed.post/3mrpmzpzcjs2m"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:2gugjx6x6nhgkqj2kybwp36g", "author_handle": "dmjumbo.bsky.social", "post_id": "at://did:plc:2gugjx6x6nhgkqj2kybwp36g/app.bsky.feed.post/3mrpmzpzcjs2m", "reason": "NO_DISASTER_MATCH", "search_query": "Aloguinsan Cebu", "text": "Community volunteers continue clearing burned vegetation around affected homes.\n\n\ud83d\udccdAloguinsan, Cebu", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Aloguinsan Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:2gugjx6x6nhgkqj2kybwp36g/app.bsky.feed.post/3mrpmzpzcjs2m
+Author DID: did:plc:2gugjx6x6nhgkqj2kybwp36g
+Author handle: dmjumbo.bsky.social
+Search query: Aloguinsan Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Community volunteers continue clearing burned vegetation around affected homes.
+
+📍Aloguinsan, Cebu
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:ssh56fo3fnlnufyhst7f7gz7/app.bsky.feed.post/3krupy3jr4m2f"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:ssh56fo3fnlnufyhst7f7gz7/app.bsky.feed.post/3krupy3jr4m2f"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:ssh56fo3fnlnufyhst7f7gz7", "author_handle": "areetravel.bsky.social", "post_id": "at://did:plc:ssh56fo3fnlnufyhst7f7gz7/app.bsky.feed.post/3krupy3jr4m2f", "reason": "NO_DISASTER_MATCH", "search_query": "Aloguinsan Cebu", "text": "Escape the hustle and bustle of the city and spend your days basking in the sun at Hermits Cove, Aloguinsan in gorgeous Cebu!\n\nDon't forget your sunscreen and get ready to relax in style in Aloguinsan, Cebu!\n\n\ud83d\udccd Hermits Cove, Aloguinsan, Cebu\n\n#HermitsCove #Aloguinsan #Cebu", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Aloguinsan Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:ssh56fo3fnlnufyhst7f7gz7/app.bsky.feed.post/3krupy3jr4m2f
+Author DID: did:plc:ssh56fo3fnlnufyhst7f7gz7
+Author handle: areetravel.bsky.social
+Search query: Aloguinsan Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Escape the hustle and bustle of the city and spend your days basking in the sun at Hermits Cove, Aloguinsan in gorgeous Cebu!
+
+Don't forget your sunscreen and get ready to relax in style in Aloguinsan, Cebu!
+
+📍 Hermits Cove, Aloguinsan, Cebu
+
+#HermitsCove #Aloguinsan #Cebu
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:ssh56fo3fnlnufyhst7f7gz7/app.bsky.feed.post/3krmyzglzyz2b"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:ssh56fo3fnlnufyhst7f7gz7/app.bsky.feed.post/3krmyzglzyz2b"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:ssh56fo3fnlnufyhst7f7gz7", "author_handle": "areetravel.bsky.social", "post_id": "at://did:plc:ssh56fo3fnlnufyhst7f7gz7/app.bsky.feed.post/3krmyzglzyz2b", "reason": "NO_DISASTER_MATCH", "search_query": "Aloguinsan Cebu", "text": "Step into the enchanting beauty of Aloguinsan's Bojo River and prepare to be swept away by nature's embrace.\n\nSo, pack your sense of adventure and get ready to discover this #HiddenParadise where beauty and serenity intertwine seamlessly.\n\n Bojo River, Aloguinsan, Cebu\n\n#AloguinsanRiver #BojoRiver", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Aloguinsan Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:ssh56fo3fnlnufyhst7f7gz7/app.bsky.feed.post/3krmyzglzyz2b
+Author DID: did:plc:ssh56fo3fnlnufyhst7f7gz7
+Author handle: areetravel.bsky.social
+Search query: Aloguinsan Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Step into the enchanting beauty of Aloguinsan's Bojo River and prepare to be swept away by nature's embrace.
+
+So, pack your sense of adventure and get ready to discover this #HiddenParadise where beauty and serenity intertwine seamlessly.
+
+ Bojo River, Aloguinsan, Cebu
+
+#AloguinsanRiver #BojoRiver
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEARCH_QUERY {"candidates_returned": null, "query": "Argao Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Argao Cebu' since=None until=None
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Argao Cebu' candidates_returned=16
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEARCH_QUERY {"candidates_returned": 16, "query": "Argao Cebu"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n47vc3ldnk2g"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n47vc3ldnk2g"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:uf47ftrc23tu3xodw2bxda24", "author_handle": "en-ph.pds.netasgard.com", "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n47vc3ldnk2g", "reason": "NO_DISASTER_MATCH", "search_query": "Argao Cebu", "text": "Cebu \u2014 PLDT expands mobile network in Cebu with new cell site in Argao #Cebu #News", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n47vc3ldnk2g
+Author DID: did:plc:uf47ftrc23tu3xodw2bxda24
+Author handle: en-ph.pds.netasgard.com
+Search query: Argao Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Cebu — PLDT expands mobile network in Cebu with new cell site in Argao #Cebu #News
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3mzpnhwge242p"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3mzpnhwge242p"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:qvidzz7dm76lanyikijwp4c4", "author_handle": "themanilatimes.bsky.social", "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3mzpnhwge242p", "reason": "NO_DISASTER_MATCH", "search_query": "Argao Cebu", "text": "MANILA, Philippines \u2014 A 39-year-old American facing seven counts of alleged violations of the Anti-Violence Against Women and Their Children Act was arrested by police in Argao, Cebu, the Philippine National Police (PNP) said.\n\nFull story in the comments.", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3mzpnhwge242p
+Author DID: did:plc:qvidzz7dm76lanyikijwp4c4
+Author handle: themanilatimes.bsky.social
+Search query: Argao Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+MANILA, Philippines — A 39-year-old American facing seven counts of alleged violations of the Anti-Violence Against Women and Their Children Act was arrested by police in Argao, Cebu, the Philippine National Police (PNP) said.
+
+Full story in the comments.
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:6hyp26dpx3vvbugxnw2qjyr4/app.bsky.feed.post/3mv4pin7vtt2w"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:6hyp26dpx3vvbugxnw2qjyr4/app.bsky.feed.post/3mv4pin7vtt2w"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:6hyp26dpx3vvbugxnw2qjyr4", "author_handle": "furiousnews.bsky.social", "post_id": "at://did:plc:6hyp26dpx3vvbugxnw2qjyr4/app.bsky.feed.post/3mv4pin7vtt2w", "reason": "NO_DISASTER_MATCH", "search_query": "Argao Cebu", "text": "Is the bread of Argaos Torta in Cebu made with tuba, so its getting drunk?\n\nThe Cebuanos are fond of the bread called Torta de Argao because they mix it with fermented coconut water. Does it also get fermented when eaten? Find out.", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:6hyp26dpx3vvbugxnw2qjyr4/app.bsky.feed.post/3mv4pin7vtt2w
+Author DID: did:plc:6hyp26dpx3vvbugxnw2qjyr4
+Author handle: furiousnews.bsky.social
+Search query: Argao Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Is the bread of Argaos Torta in Cebu made with tuba, so its getting drunk?
+
+The Cebuanos are fond of the bread called Torta de Argao because they mix it with fermented coconut water. Does it also get fermented when eaten? Find out.
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:g3h2pxoc4lni3awr2vaz5dg4/app.bsky.feed.post/3mug5wryy7x2z"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": true, "matches": {"flood": ["flood"]}, "post_id": "at://did:plc:g3h2pxoc4lni3awr2vaz5dg4/app.bsky.feed.post/3mug5wryy7x2z"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b LOCATION_CHECK {"explicit_cebu": true, "locations": ["argao", "cebu"], "post_id": "at://did:plc:g3h2pxoc4lni3awr2vaz5dg4/app.bsky.feed.post/3mug5wryy7x2z", "source": "CEBU_GAZETTEER"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEMANTIC_CHECK_START {"post_id": "at://did:plc:g3h2pxoc4lni3awr2vaz5dg4/app.bsky.feed.post/3mug5wryy7x2z"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEMANTIC_CHECK {"confidence": 0.46319374442100525, "label": "physical flooding with water", "post_id": "at://did:plc:g3h2pxoc4lni3awr2vaz5dg4/app.bsky.feed.post/3mug5wryy7x2z", "relevant": false, "scores": {"a destructive fire burning buildings": 0.0399564728140831, "an earthquake, typhoon, or landslide": 0.03578871861100197, "money or wealth described figuratively as a flood": 0.4424591362476349, "physical flooding with water": 0.46319374442100525, "shopping, entertainment, or other non-disaster topics": 0.018601877614855766}, "source_language": "eng_Latn", "threshold": 0.6, "translated_text": "The legend of Maria Cacao, the diwata of Mount Lantoy in Argao, Cebu, whose golden ship trading voyages flood the rivers each time she travels. Philippines Nature Generosity DivineIntervention Legend FolkTale tellstory Follow me for more"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:g3h2pxoc4lni3awr2vaz5dg4", "author_handle": "tellersnetwork.bsky.social", "post_id": "at://did:plc:g3h2pxoc4lni3awr2vaz5dg4/app.bsky.feed.post/3mug5wryy7x2z", "reason": "MODEL_NOT_DISASTER", "search_query": "Argao Cebu", "text": "The legend of Maria Cacao, the diwata of Mount Lantoy in Argao, Cebu, whose golden ship trading voyages flood the rivers each time she travels. \n#Philippines \n#Nature #Generosity #DivineIntervention \n#Legend #FolkTale \n#tellstory Follow me for more\n", "verification": "EXPLICIT_CEBU"}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:g3h2pxoc4lni3awr2vaz5dg4/app.bsky.feed.post/3mug5wryy7x2z
+Author DID: did:plc:g3h2pxoc4lni3awr2vaz5dg4
+Author handle: tellersnetwork.bsky.social
+Search query: Argao Cebu
+Decision reason: The model did not confidently identify a literal disaster-related post.
+Cebu verification method: Explicit Cebu mention in the post
+Full post text:
+The legend of Maria Cacao, the diwata of Mount Lantoy in Argao, Cebu, whose golden ship trading voyages flood the rivers each time she travels. 
+#Philippines 
+#Nature #Generosity #DivineIntervention 
+#Legend #FolkTale 
+#tellstory Follow me for more
+
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:nimaf63h3zubho5bbtzxexnm/app.bsky.feed.post/3mtgqfazyqk2w"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:nimaf63h3zubho5bbtzxexnm/app.bsky.feed.post/3mtgqfazyqk2w"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:nimaf63h3zubho5bbtzxexnm", "author_handle": "en-us.pds.netasgard.com", "post_id": "at://did:plc:nimaf63h3zubho5bbtzxexnm/app.bsky.feed.post/3mtgqfazyqk2w", "reason": "NO_DISASTER_MATCH", "search_query": "Argao Cebu", "text": "Philippines \u2014 Man Found Dead With Gunshot Wounds In Cebu Home #Philippines #News #Breaking", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:nimaf63h3zubho5bbtzxexnm/app.bsky.feed.post/3mtgqfazyqk2w
+Author DID: did:plc:nimaf63h3zubho5bbtzxexnm
+Author handle: en-us.pds.netasgard.com
+Search query: Argao Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Philippines — Man Found Dead With Gunshot Wounds In Cebu Home #Philippines #News #Breaking
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:3feov22sthbhflznfj3wxfsz/app.bsky.feed.post/3msitugbsxq2m"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": true, "matches": {"earthquake": ["mga"], "fire": ["mga"], "flood": ["mga"]}, "post_id": "at://did:plc:3feov22sthbhflznfj3wxfsz/app.bsky.feed.post/3msitugbsxq2m"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b LOCATION_CHECK {"explicit_cebu": true, "locations": ["argao", "cebu", "poblacion"], "post_id": "at://did:plc:3feov22sthbhflznfj3wxfsz/app.bsky.feed.post/3msitugbsxq2m", "source": "CEBU_GAZETTEER"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEMANTIC_CHECK_START {"post_id": "at://did:plc:3feov22sthbhflznfj3wxfsz/app.bsky.feed.post/3msitugbsxq2m"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEMANTIC_CHECK {"confidence": 0.2650456130504608, "label": "physical flooding with water", "post_id": "at://did:plc:3feov22sthbhflznfj3wxfsz/app.bsky.feed.post/3msitugbsxq2m", "relevant": false, "scores": {"a destructive fire burning buildings": 0.21706116199493408, "an earthquake, typhoon, or landslide": 0.22619052231311798, "money or wealth described figuratively as a flood": 0.23188263177871704, "physical flooding with water": 0.2650456130504608, "shopping, entertainment, or other non-disaster topics": 0.05982004106044769}, "source_language": "tgl_Latn", "threshold": 0.6, "translated_text": "There are free relief goods and baby supplies for families in Brgy. Poblacion, Argao, Cebu. Distribution starts at 2:00 PM."}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:3feov22sthbhflznfj3wxfsz", "author_handle": "ellyjin22.bsky.social", "post_id": "at://did:plc:3feov22sthbhflznfj3wxfsz/app.bsky.feed.post/3msitugbsxq2m", "reason": "MODEL_NOT_DISASTER", "search_query": "Argao Cebu", "text": "May libreng relief goods at baby supplies para sa mga pamilya sa Brgy. Poblacion, Argao, Cebu. Distribution starts at 2:00 PM.", "verification": "EXPLICIT_CEBU"}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:3feov22sthbhflznfj3wxfsz/app.bsky.feed.post/3msitugbsxq2m
+Author DID: did:plc:3feov22sthbhflznfj3wxfsz
+Author handle: ellyjin22.bsky.social
+Search query: Argao Cebu
+Decision reason: The model did not confidently identify a literal disaster-related post.
+Cebu verification method: Explicit Cebu mention in the post
+Full post text:
+May libreng relief goods at baby supplies para sa mga pamilya sa Brgy. Poblacion, Argao, Cebu. Distribution starts at 2:00 PM.
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:o5oq4orxcb23lebwd2zk54oe/app.bsky.feed.post/3msin3moxfr22"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": true, "matches": {"fire": ["ang"], "flood": ["ang"]}, "post_id": "at://did:plc:o5oq4orxcb23lebwd2zk54oe/app.bsky.feed.post/3msin3moxfr22"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b LOCATION_CHECK {"explicit_cebu": true, "locations": ["argao", "cebu", "poblacion"], "post_id": "at://did:plc:o5oq4orxcb23lebwd2zk54oe/app.bsky.feed.post/3msin3moxfr22", "source": "CEBU_GAZETTEER"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEMANTIC_CHECK_START {"post_id": "at://did:plc:o5oq4orxcb23lebwd2zk54oe/app.bsky.feed.post/3msin3moxfr22"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b SEMANTIC_CHECK {"confidence": 0.3278229534626007, "label": "physical flooding with water", "post_id": "at://did:plc:o5oq4orxcb23lebwd2zk54oe/app.bsky.feed.post/3msin3moxfr22", "relevant": false, "scores": {"a destructive fire burning buildings": 0.24912874400615692, "an earthquake, typhoon, or landslide": 0.175155907869339, "money or wealth described figuratively as a flood": 0.1858092099428177, "physical flooding with water": 0.3278229534626007, "shopping, entertainment, or other non-disaster topics": 0.06208318844437599}, "source_language": "tgl_Latn", "threshold": 0.6, "translated_text": "We need help in Brgy, Poblacion, Argao, Cebu, we have a baby and we're running out of milk."}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:o5oq4orxcb23lebwd2zk54oe", "author_handle": "quakercutiee.bsky.social", "post_id": "at://did:plc:o5oq4orxcb23lebwd2zk54oe/app.bsky.feed.post/3msin3moxfr22", "reason": "MODEL_NOT_DISASTER", "search_query": "Argao Cebu", "text": "Need help sa Brgy. Poblacion, Argao, Cebu. May baby kami at paubos na ang gatas. Sana may makapansin.", "verification": "EXPLICIT_CEBU"}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:o5oq4orxcb23lebwd2zk54oe/app.bsky.feed.post/3msin3moxfr22
+Author DID: did:plc:o5oq4orxcb23lebwd2zk54oe
+Author handle: quakercutiee.bsky.social
+Search query: Argao Cebu
+Decision reason: The model did not confidently identify a literal disaster-related post.
+Cebu verification method: Explicit Cebu mention in the post
+Full post text:
+Need help sa Brgy. Poblacion, Argao, Cebu. May baby kami at paubos na ang gatas. Sana may makapansin.
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3ms67szbq3s2f"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3ms67szbq3s2f"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:uf47ftrc23tu3xodw2bxda24", "author_handle": "en-ph.pds.netasgard.com", "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3ms67szbq3s2f", "reason": "NO_DISASTER_MATCH", "search_query": "Argao Cebu", "text": "Barangay Poblacion \u2014 Two Burglars Arrested After Home Invasion in Barangay Poblacion #BarangayPoblacion #News", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3ms67szbq3s2f
+Author DID: did:plc:uf47ftrc23tu3xodw2bxda24
+Author handle: en-ph.pds.netasgard.com
+Search query: Argao Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Barangay Poblacion — Two Burglars Arrested After Home Invasion in Barangay Poblacion #BarangayPoblacion #News
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:o6ggjvnj4ze3mnrpnv5oravg/app.bsky.feed.post/3moipnmshbe22"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:o6ggjvnj4ze3mnrpnv5oravg/app.bsky.feed.post/3moipnmshbe22"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:o6ggjvnj4ze3mnrpnv5oravg", "author_handle": "longtail-news.bsky.social", "post_id": "at://did:plc:o6ggjvnj4ze3mnrpnv5oravg/app.bsky.feed.post/3moipnmshbe22", "reason": "NO_DISASTER_MATCH", "search_query": "Argao Cebu", "text": "Feed: \"PhilNews\"\nBy: Jay-r Santiago on Wednesday, June 17, 2026", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:o6ggjvnj4ze3mnrpnv5oravg/app.bsky.feed.post/3moipnmshbe22
+Author DID: did:plc:o6ggjvnj4ze3mnrpnv5oravg
+Author handle: longtail-news.bsky.social
+Search query: Argao Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Feed: "PhilNews"
+By: Jay-r Santiago on Wednesday, June 17, 2026
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:g4y2ocpoizwuycq6kqpgfoi4/app.bsky.feed.post/3mniypbhhg22z"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:g4y2ocpoizwuycq6kqpgfoi4/app.bsky.feed.post/3mniypbhhg22z"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DECISION=REJECT {"author_did": "did:plc:g4y2ocpoizwuycq6kqpgfoi4", "author_handle": "chichar-eon.bsky.social", "post_id": "at://did:plc:g4y2ocpoizwuycq6kqpgfoi4/app.bsky.feed.post/3mniypbhhg22z", "reason": "NO_DISASTER_MATCH", "search_query": "Argao Cebu", "text": "It's funny because @magicsherep.bsky.social and I went on a 3-hour bus ride from Argao to Cebu City chatting the entire way, but here I am 30 minutes into a 2-hour drive with my family and I'm already overstimulated", "verification": null}
+[RETRIEVAL POST] run=d0b2b7eb6b
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:g4y2ocpoizwuycq6kqpgfoi4/app.bsky.feed.post/3mniypbhhg22z
+Author DID: did:plc:g4y2ocpoizwuycq6kqpgfoi4
+Author handle: chichar-eon.bsky.social
+Search query: Argao Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+It's funny because @magicsherep.bsky.social and I went on a 3-hour bus ride from Argao to Cebu City chatting the entire way, but here I am 30 minutes into a 2-hour drive with my family and I'm already overstimulated
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=d0b2b7eb6b CANDIDATE_FOUND {"post_id": "at://did:plc:v7kcoztaov4kfuowfs7kusbo/app.bsky.feed.post/3mjrizff5k22q"}
+[RETRIEVAL_TRACE] run=d0b2b7eb6b DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:v7kcoztaov4kfuowfs7kusbo/app.bsky.feed.post/3mjrizff5k22q"}

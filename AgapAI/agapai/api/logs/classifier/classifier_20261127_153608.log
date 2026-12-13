@@ -1,0 +1,1099 @@
+# AgapAI classifier log (run) started 2026-11-27 15:36:08
+# CODE MAP  AT STARTUP (runs once): Classifier.__init__() -> MultiTaskXLMR
+# CODE MAP  FOR EVERY POST: predict() -> clean_text() -> tokenizer -> forward() -> select_topk_resources() -> final row
+# CODE MAP  CONNECTED TO THE SYSTEM: Dashboard -> /classifier/predict -> classify() / get_classifier() -> Classifier table
+15:36:08.445 [CLF MAP] ==== CONNECTED TO THE SYSTEM ====
+15:36:08.446 [CLF ROUTE | /classifier/predict] POST /classifier/predict with 45 item(s)
+15:36:08.447 [CLF ROUTE | /classifier/predict] chunk 1: items 0-15 ids=['at://did:plc:o5oq4orxcb23lebwd2zk54oe/app.bsky.feed.post/3msimgaptxb2n', 'at://did:plc:ngf3wvfn27e4z4fcc7x7ytbi/app.bsky.feed.post/3msi4njagd325', 'at://did:plc:ngf3wvfn27e4z4fcc7x7ytbi/app.bsky.feed.post/3msi2mvtoe52l', 'at://did:plc:ngf3wvfn27e4z4fcc7x7ytbi/app.bsky.feed.post/3msi24t7zhs27', 'at://did:plc:trarvw4gbugibtkusoolsufj/app.bsky.feed.post/3mscx5dtdk62s', 'at://did:plc:trarvw4gbugibtkusoolsufj/app.bsky.feed.post/3mscvlfu7fb2y', 'at://did:plc:trarvw4gbugibtkusoolsufj/app.bsky.feed.post/3mscvdortez2n', 'at://did:plc:trarvw4gbugibtkusoolsufj/app.bsky.feed.post/3mscuwae6tp26', 'at://did:plc:trarvw4gbugibtkusoolsufj/app.bsky.feed.post/3mscuswizkb2k', 'at://did:plc:bhtpwgphwrqhyxsvpqxe3jyg/app.bsky.feed.post/3mscr6orotm2v', 'at://did:plc:bhtpwgphwrqhyxsvpqxe3jyg/app.bsky.feed.post/3mscqforggh2v', 'at://did:plc:bhtpwgphwrqhyxsvpqxe3jyg/app.bsky.feed.post/3mscqdpv2j22y', 'at://did:plc:bhtpwgphwrqhyxsvpqxe3jyg/app.bsky.feed.post/3mscpvjrm4j2x', 'at://did:plc:bhtpwgphwrqhyxsvpqxe3jyg/app.bsky.feed.post/3mscp2tdd7t2g', 'at://did:plc:3742jgxmnhyxhzijwz3ysm4e/app.bsky.feed.post/3msbdvzut5c2v', 'at://did:plc:3742jgxmnhyxhzijwz3ysm4e/app.bsky.feed.post/3msbd5cwune24']
+15:36:08.450 [CLF MAP] ==== FOR EVERY POST ====
+15:36:08.450 [CLF STEP 1 | predict()] received 16 text(s)
+15:36:08.451 [CLF STEP 1 | predict()]   [0] 'Need rescue po sa Brgy. Casili, Consolacion, Cebu. Tumataas pa rin ang baha at may mga batang kasama.'
+15:36:08.452 [CLF STEP 1 | predict()]   [1] 'Fire response donation drive sa Compostela. Mayroon kaming gamot pero kulang pa ng pagkain. Volunteers welcome.'
+15:36:08.454 [CLF STEP 1 | predict()]   [2] 'Rescue volunteers needed sa Catmon due to flood. Meet at the Municipal Plaza by 7:00 AM for deployment.'
+15:36:08.457 [CLF STEP 1 | predict()]   [3] 'Fire victims sa Cordova need immediate relief goods. Volunteers assemble at the Barangay Hall by 9:00 AM if pwede tumulong.'
+15:36:08.459 [CLF STEP 1 | predict()]   [4] 'Flood alert sa Labangon, Cebu City karong 11:29 PM. Amping mo tanan. kinahanglan ug sanitaries ug water.'
+15:36:08.463 [CLF STEP 1 | predict()]   [5] 'Fire incident gi-report sa Marigondon, Lapu-Lapu City around 6:28 AM. kinahanglan ug clothes ug sanitaries.'
+15:36:08.471 [CLF STEP 1 | predict()]   [6] 'Landslide sa Poblacion Occidental, Consolacion karong 10:13 AM. Likayi ang dalan. kinahanglan ug medicines ug water.'
+15:36:08.473 [CLF STEP 1 | predict()]   [7] 'Kusog ang ulan ug hangin sa Poblacion, Balamban karong 7:27 PM. kinahanglan namo ug foods ug sanitaries.'
+15:36:08.475 [CLF STEP 1 | predict()]   [8] 'Typhoon effects sa Tulay, Minglanilla as of 4:34 AM. kinahanglan ug foods ug water.'
+15:36:08.478 [CLF STEP 1 | predict()]   [9] 'Flood alert sa Poblacion Occidental, Consolacion karong 8:16 PM. Amping mo tanan. kinahanglan ug foods ug sanitaries.'
+15:36:08.483 [CLF STEP 1 | predict()]   [10] 'Typhoon effects sa Tulay, Minglanilla as of 10:17 PM. kinahanglan ug clothes ug sanitaries.'
+15:36:08.486 [CLF STEP 1 | predict()]   [11] 'Typhoon effects sa Liburon, Carcar City as of 11:46 PM. kinahanglan ug foods ug water.'
+15:36:08.492 [CLF STEP 1 | predict()]   [12] 'Fire incident gi-report sa Banilad, Mandaue City around 12:48 PM. kinahanglan ug clothes ug sanitaries.'
+15:36:08.493 [CLF STEP 1 | predict()]   [13] 'Landslide sa Poblacion Occidental, Consolacion karong 4:27 AM. Likayi ang dalan. kinahanglan ug medicines ug water.'
+15:36:08.494 [CLF STEP 1 | predict()]   [14] 'Typhoon effects sa Pajo, Lapu-Lapu City as of 8:17 AM. kinahanglan ug foods ug clothes.'
+15:36:08.495 [CLF STEP 1 | predict()]   [15] 'Fire incident gi-report sa Poblacion Occidental, Consolacion around 2:31 PM. kinahanglan ug clothes ug medicines.'
+15:36:08.495 [CLF STEP 2 | clean_text()] cleaning (excel escapes -> ftfy=OFF, not installed -> strip)
+15:36:08.496 [CLF STEP 2 | clean_text()]   [0] changed = False
+15:36:08.496 [CLF STEP 2 | clean_text()]   [0] cleaned = 'Need rescue po sa Brgy. Casili, Consolacion, Cebu. Tumataas pa rin ang baha at may mga batang kasama.'
+15:36:08.496 [CLF STEP 2 | clean_text()]   [1] changed = False
+15:36:08.497 [CLF STEP 2 | clean_text()]   [1] cleaned = 'Fire response donation drive sa Compostela. Mayroon kaming gamot pero kulang pa ng pagkain. Volunteers welcome.'
+15:36:08.497 [CLF STEP 2 | clean_text()]   [2] changed = False
+15:36:08.497 [CLF STEP 2 | clean_text()]   [2] cleaned = 'Rescue volunteers needed sa Catmon due to flood. Meet at the Municipal Plaza by 7:00 AM for deployment.'
+15:36:08.498 [CLF STEP 2 | clean_text()]   [3] changed = False
+15:36:08.498 [CLF STEP 2 | clean_text()]   [3] cleaned = 'Fire victims sa Cordova need immediate relief goods. Volunteers assemble at the Barangay Hall by 9:00 AM if pwede tumulong.'
+15:36:08.498 [CLF STEP 2 | clean_text()]   [4] changed = False
+15:36:08.499 [CLF STEP 2 | clean_text()]   [4] cleaned = 'Flood alert sa Labangon, Cebu City karong 11:29 PM. Amping mo tanan. kinahanglan ug sanitaries ug water.'
+15:36:08.499 [CLF STEP 2 | clean_text()]   [5] changed = False
+15:36:08.500 [CLF STEP 2 | clean_text()]   [5] cleaned = 'Fire incident gi-report sa Marigondon, Lapu-Lapu City around 6:28 AM. kinahanglan ug clothes ug sanitaries.'
+15:36:08.500 [CLF STEP 2 | clean_text()]   [6] changed = False
+15:36:08.500 [CLF STEP 2 | clean_text()]   [6] cleaned = 'Landslide sa Poblacion Occidental, Consolacion karong 10:13 AM. Likayi ang dalan. kinahanglan ug medicines ug water.'
+15:36:08.500 [CLF STEP 2 | clean_text()]   [7] changed = False
+15:36:08.500 [CLF STEP 2 | clean_text()]   [7] cleaned = 'Kusog ang ulan ug hangin sa Poblacion, Balamban karong 7:27 PM. kinahanglan namo ug foods ug sanitaries.'
+15:36:08.501 [CLF STEP 2 | clean_text()]   [8] changed = False
+15:36:08.501 [CLF STEP 2 | clean_text()]   [8] cleaned = 'Typhoon effects sa Tulay, Minglanilla as of 4:34 AM. kinahanglan ug foods ug water.'
+15:36:08.501 [CLF STEP 2 | clean_text()]   [9] changed = False
+15:36:08.501 [CLF STEP 2 | clean_text()]   [9] cleaned = 'Flood alert sa Poblacion Occidental, Consolacion karong 8:16 PM. Amping mo tanan. kinahanglan ug foods ug sanitaries.'
+15:36:08.501 [CLF STEP 2 | clean_text()]   [10] changed = False
+15:36:08.501 [CLF STEP 2 | clean_text()]   [10] cleaned = 'Typhoon effects sa Tulay, Minglanilla as of 10:17 PM. kinahanglan ug clothes ug sanitaries.'
+15:36:08.501 [CLF STEP 2 | clean_text()]   [11] changed = False
+15:36:08.501 [CLF STEP 2 | clean_text()]   [11] cleaned = 'Typhoon effects sa Liburon, Carcar City as of 11:46 PM. kinahanglan ug foods ug water.'
+15:36:08.501 [CLF STEP 2 | clean_text()]   [12] changed = False
+15:36:08.501 [CLF STEP 2 | clean_text()]   [12] cleaned = 'Fire incident gi-report sa Banilad, Mandaue City around 12:48 PM. kinahanglan ug clothes ug sanitaries.'
+15:36:08.502 [CLF STEP 2 | clean_text()]   [13] changed = False
+15:36:08.502 [CLF STEP 2 | clean_text()]   [13] cleaned = 'Landslide sa Poblacion Occidental, Consolacion karong 4:27 AM. Likayi ang dalan. kinahanglan ug medicines ug water.'
+15:36:08.502 [CLF STEP 2 | clean_text()]   [14] changed = False
+15:36:08.502 [CLF STEP 2 | clean_text()]   [14] cleaned = 'Typhoon effects sa Pajo, Lapu-Lapu City as of 8:17 AM. kinahanglan ug foods ug clothes.'
+15:36:08.502 [CLF STEP 2 | clean_text()]   [15] changed = False
+15:36:08.502 [CLF STEP 2 | clean_text()]   [15] cleaned = 'Fire incident gi-report sa Poblacion Occidental, Consolacion around 2:31 PM. kinahanglan ug clothes ug medicines.'
+15:36:08.516 [CLF STEP 3 | tokenizer] tokenized. input_ids shape = (16, 35) (batch, padded_len)
+15:36:08.517 [CLF STEP 3 | tokenizer]   [0] 33 tokens kept (full length 33, max 256, truncated = False)
+15:36:08.518 [CLF STEP 3 | tokenizer]   [0] tokens = ['<s>', '▁Need', '▁', 'rescu', 'e', '▁po', '▁sa', '▁Br', 'gy', '.', '▁Casi', 'li', ',', '▁Con', 'sola', 'cion', ',', '▁Ce', 'bu', '.', '▁Tuma', 'taas', '▁pa', '▁rin', '▁ang', '▁baha', '▁at', '▁may', '▁mga', '▁batang', '▁kasama', '.', '</s>']
+15:36:08.519 [CLF STEP 3 | tokenizer]   [1] 25 tokens kept (full length 25, max 256, truncated = False)
+15:36:08.519 [CLF STEP 3 | tokenizer]   [1] tokens = ['<s>', '▁Fire', '▁response', '▁donation', '▁drive', '▁sa', '▁Compostela', '.', '▁Mayroon', '▁kaming', '▁gamot', '▁pero', '▁ku', 'lang', '▁pa', '▁ng', '▁pagkain', '.', '▁Vol', 'un', 'te', 'ers', '▁welcome', '.', '</s>']
+15:36:08.520 [CLF STEP 3 | tokenizer]   [2] 27 tokens kept (full length 27, max 256, truncated = False)
+15:36:08.520 [CLF STEP 3 | tokenizer]   [2] tokens = ['<s>', '▁Rescue', '▁volunteer', 's', '▁needed', '▁sa', '▁Cat', 'mon', '▁due', '▁to', '▁flood', '.', '▁Meet', '▁at', '▁the', '▁Municipal', '▁Plaza', '▁by', '▁7:00', '▁AM', '▁for', '▁de', 'plo', 'y', 'ment', '.', '</s>']
+15:36:08.523 [CLF STEP 3 | tokenizer]   [3] 33 tokens kept (full length 33, max 256, truncated = False)
+15:36:08.523 [CLF STEP 3 | tokenizer]   [3] tokens = ['<s>', '▁Fire', '▁victim', 's', '▁sa', '▁Cor', 'dova', '▁need', '▁immediate', '▁relief', '▁good', 's', '.', '▁Vol', 'un', 'te', 'ers', '▁', 'assemble', '▁at', '▁the', '▁Barang', 'ay', '▁Hall', '▁by', '▁9:00', '▁AM', '▁if', '▁pwede', '▁tum', 'ulong', '.', '</s>']
+15:36:08.523 [CLF STEP 3 | tokenizer]   [4] 34 tokens kept (full length 34, max 256, truncated = False)
+15:36:08.524 [CLF STEP 3 | tokenizer]   [4] tokens = ['<s>', '▁F', 'lood', '▁alert', '▁sa', '▁La', 'bang', 'on', ',', '▁Ce', 'bu', '▁City', '▁karo', 'ng', '▁11', ':29', '▁PM', '.', '▁A', 'mping', '▁mo', '▁tan', 'an', '.', '▁kina', 'hang', 'lan', '▁ug', '▁sanitari', 'es', '▁ug', '▁water', '.', '</s>']
+15:36:08.525 [CLF STEP 3 | tokenizer]   [5] 32 tokens kept (full length 32, max 256, truncated = False)
+15:36:08.525 [CLF STEP 3 | tokenizer]   [5] tokens = ['<s>', '▁Fire', '▁incident', '▁gi', '-', 'report', '▁sa', '▁Mari', 'gon', 'don', ',', '▁La', 'pu', '-', 'La', 'pu', '▁City', '▁around', '▁6', ':28', '▁AM', '.', '▁kina', 'hang', 'lan', '▁ug', '▁clothes', '▁ug', '▁sanitari', 'es', '.', '</s>']
+15:36:08.526 [CLF STEP 3 | tokenizer]   [6] 34 tokens kept (full length 34, max 256, truncated = False)
+15:36:08.526 [CLF STEP 3 | tokenizer]   [6] tokens = ['<s>', '▁Lands', 'li', 'de', '▁sa', '▁Pobla', 'cion', '▁Occidental', ',', '▁Con', 'sola', 'cion', '▁karo', 'ng', '▁10', ':13', '▁AM', '.', '▁Lik', 'ayi', '▁ang', '▁da', 'lan', '.', '▁kina', 'hang', 'lan', '▁ug', '▁medicine', 's', '▁ug', '▁water', '.', '</s>']
+15:36:08.527 [CLF STEP 3 | tokenizer]   [7] 35 tokens kept (full length 35, max 256, truncated = False)
+15:36:08.527 [CLF STEP 3 | tokenizer]   [7] tokens = ['<s>', '▁Ku', 's', 'og', '▁ang', '▁', 'ulan', '▁ug', '▁hang', 'in', '▁sa', '▁Pobla', 'cion', ',', '▁Bala', 'm', 'ban', '▁karo', 'ng', '▁7', ':27', '▁PM', '.', '▁kina', 'hang', 'lan', '▁namo', '▁ug', '▁food', 's', '▁ug', '▁sanitari', 'es', '.', '</s>']
+15:36:08.528 [CLF STEP 3 | tokenizer]   [8] 29 tokens kept (full length 29, max 256, truncated = False)
+15:36:08.528 [CLF STEP 3 | tokenizer]   [8] tokens = ['<s>', '▁Typ', 'ho', 'on', '▁effects', '▁sa', '▁Tu', 'lay', ',', '▁M', 'ing', 'lan', 'illa', '▁as', '▁of', '▁4', ':34', '▁AM', '.', '▁kina', 'hang', 'lan', '▁ug', '▁food', 's', '▁ug', '▁water', '.', '</s>']
+15:36:08.529 [CLF STEP 3 | tokenizer]   [9] 35 tokens kept (full length 35, max 256, truncated = False)
+15:36:08.530 [CLF STEP 3 | tokenizer]   [9] tokens = ['<s>', '▁F', 'lood', '▁alert', '▁sa', '▁Pobla', 'cion', '▁Occidental', ',', '▁Con', 'sola', 'cion', '▁karo', 'ng', '▁8', ':16', '▁PM', '.', '▁A', 'mping', '▁mo', '▁tan', 'an', '.', '▁kina', 'hang', 'lan', '▁ug', '▁food', 's', '▁ug', '▁sanitari', 'es', '.', '</s>']
+15:36:08.531 [CLF STEP 3 | tokenizer]   [10] 29 tokens kept (full length 29, max 256, truncated = False)
+15:36:08.533 [CLF STEP 3 | tokenizer]   [10] tokens = ['<s>', '▁Typ', 'ho', 'on', '▁effects', '▁sa', '▁Tu', 'lay', ',', '▁M', 'ing', 'lan', 'illa', '▁as', '▁of', '▁10', ':17', '▁PM', '.', '▁kina', 'hang', 'lan', '▁ug', '▁clothes', '▁ug', '▁sanitari', 'es', '.', '</s>']
+15:36:08.533 [CLF STEP 3 | tokenizer]   [11] 29 tokens kept (full length 29, max 256, truncated = False)
+15:36:08.533 [CLF STEP 3 | tokenizer]   [11] tokens = ['<s>', '▁Typ', 'ho', 'on', '▁effects', '▁sa', '▁Li', 'bur', 'on', ',', '▁Car', 'car', '▁City', '▁as', '▁of', '▁11', ':46', '▁PM', '.', '▁kina', 'hang', 'lan', '▁ug', '▁food', 's', '▁ug', '▁water', '.', '</s>']
+15:36:08.534 [CLF STEP 3 | tokenizer]   [12] 28 tokens kept (full length 28, max 256, truncated = False)
+15:36:08.535 [CLF STEP 3 | tokenizer]   [12] tokens = ['<s>', '▁Fire', '▁incident', '▁gi', '-', 'report', '▁sa', '▁Bani', 'lad', ',', '▁Manda', 'ue', '▁City', '▁around', '▁12', ':48', '▁PM', '.', '▁kina', 'hang', 'lan', '▁ug', '▁clothes', '▁ug', '▁sanitari', 'es', '.', '</s>']
+15:36:08.537 [CLF STEP 3 | tokenizer]   [13] 34 tokens kept (full length 34, max 256, truncated = False)
+15:36:08.537 [CLF STEP 3 | tokenizer]   [13] tokens = ['<s>', '▁Lands', 'li', 'de', '▁sa', '▁Pobla', 'cion', '▁Occidental', ',', '▁Con', 'sola', 'cion', '▁karo', 'ng', '▁4', ':27', '▁AM', '.', '▁Lik', 'ayi', '▁ang', '▁da', 'lan', '.', '▁kina', 'hang', 'lan', '▁ug', '▁medicine', 's', '▁ug', '▁water', '.', '</s>']
+15:36:08.539 [CLF STEP 3 | tokenizer]   [14] 31 tokens kept (full length 31, max 256, truncated = False)
+15:36:08.541 [CLF STEP 3 | tokenizer]   [14] tokens = ['<s>', '▁Typ', 'ho', 'on', '▁effects', '▁sa', '▁Pa', 'jo', ',', '▁La', 'pu', '-', 'La', 'pu', '▁City', '▁as', '▁of', '▁8', ':17', '▁AM', '.', '▁kina', 'hang', 'lan', '▁ug', '▁food', 's', '▁ug', '▁clothes', '.', '</s>']
+15:36:08.541 [CLF STEP 3 | tokenizer]   [15] 29 tokens kept (full length 29, max 256, truncated = False)
+15:36:08.542 [CLF STEP 3 | tokenizer]   [15] tokens = ['<s>', '▁Fire', '▁incident', '▁gi', '-', 'report', '▁sa', '▁Pobla', 'cion', '▁Occidental', ',', '▁Con', 'sola', 'cion', '▁around', '▁2', ':31', '▁PM', '.', '▁kina', 'hang', 'lan', '▁ug', '▁clothes', '▁ug', '▁medicine', 's', '.', '</s>']
+15:36:09.745 [CLF STEP 4 | forward()] forward pass done (encoder -> cls+mean pooling -> heads). logits shapes:
+15:36:09.746 [CLF STEP 4 | forward()]   role: (16, 3)
+15:36:09.746 [CLF STEP 4 | forward()]   urgency: (16, 4)
+15:36:09.747 [CLF STEP 4 | forward()]   disaster: (16, 6)
+15:36:09.747 [CLF STEP 4 | forward()]   intent: (16, 3)
+15:36:09.747 [CLF STEP 4 | forward()]   extraction: (16, 8)
+15:36:09.748 [CLF STEP 4 | forward()]   resource_count: (16, 1)
+15:36:09.751 [CLF STEP 5 | forward()] [0] softmax per classification task (sorted, best first):
+15:36:09.752 [CLF STEP 5 | forward()]   role       -> Victim 0.948 | Volunteer 0.042 | General Info 0.010
+15:36:09.753 [CLF STEP 5 | forward()]   urgency    -> Very High 0.993 | Low 0.004 | High 0.002 | Medium 0.001
+15:36:09.753 [CLF STEP 5 | forward()]   disaster   -> typhoon 0.419 | flood 0.240 | earthquake 0.106 | general disaster 0.104 | landslide 0.074 | fire 0.058
+15:36:09.754 [CLF STEP 5 | forward()]   intent     -> need 0.686 | offer 0.201 | none 0.114
+15:36:09.754 [CLF STEP 6 | select_topk_resources()] [0] resource_count regression output = 1.285 -> rounded/clamped k = 1
+15:36:09.755 [CLF STEP 6 | select_topk_resources()] [0] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.758 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.923
+15:36:09.767 [CLF STEP 6 | select_topk_resources()]     Water                        0.626
+15:36:09.768 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.454
+15:36:09.769 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.386
+15:36:09.769 [CLF STEP 6 | select_topk_resources()]     General Relief               0.315
+15:36:09.770 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.310
+15:36:09.771 [CLF STEP 6 | select_topk_resources()]     Food                         0.292
+15:36:09.771 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.145
+15:36:09.772 [CLF STEP 5 | forward()] [1] softmax per classification task (sorted, best first):
+15:36:09.772 [CLF STEP 5 | forward()]   role       -> General Info 0.784 | Volunteer 0.151 | Victim 0.065
+15:36:09.773 [CLF STEP 5 | forward()]   urgency    -> Low 0.368 | Medium 0.278 | High 0.270 | Very High 0.084
+15:36:09.773 [CLF STEP 5 | forward()]   disaster   -> fire 0.624 | landslide 0.115 | typhoon 0.084 | earthquake 0.076 | flood 0.056 | general disaster 0.046
+15:36:09.774 [CLF STEP 5 | forward()]   intent     -> none 0.484 | offer 0.365 | need 0.151
+15:36:09.774 [CLF STEP 6 | select_topk_resources()] [1] resource_count regression output = 0.461 -> rounded/clamped k = 0
+15:36:09.775 [CLF STEP 6 | select_topk_resources()] [1] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.776 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.580
+15:36:09.776 [CLF STEP 6 | select_topk_resources()]     Food                         0.477
+15:36:09.777 [CLF STEP 6 | select_topk_resources()]     General Relief               0.271
+15:36:09.777 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.253
+15:36:09.777 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.226
+15:36:09.778 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.210
+15:36:09.779 [CLF STEP 6 | select_topk_resources()]     Water                        0.107
+15:36:09.779 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.090
+15:36:09.780 [CLF STEP 5 | forward()] [2] softmax per classification task (sorted, best first):
+15:36:09.781 [CLF STEP 5 | forward()]   role       -> General Info 0.830 | Volunteer 0.148 | Victim 0.022
+15:36:09.782 [CLF STEP 5 | forward()]   urgency    -> Low 0.481 | Medium 0.325 | High 0.141 | Very High 0.053
+15:36:09.783 [CLF STEP 5 | forward()]   disaster   -> flood 0.360 | typhoon 0.249 | general disaster 0.137 | earthquake 0.094 | fire 0.086 | landslide 0.075
+15:36:09.797 [CLF STEP 5 | forward()]   intent     -> none 0.608 | offer 0.248 | need 0.144
+15:36:09.799 [CLF STEP 6 | select_topk_resources()] [2] resource_count regression output = 0.864 -> rounded/clamped k = 1
+15:36:09.814 [CLF STEP 6 | select_topk_resources()] [2] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.816 [CLF STEP 6 | select_topk_resources()]   * Water                        0.517
+15:36:09.822 [CLF STEP 6 | select_topk_resources()]     General Relief               0.297
+15:36:09.822 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.292
+15:36:09.823 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.242
+15:36:09.826 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.204
+15:36:09.826 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.197
+15:36:09.827 [CLF STEP 6 | select_topk_resources()]     Food                         0.111
+15:36:09.827 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.080
+15:36:09.827 [CLF STEP 5 | forward()] [3] softmax per classification task (sorted, best first):
+15:36:09.828 [CLF STEP 5 | forward()]   role       -> Victim 0.967 | General Info 0.018 | Volunteer 0.015
+15:36:09.828 [CLF STEP 5 | forward()]   urgency    -> Very High 0.619 | High 0.178 | Low 0.148 | Medium 0.054
+15:36:09.828 [CLF STEP 5 | forward()]   disaster   -> fire 0.323 | landslide 0.240 | typhoon 0.143 | flood 0.131 | earthquake 0.102 | general disaster 0.061
+15:36:09.828 [CLF STEP 5 | forward()]   intent     -> need 0.803 | none 0.118 | offer 0.079
+15:36:09.829 [CLF STEP 6 | select_topk_resources()] [3] resource_count regression output = 0.721 -> rounded/clamped k = 1
+15:36:09.830 [CLF STEP 6 | select_topk_resources()] [3] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.830 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.514
+15:36:09.831 [CLF STEP 6 | select_topk_resources()]     General Relief               0.499
+15:36:09.831 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.414
+15:36:09.832 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.310
+15:36:09.832 [CLF STEP 6 | select_topk_resources()]     Food                         0.289
+15:36:09.833 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.241
+15:36:09.834 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.165
+15:36:09.834 [CLF STEP 6 | select_topk_resources()]     Water                        0.108
+15:36:09.834 [CLF STEP 5 | forward()] [4] softmax per classification task (sorted, best first):
+15:36:09.835 [CLF STEP 5 | forward()]   role       -> Victim 0.989 | Volunteer 0.006 | General Info 0.004
+15:36:09.836 [CLF STEP 5 | forward()]   urgency    -> Very High 0.942 | High 0.029 | Low 0.024 | Medium 0.005
+15:36:09.836 [CLF STEP 5 | forward()]   disaster   -> typhoon 0.265 | flood 0.247 | earthquake 0.165 | landslide 0.159 | general disaster 0.101 | fire 0.062
+15:36:09.836 [CLF STEP 5 | forward()]   intent     -> need 0.870 | offer 0.068 | none 0.062
+15:36:09.837 [CLF STEP 6 | select_topk_resources()] [4] resource_count regression output = 1.267 -> rounded/clamped k = 1
+15:36:09.838 [CLF STEP 6 | select_topk_resources()] [4] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.838 [CLF STEP 6 | select_topk_resources()]   * Water                        0.944
+15:36:09.839 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.813
+15:36:09.840 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.541
+15:36:09.840 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.420
+15:36:09.841 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.416
+15:36:09.841 [CLF STEP 6 | select_topk_resources()]     Food                         0.232
+15:36:09.841 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.230
+15:36:09.842 [CLF STEP 6 | select_topk_resources()]     General Relief               0.215
+15:36:09.842 [CLF STEP 5 | forward()] [5] softmax per classification task (sorted, best first):
+15:36:09.842 [CLF STEP 5 | forward()]   role       -> Victim 0.987 | General Info 0.010 | Volunteer 0.003
+15:36:09.843 [CLF STEP 5 | forward()]   urgency    -> Very High 0.962 | Low 0.023 | High 0.011 | Medium 0.005
+15:36:09.844 [CLF STEP 5 | forward()]   disaster   -> landslide 0.274 | typhoon 0.234 | fire 0.213 | earthquake 0.137 | flood 0.102 | general disaster 0.040
+15:36:09.845 [CLF STEP 5 | forward()]   intent     -> need 0.871 | none 0.080 | offer 0.049
+15:36:09.845 [CLF STEP 6 | select_topk_resources()] [5] resource_count regression output = 0.981 -> rounded/clamped k = 1
+15:36:09.846 [CLF STEP 6 | select_topk_resources()] [5] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.846 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.738
+15:36:09.847 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.668
+15:36:09.847 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.645
+15:36:09.848 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.628
+15:36:09.848 [CLF STEP 6 | select_topk_resources()]     Water                        0.281
+15:36:09.848 [CLF STEP 6 | select_topk_resources()]     Food                         0.279
+15:36:09.849 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.184
+15:36:09.850 [CLF STEP 6 | select_topk_resources()]     General Relief               0.161
+15:36:09.850 [CLF STEP 5 | forward()] [6] softmax per classification task (sorted, best first):
+15:36:09.851 [CLF STEP 5 | forward()]   role       -> Victim 0.991 | Volunteer 0.006 | General Info 0.003
+15:36:09.851 [CLF STEP 5 | forward()]   urgency    -> Very High 0.967 | Low 0.020 | High 0.007 | Medium 0.007
+15:36:09.852 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.311 | landslide 0.289 | flood 0.135 | general disaster 0.106 | typhoon 0.098 | fire 0.061
+15:36:09.853 [CLF STEP 5 | forward()]   intent     -> need 0.669 | none 0.216 | offer 0.116
+15:36:09.853 [CLF STEP 6 | select_topk_resources()] [6] resource_count regression output = 0.740 -> rounded/clamped k = 1
+15:36:09.854 [CLF STEP 6 | select_topk_resources()] [6] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.854 [CLF STEP 6 | select_topk_resources()]   * Water                        0.893
+15:36:09.854 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.628
+15:36:09.855 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.571
+15:36:09.855 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.465
+15:36:09.856 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.302
+15:36:09.856 [CLF STEP 6 | select_topk_resources()]     Food                         0.292
+15:36:09.856 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.262
+15:36:09.857 [CLF STEP 6 | select_topk_resources()]     General Relief               0.215
+15:36:09.857 [CLF STEP 5 | forward()] [7] softmax per classification task (sorted, best first):
+15:36:09.858 [CLF STEP 5 | forward()]   role       -> Victim 0.997 | Volunteer 0.003 | General Info 0.001
+15:36:09.858 [CLF STEP 5 | forward()]   urgency    -> Very High 0.991 | Low 0.005 | High 0.003 | Medium 0.001
+15:36:09.859 [CLF STEP 5 | forward()]   disaster   -> typhoon 0.217 | landslide 0.211 | earthquake 0.209 | fire 0.135 | general disaster 0.132 | flood 0.097
+15:36:09.859 [CLF STEP 5 | forward()]   intent     -> need 0.824 | offer 0.145 | none 0.031
+15:36:09.860 [CLF STEP 6 | select_topk_resources()] [7] resource_count regression output = 1.309 -> rounded/clamped k = 1
+15:36:09.861 [CLF STEP 6 | select_topk_resources()] [7] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.861 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.889
+15:36:09.861 [CLF STEP 6 | select_topk_resources()]     Food                         0.873
+15:36:09.862 [CLF STEP 6 | select_topk_resources()]     Water                        0.578
+15:36:09.862 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.521
+15:36:09.863 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.514
+15:36:09.863 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.392
+15:36:09.863 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.356
+15:36:09.864 [CLF STEP 6 | select_topk_resources()]     General Relief               0.317
+15:36:09.864 [CLF STEP 5 | forward()] [8] softmax per classification task (sorted, best first):
+15:36:09.865 [CLF STEP 5 | forward()]   role       -> Victim 0.959 | General Info 0.035 | Volunteer 0.006
+15:36:09.866 [CLF STEP 5 | forward()]   urgency    -> Very High 0.564 | Low 0.256 | High 0.116 | Medium 0.063
+15:36:09.866 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.326 | typhoon 0.239 | landslide 0.159 | fire 0.114 | flood 0.097 | general disaster 0.064
+15:36:09.867 [CLF STEP 5 | forward()]   intent     -> none 0.428 | need 0.426 | offer 0.146
+15:36:09.868 [CLF STEP 6 | select_topk_resources()] [8] resource_count regression output = 0.573 -> rounded/clamped k = 1
+15:36:09.869 [CLF STEP 6 | select_topk_resources()] [8] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.869 [CLF STEP 6 | select_topk_resources()]   * Water                        0.816
+15:36:09.870 [CLF STEP 6 | select_topk_resources()]     Food                         0.699
+15:36:09.870 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.389
+15:36:09.870 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.313
+15:36:09.871 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.304
+15:36:09.872 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.295
+15:36:09.872 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.290
+15:36:09.873 [CLF STEP 6 | select_topk_resources()]     General Relief               0.185
+15:36:09.873 [CLF STEP 5 | forward()] [9] softmax per classification task (sorted, best first):
+15:36:09.874 [CLF STEP 5 | forward()]   role       -> Victim 0.995 | Volunteer 0.004 | General Info 0.001
+15:36:09.875 [CLF STEP 5 | forward()]   urgency    -> Very High 0.968 | High 0.019 | Low 0.011 | Medium 0.002
+15:36:09.876 [CLF STEP 5 | forward()]   disaster   -> flood 0.330 | typhoon 0.265 | landslide 0.128 | earthquake 0.111 | general disaster 0.104 | fire 0.063
+15:36:09.876 [CLF STEP 5 | forward()]   intent     -> need 0.914 | offer 0.055 | none 0.031
+15:36:09.877 [CLF STEP 6 | select_topk_resources()] [9] resource_count regression output = 1.696 -> rounded/clamped k = 2
+15:36:09.878 [CLF STEP 6 | select_topk_resources()] [9] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.878 [CLF STEP 6 | select_topk_resources()]   * Water                        0.949
+15:36:09.879 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.846
+15:36:09.879 [CLF STEP 6 | select_topk_resources()]     Food                         0.649
+15:36:09.880 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.423
+15:36:09.880 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.389
+15:36:09.881 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.343
+15:36:09.881 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.268
+15:36:09.881 [CLF STEP 6 | select_topk_resources()]     General Relief               0.266
+15:36:09.882 [CLF STEP 5 | forward()] [10] softmax per classification task (sorted, best first):
+15:36:09.882 [CLF STEP 5 | forward()]   role       -> Victim 0.973 | General Info 0.022 | Volunteer 0.005
+15:36:09.883 [CLF STEP 5 | forward()]   urgency    -> Very High 0.892 | Low 0.064 | Medium 0.028 | High 0.016
+15:36:09.883 [CLF STEP 5 | forward()]   disaster   -> typhoon 0.309 | earthquake 0.297 | landslide 0.141 | fire 0.133 | flood 0.077 | general disaster 0.042
+15:36:09.884 [CLF STEP 5 | forward()]   intent     -> need 0.473 | none 0.370 | offer 0.156
+15:36:09.885 [CLF STEP 6 | select_topk_resources()] [10] resource_count regression output = 0.791 -> rounded/clamped k = 1
+15:36:09.886 [CLF STEP 6 | select_topk_resources()] [10] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.886 [CLF STEP 6 | select_topk_resources()]   * Clothing and Bedding         0.600
+15:36:09.887 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.531
+15:36:09.888 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.487
+15:36:09.888 [CLF STEP 6 | select_topk_resources()]     Food                         0.460
+15:36:09.889 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.381
+15:36:09.890 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.327
+15:36:09.891 [CLF STEP 6 | select_topk_resources()]     General Relief               0.326
+15:36:09.891 [CLF STEP 6 | select_topk_resources()]     Water                        0.216
+15:36:09.892 [CLF STEP 5 | forward()] [11] softmax per classification task (sorted, best first):
+15:36:09.892 [CLF STEP 5 | forward()]   role       -> Victim 0.968 | General Info 0.027 | Volunteer 0.005
+15:36:09.893 [CLF STEP 5 | forward()]   urgency    -> Very High 0.475 | Low 0.287 | High 0.165 | Medium 0.073
+15:36:09.894 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.319 | typhoon 0.241 | landslide 0.173 | fire 0.118 | flood 0.085 | general disaster 0.064
+15:36:09.895 [CLF STEP 5 | forward()]   intent     -> need 0.439 | none 0.407 | offer 0.153
+15:36:09.895 [CLF STEP 6 | select_topk_resources()] [11] resource_count regression output = 0.650 -> rounded/clamped k = 1
+15:36:09.896 [CLF STEP 6 | select_topk_resources()] [11] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.897 [CLF STEP 6 | select_topk_resources()]   * Water                        0.809
+15:36:09.897 [CLF STEP 6 | select_topk_resources()]     Food                         0.718
+15:36:09.898 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.357
+15:36:09.898 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.344
+15:36:09.899 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.295
+15:36:09.899 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.294
+15:36:09.900 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.264
+15:36:09.900 [CLF STEP 6 | select_topk_resources()]     General Relief               0.215
+15:36:09.900 [CLF STEP 5 | forward()] [12] softmax per classification task (sorted, best first):
+15:36:09.901 [CLF STEP 5 | forward()]   role       -> Victim 0.996 | General Info 0.003 | Volunteer 0.001
+15:36:09.902 [CLF STEP 5 | forward()]   urgency    -> Very High 0.986 | Low 0.009 | High 0.003 | Medium 0.002
+15:36:09.902 [CLF STEP 5 | forward()]   disaster   -> landslide 0.286 | typhoon 0.230 | fire 0.207 | earthquake 0.127 | flood 0.099 | general disaster 0.051
+15:36:09.903 [CLF STEP 5 | forward()]   intent     -> need 0.932 | none 0.037 | offer 0.031
+15:36:09.903 [CLF STEP 6 | select_topk_resources()] [12] resource_count regression output = 1.101 -> rounded/clamped k = 1
+15:36:09.904 [CLF STEP 6 | select_topk_resources()] [12] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.905 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.830
+15:36:09.906 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.632
+15:36:09.907 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.597
+15:36:09.907 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.564
+15:36:09.908 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.305
+15:36:09.908 [CLF STEP 6 | select_topk_resources()]     Water                        0.273
+15:36:09.909 [CLF STEP 6 | select_topk_resources()]     Food                         0.272
+15:36:09.910 [CLF STEP 6 | select_topk_resources()]     General Relief               0.184
+15:36:09.910 [CLF STEP 5 | forward()] [13] softmax per classification task (sorted, best first):
+15:36:09.911 [CLF STEP 5 | forward()]   role       -> Victim 0.990 | Volunteer 0.006 | General Info 0.004
+15:36:09.912 [CLF STEP 5 | forward()]   urgency    -> Very High 0.965 | Low 0.021 | High 0.007 | Medium 0.007
+15:36:09.912 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.318 | landslide 0.286 | flood 0.134 | general disaster 0.107 | typhoon 0.096 | fire 0.060
+15:36:09.913 [CLF STEP 5 | forward()]   intent     -> need 0.666 | none 0.219 | offer 0.115
+15:36:09.914 [CLF STEP 6 | select_topk_resources()] [13] resource_count regression output = 0.732 -> rounded/clamped k = 1
+15:36:09.915 [CLF STEP 6 | select_topk_resources()] [13] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.915 [CLF STEP 6 | select_topk_resources()]   * Water                        0.899
+15:36:09.916 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.635
+15:36:09.917 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.557
+15:36:09.918 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.469
+15:36:09.918 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.301
+15:36:09.920 [CLF STEP 6 | select_topk_resources()]     Food                         0.289
+15:36:09.920 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.254
+15:36:09.921 [CLF STEP 6 | select_topk_resources()]     General Relief               0.211
+15:36:09.921 [CLF STEP 5 | forward()] [14] softmax per classification task (sorted, best first):
+15:36:09.922 [CLF STEP 5 | forward()]   role       -> Victim 0.927 | General Info 0.065 | Volunteer 0.008
+15:36:09.922 [CLF STEP 5 | forward()]   urgency    -> Very High 0.644 | Low 0.194 | Medium 0.106 | High 0.057
+15:36:09.923 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.297 | typhoon 0.292 | fire 0.149 | landslide 0.137 | flood 0.081 | general disaster 0.043
+15:36:09.923 [CLF STEP 5 | forward()]   intent     -> none 0.424 | need 0.319 | offer 0.257
+15:36:09.924 [CLF STEP 6 | select_topk_resources()] [14] resource_count regression output = 0.792 -> rounded/clamped k = 1
+15:36:09.924 [CLF STEP 6 | select_topk_resources()] [14] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.925 [CLF STEP 6 | select_topk_resources()]   * Food                         0.830
+15:36:09.925 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.579
+15:36:09.925 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.441
+15:36:09.926 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.366
+15:36:09.926 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.321
+15:36:09.927 [CLF STEP 6 | select_topk_resources()]     General Relief               0.293
+15:36:09.927 [CLF STEP 6 | select_topk_resources()]     Water                        0.246
+15:36:09.928 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.207
+15:36:09.928 [CLF STEP 5 | forward()] [15] softmax per classification task (sorted, best first):
+15:36:09.929 [CLF STEP 5 | forward()]   role       -> Victim 0.994 | General Info 0.005 | Volunteer 0.002
+15:36:09.930 [CLF STEP 5 | forward()]   urgency    -> Very High 0.880 | Low 0.062 | High 0.045 | Medium 0.013
+15:36:09.931 [CLF STEP 5 | forward()]   disaster   -> fire 0.283 | landslide 0.275 | typhoon 0.196 | earthquake 0.102 | flood 0.096 | general disaster 0.048
+15:36:09.932 [CLF STEP 5 | forward()]   intent     -> need 0.916 | none 0.051 | offer 0.034
+15:36:09.932 [CLF STEP 6 | select_topk_resources()] [15] resource_count regression output = 0.680 -> rounded/clamped k = 1
+15:36:09.933 [CLF STEP 6 | select_topk_resources()] [15] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:09.934 [CLF STEP 6 | select_topk_resources()]   * Sanitation                   0.683
+15:36:09.934 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.573
+15:36:09.935 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.544
+15:36:09.935 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.498
+15:36:09.936 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.473
+15:36:09.936 [CLF STEP 6 | select_topk_resources()]     Food                         0.321
+15:36:09.937 [CLF STEP 6 | select_topk_resources()]     Water                        0.267
+15:36:09.937 [CLF STEP 6 | select_topk_resources()]     General Relief               0.124
+15:36:09.939 [CLF STEP 7 | select_topk_resources()] [0] intent = 'need' (id 0); selected resource ids = [4]
+15:36:09.940 [CLF STEP 8 | select_topk_resources()] [0] routed to: needs -> {'Rescue': 0.923}
+15:36:09.940 [CLF STEP 9 | final row] [0] FINAL = {"role": "Victim", "role_conf": 0.9481459259986877, "urgency": "Very High", "urgency_conf": 0.9933151602745056, "disaster": "typhoon", "disaster_conf": 0.4185274541378021, "intent": "need", "intent_conf": 0.6859560608863831, "resource_count": 1, "needs": {"Rescue": 0.923}, "offers": {}}
+15:36:09.942 [CLF STEP 7 | select_topk_resources()] [1] intent = 'none' (id 2); selected resource ids = []
+15:36:09.942 [CLF STEP 7 | select_topk_resources()] [1] intent is neither need nor offer -> resources cleared
+15:36:09.942 [CLF STEP 8 | select_topk_resources()] [1] routed to: neither -> {}
+15:36:09.943 [CLF STEP 9 | final row] [1] FINAL = {"role": "General Info", "role_conf": 0.7841333746910095, "urgency": "Low", "urgency_conf": 0.3675246834754944, "disaster": "fire", "disaster_conf": 0.6238366365432739, "intent": "none", "intent_conf": 0.48412302136421204, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:09.944 [CLF STEP 7 | select_topk_resources()] [2] intent = 'none' (id 2); selected resource ids = [7]
+15:36:09.944 [CLF STEP 7 | select_topk_resources()] [2] intent is neither need nor offer -> resources cleared
+15:36:09.944 [CLF STEP 8 | select_topk_resources()] [2] routed to: neither -> {}
+15:36:09.945 [CLF STEP 9 | final row] [2] FINAL = {"role": "General Info", "role_conf": 0.8298611044883728, "urgency": "Low", "urgency_conf": 0.4810388684272766, "disaster": "flood", "disaster_conf": 0.35972675681114197, "intent": "none", "intent_conf": 0.6081310510635376, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:09.946 [CLF STEP 7 | select_topk_resources()] [3] intent = 'need' (id 0); selected resource ids = [4]
+15:36:09.947 [CLF STEP 8 | select_topk_resources()] [3] routed to: needs -> {'Rescue': 0.514}
+15:36:09.947 [CLF STEP 9 | final row] [3] FINAL = {"role": "Victim", "role_conf": 0.9672906994819641, "urgency": "Very High", "urgency_conf": 0.6194178462028503, "disaster": "fire", "disaster_conf": 0.32267916202545166, "intent": "need", "intent_conf": 0.8033097386360168, "resource_count": 1, "needs": {"Rescue": 0.514}, "offers": {}}
+15:36:09.948 [CLF STEP 7 | select_topk_resources()] [4] intent = 'need' (id 0); selected resource ids = [7]
+15:36:09.949 [CLF STEP 8 | select_topk_resources()] [4] routed to: needs -> {'Water': 0.944}
+15:36:09.950 [CLF STEP 9 | final row] [4] FINAL = {"role": "Victim", "role_conf": 0.9894046783447266, "urgency": "Very High", "urgency_conf": 0.942384660243988, "disaster": "typhoon", "disaster_conf": 0.2654765546321869, "intent": "need", "intent_conf": 0.8699473142623901, "resource_count": 1, "needs": {"Water": 0.944}, "offers": {}}
+15:36:09.951 [CLF STEP 7 | select_topk_resources()] [5] intent = 'need' (id 0); selected resource ids = [4]
+15:36:09.951 [CLF STEP 8 | select_topk_resources()] [5] routed to: needs -> {'Rescue': 0.738}
+15:36:09.952 [CLF STEP 9 | final row] [5] FINAL = {"role": "Victim", "role_conf": 0.987295925617218, "urgency": "Very High", "urgency_conf": 0.9617770910263062, "disaster": "landslide", "disaster_conf": 0.2739447057247162, "intent": "need", "intent_conf": 0.8707969188690186, "resource_count": 1, "needs": {"Rescue": 0.738}, "offers": {}}
+15:36:09.953 [CLF STEP 7 | select_topk_resources()] [6] intent = 'need' (id 0); selected resource ids = [7]
+15:36:09.953 [CLF STEP 8 | select_topk_resources()] [6] routed to: needs -> {'Water': 0.893}
+15:36:09.953 [CLF STEP 9 | final row] [6] FINAL = {"role": "Victim", "role_conf": 0.9905536770820618, "urgency": "Very High", "urgency_conf": 0.9668582081794739, "disaster": "earthquake", "disaster_conf": 0.3112678527832031, "intent": "need", "intent_conf": 0.6686291694641113, "resource_count": 1, "needs": {"Water": 0.893}, "offers": {}}
+15:36:09.954 [CLF STEP 7 | select_topk_resources()] [7] intent = 'need' (id 0); selected resource ids = [4]
+15:36:09.965 [CLF STEP 8 | select_topk_resources()] [7] routed to: needs -> {'Rescue': 0.889}
+15:36:09.965 [CLF STEP 9 | final row] [7] FINAL = {"role": "Victim", "role_conf": 0.9965665340423584, "urgency": "Very High", "urgency_conf": 0.9910767078399658, "disaster": "typhoon", "disaster_conf": 0.21689879894256592, "intent": "need", "intent_conf": 0.8238862752914429, "resource_count": 1, "needs": {"Rescue": 0.889}, "offers": {}}
+15:36:09.967 [CLF STEP 7 | select_topk_resources()] [8] intent = 'none' (id 2); selected resource ids = [7]
+15:36:09.967 [CLF STEP 7 | select_topk_resources()] [8] intent is neither need nor offer -> resources cleared
+15:36:09.968 [CLF STEP 8 | select_topk_resources()] [8] routed to: neither -> {}
+15:36:09.969 [CLF STEP 9 | final row] [8] FINAL = {"role": "Victim", "role_conf": 0.9594144821166992, "urgency": "Very High", "urgency_conf": 0.5644070506095886, "disaster": "earthquake", "disaster_conf": 0.3263191878795624, "intent": "none", "intent_conf": 0.427641361951828, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:09.970 [CLF STEP 7 | select_topk_resources()] [9] intent = 'need' (id 0); selected resource ids = [4, 7]
+15:36:09.970 [CLF STEP 8 | select_topk_resources()] [9] routed to: needs -> {'Water': 0.949, 'Rescue': 0.846}
+15:36:09.971 [CLF STEP 9 | final row] [9] FINAL = {"role": "Victim", "role_conf": 0.994662344455719, "urgency": "Very High", "urgency_conf": 0.968341052532196, "disaster": "flood", "disaster_conf": 0.3298918604850769, "intent": "need", "intent_conf": 0.9142682552337646, "resource_count": 2, "needs": {"Water": 0.949, "Rescue": 0.846}, "offers": {}}
+15:36:09.973 [CLF STEP 7 | select_topk_resources()] [10] intent = 'need' (id 0); selected resource ids = [0]
+15:36:09.973 [CLF STEP 8 | select_topk_resources()] [10] routed to: needs -> {'Clothing and Bedding': 0.6}
+15:36:09.974 [CLF STEP 9 | final row] [10] FINAL = {"role": "Victim", "role_conf": 0.9733980298042297, "urgency": "Very High", "urgency_conf": 0.8920449614524841, "disaster": "typhoon", "disaster_conf": 0.3088962435722351, "intent": "need", "intent_conf": 0.47333428263664246, "resource_count": 1, "needs": {"Clothing and Bedding": 0.6}, "offers": {}}
+15:36:09.976 [CLF STEP 7 | select_topk_resources()] [11] intent = 'need' (id 0); selected resource ids = [7]
+15:36:09.977 [CLF STEP 8 | select_topk_resources()] [11] routed to: needs -> {'Water': 0.809}
+15:36:09.977 [CLF STEP 9 | final row] [11] FINAL = {"role": "Victim", "role_conf": 0.9679581522941589, "urgency": "Very High", "urgency_conf": 0.47495248913764954, "disaster": "earthquake", "disaster_conf": 0.3186170756816864, "intent": "need", "intent_conf": 0.43929430842399597, "resource_count": 1, "needs": {"Water": 0.809}, "offers": {}}
+15:36:09.981 [CLF STEP 7 | select_topk_resources()] [12] intent = 'need' (id 0); selected resource ids = [4]
+15:36:09.986 [CLF STEP 8 | select_topk_resources()] [12] routed to: needs -> {'Rescue': 0.83}
+15:36:09.993 [CLF STEP 9 | final row] [12] FINAL = {"role": "Victim", "role_conf": 0.9958696961402893, "urgency": "Very High", "urgency_conf": 0.9862099289894104, "disaster": "landslide", "disaster_conf": 0.2856499254703522, "intent": "need", "intent_conf": 0.9322173595428467, "resource_count": 1, "needs": {"Rescue": 0.83}, "offers": {}}
+15:36:09.998 [CLF STEP 7 | select_topk_resources()] [13] intent = 'need' (id 0); selected resource ids = [7]
+15:36:09.999 [CLF STEP 8 | select_topk_resources()] [13] routed to: needs -> {'Water': 0.899}
+15:36:10.000 [CLF STEP 9 | final row] [13] FINAL = {"role": "Victim", "role_conf": 0.9896532893180847, "urgency": "Very High", "urgency_conf": 0.9647789001464844, "disaster": "earthquake", "disaster_conf": 0.3175598084926605, "intent": "need", "intent_conf": 0.6656635403633118, "resource_count": 1, "needs": {"Water": 0.899}, "offers": {}}
+15:36:10.003 [CLF STEP 7 | select_topk_resources()] [14] intent = 'none' (id 2); selected resource ids = [1]
+15:36:10.004 [CLF STEP 7 | select_topk_resources()] [14] intent is neither need nor offer -> resources cleared
+15:36:10.011 [CLF STEP 8 | select_topk_resources()] [14] routed to: neither -> {}
+15:36:10.014 [CLF STEP 9 | final row] [14] FINAL = {"role": "Victim", "role_conf": 0.926525890827179, "urgency": "Very High", "urgency_conf": 0.6437381505966187, "disaster": "earthquake", "disaster_conf": 0.297091007232666, "intent": "none", "intent_conf": 0.4237326383590698, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:10.016 [CLF STEP 7 | select_topk_resources()] [15] intent = 'need' (id 0); selected resource ids = [5]
+15:36:10.017 [CLF STEP 8 | select_topk_resources()] [15] routed to: needs -> {'Sanitation': 0.683}
+15:36:10.018 [CLF STEP 9 | final row] [15] FINAL = {"role": "Victim", "role_conf": 0.9937385320663452, "urgency": "Very High", "urgency_conf": 0.8802264928817749, "disaster": "fire", "disaster_conf": 0.28259241580963135, "intent": "need", "intent_conf": 0.915736734867096, "resource_count": 1, "needs": {"Sanitation": 0.683}, "offers": {}}
+15:36:10.019 [CLF ROUTE | /classifier/predict] chunk 2: items 16-31 ids=['at://did:plc:3742jgxmnhyxhzijwz3ysm4e/app.bsky.feed.post/3msbb66hsgt2v', 'at://did:plc:cwjvp47lgxbvmxt4l4cg6yzq/app.bsky.feed.post/3msb4uzlopc25', 'at://did:plc:cwjvp47lgxbvmxt4l4cg6yzq/app.bsky.feed.post/3msb4i6vr7n2v', 'at://did:plc:cwjvp47lgxbvmxt4l4cg6yzq/app.bsky.feed.post/3msb4cmqb6e2p', 'at://did:plc:cwjvp47lgxbvmxt4l4cg6yzq/app.bsky.feed.post/3msb3zowrik24', 'at://did:plc:cwjvp47lgxbvmxt4l4cg6yzq/app.bsky.feed.post/3msb36zzmzx2b', 'at://did:plc:cwjvp47lgxbvmxt4l4cg6yzq/app.bsky.feed.post/3msb2xydcqu2j', 'at://did:plc:cwjvp47lgxbvmxt4l4cg6yzq/app.bsky.feed.post/3msb2kbyjeu22', 'at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3ms7zhl3xkc2f', 'at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3ms647n4rik2f', 'at://did:plc:hmgbggxs7iy4vcn7hgyjyjsa/app.bsky.feed.post/3mrs7sfi6gd2z', 'at://did:plc:2gugjx6x6nhgkqj2kybwp36g/app.bsky.feed.post/3mrpn77ryrc2m', 'at://did:plc:2gugjx6x6nhgkqj2kybwp36g/app.bsky.feed.post/3mrpmfmgu322m', 'at://did:plc:2gugjx6x6nhgkqj2kybwp36g/app.bsky.feed.post/3mrpmesi7yk2m', 'at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3mrpkssylzc2e', 'at://did:plc:2br4xcdfepih3iqdueg6zwqb/app.bsky.feed.post/3mrp6wvqtg22c']
+15:36:10.020 [CLF MAP] ==== FOR EVERY POST ====
+15:36:10.020 [CLF STEP 1 | predict()] received 16 text(s)
+15:36:10.021 [CLF STEP 1 | predict()]   [0] 'Nag-evacuate ang uban human sa linog karong 6:14 AM sa Dumlog, Talisay City. kinahanglan mi ug foods ug water.'
+15:36:10.021 [CLF STEP 1 | predict()]   [1] 'Landslide sa Banilad, Mandaue City karong 12:24 AM. Likayi ang dalan.'
+15:36:10.021 [CLF STEP 1 | predict()]   [2] 'Fire incident gi-report sa Mabolo, Cebu City around 4:49 AM.'
+15:36:10.021 [CLF STEP 1 | predict()]   [3] 'Flood alert sa Subangdaku, Mandaue City karong 9:16 AM. Amping mo tanan.'
+15:36:10.022 [CLF STEP 1 | predict()]   [4] 'Kusog ang ulan ug hangin sa Poblacion Ward, Minglanilla karong 2:28 PM.'
+15:36:10.022 [CLF STEP 1 | predict()]   [5] 'Kusog ang ulan ug hangin sa Liburon, Carcar City karong 5:27 PM.'
+15:36:10.022 [CLF STEP 1 | predict()]   [6] 'Linog na-feel sa Arpili, Balamban karong 8:50 AM.'
+15:36:10.022 [CLF STEP 1 | predict()]   [7] 'Linog na-feel sa Liburon, Carcar City karong 9:53 PM.'
+15:36:10.022 [CLF STEP 1 | predict()]   [8] 'Cebu City Government — Cebu City Government Plans to Convert Land into Flood Reservoir #CebuCityGovernment #News'
+15:36:10.023 [CLF STEP 1 | predict()]   [9] 'Cebu — Cebu Archbishop Calls on Faithful to Aid Flood Victims #Cebu #News'
+15:36:10.024 [CLF STEP 1 | predict()]   [10] '#Earthquake (#Lindol) (#Philippines)\n🌍 New Earthquake 🌍\n📍 Location: Cebu, Philippines\n📏 Magnitude (M): 5.2\n🔽 Depth: 123.86 km\n⏰ Time: 2026-07-29 15:10:43 UTC\n🔗 Source: BMKG\nKeep calm and stay safe. Felt it? Help others by reporting.'
+15:36:10.025 [CLF STEP 1 | predict()]   [11] 'Volunteer engineers assessing landslide damage today.\n\n📍Brgy. Bonbon, Cebu'
+15:36:10.026 [CLF STEP 1 | predict()]   [12] 'Church volunteers are accepting donations of clothes, blankets, and school supplies for fire victims.\n📍Our Lady of Lourdes Parish, Cebu City\nSept. 12'
+15:36:10.026 [CLF STEP 1 | predict()]   [13] '🚒 Volunteer firefighters are now responding around Brgy. Mambaling, Cebu City. If your family needs temporary shelter after the fire, proceed to the covered court.\n📞 0917-555-5001\n#FirePH #Volunteer'
+15:36:10.027 [CLF STEP 1 | predict()]   [14] 'Dakbayan — Fire Destroys Illegal Drugs Worth Over P676 Million in Cebu City #Dakbayan #News'
+15:36:10.027 [CLF STEP 1 | predict()]   [15] 'Our barangay health center was badly damaged by the quake. Patients are now outside without treatment.\n📍Asturias, Cebu\n#EarthquakePH'
+15:36:10.027 [CLF STEP 2 | clean_text()] cleaning (excel escapes -> ftfy=OFF, not installed -> strip)
+15:36:10.028 [CLF STEP 2 | clean_text()]   [0] changed = False
+15:36:10.028 [CLF STEP 2 | clean_text()]   [0] cleaned = 'Nag-evacuate ang uban human sa linog karong 6:14 AM sa Dumlog, Talisay City. kinahanglan mi ug foods ug water.'
+15:36:10.028 [CLF STEP 2 | clean_text()]   [1] changed = False
+15:36:10.028 [CLF STEP 2 | clean_text()]   [1] cleaned = 'Landslide sa Banilad, Mandaue City karong 12:24 AM. Likayi ang dalan.'
+15:36:10.028 [CLF STEP 2 | clean_text()]   [2] changed = False
+15:36:10.029 [CLF STEP 2 | clean_text()]   [2] cleaned = 'Fire incident gi-report sa Mabolo, Cebu City around 4:49 AM.'
+15:36:10.029 [CLF STEP 2 | clean_text()]   [3] changed = False
+15:36:10.029 [CLF STEP 2 | clean_text()]   [3] cleaned = 'Flood alert sa Subangdaku, Mandaue City karong 9:16 AM. Amping mo tanan.'
+15:36:10.030 [CLF STEP 2 | clean_text()]   [4] changed = False
+15:36:10.030 [CLF STEP 2 | clean_text()]   [4] cleaned = 'Kusog ang ulan ug hangin sa Poblacion Ward, Minglanilla karong 2:28 PM.'
+15:36:10.030 [CLF STEP 2 | clean_text()]   [5] changed = False
+15:36:10.031 [CLF STEP 2 | clean_text()]   [5] cleaned = 'Kusog ang ulan ug hangin sa Liburon, Carcar City karong 5:27 PM.'
+15:36:10.031 [CLF STEP 2 | clean_text()]   [6] changed = False
+15:36:10.031 [CLF STEP 2 | clean_text()]   [6] cleaned = 'Linog na-feel sa Arpili, Balamban karong 8:50 AM.'
+15:36:10.032 [CLF STEP 2 | clean_text()]   [7] changed = False
+15:36:10.032 [CLF STEP 2 | clean_text()]   [7] cleaned = 'Linog na-feel sa Liburon, Carcar City karong 9:53 PM.'
+15:36:10.032 [CLF STEP 2 | clean_text()]   [8] changed = False
+15:36:10.032 [CLF STEP 2 | clean_text()]   [8] cleaned = 'Cebu City Government — Cebu City Government Plans to Convert Land into Flood Reservoir #CebuCityGovernment #News'
+15:36:10.033 [CLF STEP 2 | clean_text()]   [9] changed = False
+15:36:10.033 [CLF STEP 2 | clean_text()]   [9] cleaned = 'Cebu — Cebu Archbishop Calls on Faithful to Aid Flood Victims #Cebu #News'
+15:36:10.034 [CLF STEP 2 | clean_text()]   [10] changed = False
+15:36:10.034 [CLF STEP 2 | clean_text()]   [10] cleaned = '#Earthquake (#Lindol) (#Philippines)\n🌍 New Earthquake 🌍\n📍 Location: Cebu, Philippines\n📏 Magnitude (M): 5.2\n🔽 Depth: 123.86 km\n⏰ Time: 2026-07-29 15:10:43 UTC\n🔗 Source: BMKG\nKeep calm and stay safe. Felt it? Help others by reporting.'
+15:36:10.034 [CLF STEP 2 | clean_text()]   [11] changed = False
+15:36:10.034 [CLF STEP 2 | clean_text()]   [11] cleaned = 'Volunteer engineers assessing landslide damage today.\n\n📍Brgy. Bonbon, Cebu'
+15:36:10.035 [CLF STEP 2 | clean_text()]   [12] changed = False
+15:36:10.035 [CLF STEP 2 | clean_text()]   [12] cleaned = 'Church volunteers are accepting donations of clothes, blankets, and school supplies for fire victims.\n📍Our Lady of Lourdes Parish, Cebu City\nSept. 12'
+15:36:10.035 [CLF STEP 2 | clean_text()]   [13] changed = False
+15:36:10.036 [CLF STEP 2 | clean_text()]   [13] cleaned = '🚒 Volunteer firefighters are now responding around Brgy. Mambaling, Cebu City. If your family needs temporary shelter after the fire, proceed to the covered court.\n📞 0917-555-5001\n#FirePH #Volunteer'
+15:36:10.036 [CLF STEP 2 | clean_text()]   [14] changed = False
+15:36:10.037 [CLF STEP 2 | clean_text()]   [14] cleaned = 'Dakbayan — Fire Destroys Illegal Drugs Worth Over P676 Million in Cebu City #Dakbayan #News'
+15:36:10.037 [CLF STEP 2 | clean_text()]   [15] changed = False
+15:36:10.037 [CLF STEP 2 | clean_text()]   [15] cleaned = 'Our barangay health center was badly damaged by the quake. Patients are now outside without treatment.\n📍Asturias, Cebu\n#EarthquakePH'
+15:36:10.053 [CLF STEP 3 | tokenizer] tokenized. input_ids shape = (16, 88) (batch, padded_len)
+15:36:10.055 [CLF STEP 3 | tokenizer]   [0] 37 tokens kept (full length 37, max 256, truncated = False)
+15:36:10.055 [CLF STEP 3 | tokenizer]   [0] tokens = ['<s>', '▁Nag', '-', 'eva', 'cu', 'ate', '▁ang', '▁u', 'ban', '▁human', '▁sa', '▁li', 'nog', '▁karo', 'ng', '▁6', ':14', '▁AM', '▁sa', '▁Dum', 'log', ',', '▁Tal', 'isay', '▁City', '.', '▁kina', 'hang', 'lan', '▁mi', '▁ug', '▁food', 's', '▁ug', '▁water', '.', '</s>']
+15:36:10.057 [CLF STEP 3 | tokenizer]   [1] 24 tokens kept (full length 24, max 256, truncated = False)
+15:36:10.057 [CLF STEP 3 | tokenizer]   [1] tokens = ['<s>', '▁Lands', 'li', 'de', '▁sa', '▁Bani', 'lad', ',', '▁Manda', 'ue', '▁City', '▁karo', 'ng', '▁12', ':24', '▁AM', '.', '▁Lik', 'ayi', '▁ang', '▁da', 'lan', '.', '</s>']
+15:36:10.058 [CLF STEP 3 | tokenizer]   [2] 19 tokens kept (full length 19, max 256, truncated = False)
+15:36:10.059 [CLF STEP 3 | tokenizer]   [2] tokens = ['<s>', '▁Fire', '▁incident', '▁gi', '-', 'report', '▁sa', '▁Ma', 'bolo', ',', '▁Ce', 'bu', '▁City', '▁around', '▁4', ':49', '▁AM', '.', '</s>']
+15:36:10.060 [CLF STEP 3 | tokenizer]   [3] 26 tokens kept (full length 26, max 256, truncated = False)
+15:36:10.061 [CLF STEP 3 | tokenizer]   [3] tokens = ['<s>', '▁F', 'lood', '▁alert', '▁sa', '▁Sub', 'ang', 'da', 'ku', ',', '▁Manda', 'ue', '▁City', '▁karo', 'ng', '▁9', ':16', '▁AM', '.', '▁A', 'mping', '▁mo', '▁tan', 'an', '.', '</s>']
+15:36:10.062 [CLF STEP 3 | tokenizer]   [4] 27 tokens kept (full length 27, max 256, truncated = False)
+15:36:10.063 [CLF STEP 3 | tokenizer]   [4] tokens = ['<s>', '▁Ku', 's', 'og', '▁ang', '▁', 'ulan', '▁ug', '▁hang', 'in', '▁sa', '▁Pobla', 'cion', '▁War', 'd', ',', '▁M', 'ing', 'lan', 'illa', '▁karo', 'ng', '▁2', ':28', '▁PM', '.', '</s>']
+15:36:10.064 [CLF STEP 3 | tokenizer]   [5] 25 tokens kept (full length 25, max 256, truncated = False)
+15:36:10.066 [CLF STEP 3 | tokenizer]   [5] tokens = ['<s>', '▁Ku', 's', 'og', '▁ang', '▁', 'ulan', '▁ug', '▁hang', 'in', '▁sa', '▁Li', 'bur', 'on', ',', '▁Car', 'car', '▁City', '▁karo', 'ng', '▁5', ':27', '▁PM', '.', '</s>']
+15:36:10.068 [CLF STEP 3 | tokenizer]   [6] 21 tokens kept (full length 21, max 256, truncated = False)
+15:36:10.068 [CLF STEP 3 | tokenizer]   [6] tokens = ['<s>', '▁Li', 'nog', '▁na', '-', 'fe', 'el', '▁sa', '▁Ar', 'pili', ',', '▁Bala', 'm', 'ban', '▁karo', 'ng', '▁8', ':50', '▁AM', '.', '</s>']
+15:36:10.070 [CLF STEP 3 | tokenizer]   [7] 22 tokens kept (full length 22, max 256, truncated = False)
+15:36:10.070 [CLF STEP 3 | tokenizer]   [7] tokens = ['<s>', '▁Li', 'nog', '▁na', '-', 'fe', 'el', '▁sa', '▁Li', 'bur', 'on', ',', '▁Car', 'car', '▁City', '▁karo', 'ng', '▁9', ':53', '▁PM', '.', '</s>']
+15:36:10.072 [CLF STEP 3 | tokenizer]   [8] 31 tokens kept (full length 31, max 256, truncated = False)
+15:36:10.072 [CLF STEP 3 | tokenizer]   [8] tokens = ['<s>', '▁Ce', 'bu', '▁City', '▁Government', '▁—', '▁Ce', 'bu', '▁City', '▁Government', '▁Plan', 's', '▁to', '▁Con', 'vert', '▁Land', '▁into', '▁F', 'lood', '▁Reserv', 'oir', '▁#', 'Ce', 'bu', 'City', 'Go', 'vern', 'ment', '▁#', 'News', '</s>']
+15:36:10.074 [CLF STEP 3 | tokenizer]   [9] 29 tokens kept (full length 29, max 256, truncated = False)
+15:36:10.074 [CLF STEP 3 | tokenizer]   [9] tokens = ['<s>', '▁Ce', 'bu', '▁—', '▁Ce', 'bu', '▁Arch', 'bi', 'shop', '▁Call', 's', '▁on', '▁F', 'aith', 'ful', '▁to', '▁A', 'id', '▁F', 'lood', '▁Vic', 'tim', 's', '▁#', 'Ce', 'bu', '▁#', 'News', '</s>']
+15:36:10.077 [CLF STEP 3 | tokenizer]   [10] 88 tokens kept (full length 88, max 256, truncated = False)
+15:36:10.077 [CLF STEP 3 | tokenizer]   [10] tokens = ['<s>', '▁#', 'E', 'arth', 'qua', 'ke', '▁(', '#', 'L', 'in', 'dol', ')', '▁(', '#', 'Philip', 'pine', 's', ')', '▁', '🌍', '▁New', '▁Earth', 'qua', 'ke', '▁', '🌍', '▁', '📍', '▁Location', ':', '▁Ce', 'bu', ',', '▁Philippines', '▁', '<unk>', '▁Mag', 'nit', 'ude', '▁(', 'M', '):', '▁5.2', '▁', '<unk>', '▁De', 'p', 'th', ':', '▁123', '.', '86', '▁km', '▁', '⏰', '▁Time', ':', '▁20', '26', '-07-', '29', '▁15', ':10', ':43', '▁UTC', '▁', '🔗', '▁Source', ':', '▁BM', 'KG', '▁Keep', '▁calm', '▁and', '▁stay', '▁safe', '.', '▁Fel', 't', '▁it', '?', '▁Help', '▁others', '▁by', '▁report', 'ing', '.', '</s>']
+15:36:10.079 [CLF STEP 3 | tokenizer]   [11] 27 tokens kept (full length 27, max 256, truncated = False)
+15:36:10.080 [CLF STEP 3 | tokenizer]   [11] tokens = ['<s>', '▁Vol', 'un', 'te', 'er', '▁engineer', 's', '▁assess', 'ing', '▁lands', 'li', 'de', '▁damage', '▁today', '.', '▁', '📍', 'B', 'r', 'gy', '.', '▁Bon', 'bon', ',', '▁Ce', 'bu', '</s>']
+15:36:10.081 [CLF STEP 3 | tokenizer]   [12] 41 tokens kept (full length 41, max 256, truncated = False)
+15:36:10.082 [CLF STEP 3 | tokenizer]   [12] tokens = ['<s>', '▁Church', '▁volunteer', 's', '▁are', '▁accept', 'ing', '▁donation', 's', '▁of', '▁clothes', ',', '▁blank', 'ets', ',', '▁and', '▁school', '▁suppli', 'es', '▁for', '▁fire', '▁victim', 's', '.', '▁', '📍', 'O', 'ur', '▁Lady', '▁of', '▁Lourdes', '▁Paris', 'h', ',', '▁Ce', 'bu', '▁City', '▁Sept', '.', '▁12', '</s>']
+15:36:10.084 [CLF STEP 3 | tokenizer]   [13] 63 tokens kept (full length 63, max 256, truncated = False)
+15:36:10.084 [CLF STEP 3 | tokenizer]   [13] tokens = ['<s>', '▁', '<unk>', '▁Vol', 'un', 'te', 'er', '▁fire', 'fighter', 's', '▁are', '▁now', '▁respond', 'ing', '▁around', '▁Br', 'gy', '.', '▁M', 'amba', 'ling', ',', '▁Ce', 'bu', '▁City', '.', '▁If', '▁your', '▁family', '▁needs', '▁temporar', 'y', '▁she', 'lt', 'er', '▁after', '▁the', '▁fire', ',', '▁proceed', '▁to', '▁the', '▁covered', '▁court', '.', '▁', '📞', '▁09', '17', '-', '555', '-500', '1', '▁#', 'Fi', 're', 'PH', '▁#', 'Vol', 'un', 'te', 'er', '</s>']
+15:36:10.086 [CLF STEP 3 | tokenizer]   [14] 29 tokens kept (full length 29, max 256, truncated = False)
+15:36:10.087 [CLF STEP 3 | tokenizer]   [14] tokens = ['<s>', '▁Dak', 'bayan', '▁—', '▁Fire', '▁De', 'stro', 'ys', '▁Il', 'legal', '▁Drug', 's', '▁Wort', 'h', '▁Over', '▁P', '676', '▁Million', '▁in', '▁Ce', 'bu', '▁City', '▁#', 'D', 'ak', 'bayan', '▁#', 'News', '</s>']
+15:36:10.089 [CLF STEP 3 | tokenizer]   [15] 39 tokens kept (full length 39, max 256, truncated = False)
+15:36:10.090 [CLF STEP 3 | tokenizer]   [15] tokens = ['<s>', '▁Our', '▁barang', 'ay', '▁health', '▁center', '▁was', '▁bad', 'ly', '▁damage', 'd', '▁by', '▁the', '▁qua', 'ke', '.', '▁Patient', 's', '▁are', '▁now', '▁outside', '▁without', '▁treatment', '.', '▁', '📍', 'As', 'turi', 'as', ',', '▁Ce', 'bu', '▁#', 'E', 'arth', 'qua', 'ke', 'PH', '</s>']
+15:36:13.987 [CLF STEP 4 | forward()] forward pass done (encoder -> cls+mean pooling -> heads). logits shapes:
+15:36:13.987 [CLF STEP 4 | forward()]   role: (16, 3)
+15:36:13.997 [CLF STEP 4 | forward()]   urgency: (16, 4)
+15:36:14.013 [CLF STEP 4 | forward()]   disaster: (16, 6)
+15:36:14.020 [CLF STEP 4 | forward()]   intent: (16, 3)
+15:36:14.020 [CLF STEP 4 | forward()]   extraction: (16, 8)
+15:36:14.029 [CLF STEP 4 | forward()]   resource_count: (16, 1)
+15:36:14.166 [CLF STEP 5 | forward()] [0] softmax per classification task (sorted, best first):
+15:36:14.181 [CLF STEP 5 | forward()]   role       -> Victim 0.992 | Volunteer 0.006 | General Info 0.002
+15:36:14.190 [CLF STEP 5 | forward()]   urgency    -> Very High 0.972 | Low 0.016 | High 0.009 | Medium 0.003
+15:36:14.218 [CLF STEP 5 | forward()]   disaster   -> landslide 0.366 | earthquake 0.164 | typhoon 0.163 | general disaster 0.108 | fire 0.105 | flood 0.094
+15:36:14.232 [CLF STEP 5 | forward()]   intent     -> need 0.890 | offer 0.057 | none 0.054
+15:36:14.287 [CLF STEP 6 | select_topk_resources()] [0] resource_count regression output = 1.003 -> rounded/clamped k = 1
+15:36:14.288 [CLF STEP 6 | select_topk_resources()] [0] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:14.290 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.842
+15:36:14.293 [CLF STEP 6 | select_topk_resources()]     Water                        0.787
+15:36:14.294 [CLF STEP 6 | select_topk_resources()]     Food                         0.661
+15:36:14.298 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.461
+15:36:14.330 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.453
+15:36:14.345 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.401
+15:36:14.409 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.239
+15:36:14.418 [CLF STEP 6 | select_topk_resources()]     General Relief               0.217
+15:36:14.426 [CLF STEP 5 | forward()] [1] softmax per classification task (sorted, best first):
+15:36:14.470 [CLF STEP 5 | forward()]   role       -> Victim 0.965 | General Info 0.028 | Volunteer 0.007
+15:36:14.470 [CLF STEP 5 | forward()]   urgency    -> Very High 0.938 | Low 0.040 | Medium 0.017 | High 0.005
+15:36:14.505 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.325 | landslide 0.320 | flood 0.105 | typhoon 0.092 | fire 0.080 | general disaster 0.078
+15:36:14.521 [CLF STEP 5 | forward()]   intent     -> need 0.520 | none 0.361 | offer 0.119
+15:36:14.559 [CLF STEP 6 | select_topk_resources()] [1] resource_count regression output = 0.807 -> rounded/clamped k = 1
+15:36:14.580 [CLF STEP 6 | select_topk_resources()] [1] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:14.587 [CLF STEP 6 | select_topk_resources()]   * Medicines/Medical Care       0.500
+15:36:14.589 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.490
+15:36:14.599 [CLF STEP 6 | select_topk_resources()]     Food                         0.487
+15:36:14.629 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.415
+15:36:14.645 [CLF STEP 6 | select_topk_resources()]     Water                        0.396
+15:36:14.667 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.369
+15:36:14.667 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.314
+15:36:14.679 [CLF STEP 6 | select_topk_resources()]     General Relief               0.260
+15:36:14.689 [CLF STEP 5 | forward()] [2] softmax per classification task (sorted, best first):
+15:36:14.698 [CLF STEP 5 | forward()]   role       -> Victim 0.838 | General Info 0.153 | Volunteer 0.009
+15:36:14.713 [CLF STEP 5 | forward()]   urgency    -> Very High 0.708 | Low 0.194 | High 0.061 | Medium 0.037
+15:36:14.732 [CLF STEP 5 | forward()]   disaster   -> landslide 0.366 | fire 0.241 | typhoon 0.146 | earthquake 0.127 | flood 0.069 | general disaster 0.051
+15:36:14.766 [CLF STEP 5 | forward()]   intent     -> need 0.644 | none 0.272 | offer 0.083
+15:36:14.801 [CLF STEP 6 | select_topk_resources()] [2] resource_count regression output = 0.375 -> rounded/clamped k = 0
+15:36:14.809 [CLF STEP 6 | select_topk_resources()] [2] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:14.824 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.516
+15:36:14.833 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.462
+15:36:14.892 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.417
+15:36:14.909 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.331
+15:36:14.927 [CLF STEP 6 | select_topk_resources()]     Food                         0.316
+15:36:14.944 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.300
+15:36:14.959 [CLF STEP 6 | select_topk_resources()]     Water                        0.135
+15:36:14.984 [CLF STEP 6 | select_topk_resources()]     General Relief               0.119
+15:36:14.992 [CLF STEP 5 | forward()] [3] softmax per classification task (sorted, best first):
+15:36:15.028 [CLF STEP 5 | forward()]   role       -> Victim 0.906 | General Info 0.057 | Volunteer 0.038
+15:36:15.038 [CLF STEP 5 | forward()]   urgency    -> Very High 0.683 | Low 0.184 | High 0.092 | Medium 0.041
+15:36:15.040 [CLF STEP 5 | forward()]   disaster   -> flood 0.380 | typhoon 0.245 | general disaster 0.119 | earthquake 0.107 | landslide 0.104 | fire 0.044
+15:36:15.048 [CLF STEP 5 | forward()]   intent     -> need 0.607 | none 0.239 | offer 0.154
+15:36:15.083 [CLF STEP 6 | select_topk_resources()] [3] resource_count regression output = 1.053 -> rounded/clamped k = 1
+15:36:15.130 [CLF STEP 6 | select_topk_resources()] [3] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:15.150 [CLF STEP 6 | select_topk_resources()]   * Water                        0.903
+15:36:15.154 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.644
+15:36:15.176 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.375
+15:36:15.176 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.374
+15:36:15.201 [CLF STEP 6 | select_topk_resources()]     Food                         0.245
+15:36:15.212 [CLF STEP 6 | select_topk_resources()]     General Relief               0.242
+15:36:15.225 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.235
+15:36:15.243 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.132
+15:36:15.271 [CLF STEP 5 | forward()] [4] softmax per classification task (sorted, best first):
+15:36:15.296 [CLF STEP 5 | forward()]   role       -> Victim 0.521 | General Info 0.435 | Volunteer 0.044
+15:36:15.306 [CLF STEP 5 | forward()]   urgency    -> Very High 0.451 | Low 0.289 | Medium 0.235 | High 0.025
+15:36:15.327 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.305 | landslide 0.269 | fire 0.127 | typhoon 0.121 | general disaster 0.110 | flood 0.068
+15:36:15.343 [CLF STEP 5 | forward()]   intent     -> none 0.391 | need 0.348 | offer 0.261
+15:36:15.353 [CLF STEP 6 | select_topk_resources()] [4] resource_count regression output = 0.709 -> rounded/clamped k = 1
+15:36:15.375 [CLF STEP 6 | select_topk_resources()] [4] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:15.384 [CLF STEP 6 | select_topk_resources()]   * Food                         0.483
+15:36:15.392 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.481
+15:36:15.418 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.426
+15:36:15.419 [CLF STEP 6 | select_topk_resources()]     General Relief               0.383
+15:36:15.463 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.276
+15:36:15.475 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.258
+15:36:15.486 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.178
+15:36:15.495 [CLF STEP 6 | select_topk_resources()]     Water                        0.149
+15:36:15.500 [CLF STEP 5 | forward()] [5] softmax per classification task (sorted, best first):
+15:36:15.527 [CLF STEP 5 | forward()]   role       -> General Info 0.664 | Victim 0.269 | Volunteer 0.067
+15:36:15.551 [CLF STEP 5 | forward()]   urgency    -> Low 0.366 | Medium 0.327 | Very High 0.271 | High 0.036
+15:36:15.563 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.298 | landslide 0.209 | fire 0.170 | general disaster 0.133 | typhoon 0.111 | flood 0.078
+15:36:15.574 [CLF STEP 5 | forward()]   intent     -> none 0.503 | offer 0.312 | need 0.185
+15:36:15.592 [CLF STEP 6 | select_topk_resources()] [5] resource_count regression output = 0.402 -> rounded/clamped k = 0
+15:36:15.606 [CLF STEP 6 | select_topk_resources()] [5] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:15.609 [CLF STEP 6 | select_topk_resources()]     General Relief               0.493
+15:36:15.621 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.411
+15:36:15.656 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.385
+15:36:15.684 [CLF STEP 6 | select_topk_resources()]     Food                         0.272
+15:36:15.707 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.228
+15:36:15.715 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.214
+15:36:15.741 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.196
+15:36:15.754 [CLF STEP 6 | select_topk_resources()]     Water                        0.128
+15:36:15.761 [CLF STEP 5 | forward()] [6] softmax per classification task (sorted, best first):
+15:36:15.785 [CLF STEP 5 | forward()]   role       -> Victim 0.600 | General Info 0.358 | Volunteer 0.041
+15:36:15.792 [CLF STEP 5 | forward()]   urgency    -> Low 0.325 | Medium 0.304 | Very High 0.297 | High 0.074
+15:36:15.811 [CLF STEP 5 | forward()]   disaster   -> landslide 0.349 | earthquake 0.255 | fire 0.186 | typhoon 0.101 | general disaster 0.066 | flood 0.042
+15:36:15.850 [CLF STEP 5 | forward()]   intent     -> none 0.461 | need 0.322 | offer 0.217
+15:36:15.859 [CLF STEP 6 | select_topk_resources()] [6] resource_count regression output = 0.179 -> rounded/clamped k = 0
+15:36:15.885 [CLF STEP 6 | select_topk_resources()] [6] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:15.904 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.542
+15:36:15.904 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.392
+15:36:15.947 [CLF STEP 6 | select_topk_resources()]     Food                         0.344
+15:36:15.963 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.334
+15:36:16.016 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.301
+15:36:16.022 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.285
+15:36:16.023 [CLF STEP 6 | select_topk_resources()]     General Relief               0.191
+15:36:16.029 [CLF STEP 6 | select_topk_resources()]     Water                        0.141
+15:36:16.030 [CLF STEP 5 | forward()] [7] softmax per classification task (sorted, best first):
+15:36:16.031 [CLF STEP 5 | forward()]   role       -> Victim 0.533 | General Info 0.394 | Volunteer 0.074
+15:36:16.031 [CLF STEP 5 | forward()]   urgency    -> Low 0.339 | Medium 0.326 | Very High 0.288 | High 0.047
+15:36:16.042 [CLF STEP 5 | forward()]   disaster   -> landslide 0.311 | earthquake 0.308 | fire 0.164 | typhoon 0.093 | general disaster 0.080 | flood 0.044
+15:36:16.072 [CLF STEP 5 | forward()]   intent     -> none 0.488 | offer 0.266 | need 0.246
+15:36:16.103 [CLF STEP 6 | select_topk_resources()] [7] resource_count regression output = 0.069 -> rounded/clamped k = 0
+15:36:16.119 [CLF STEP 6 | select_topk_resources()] [7] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:16.145 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.532
+15:36:16.145 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.418
+15:36:16.146 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.278
+15:36:16.146 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.272
+15:36:16.147 [CLF STEP 6 | select_topk_resources()]     Food                         0.244
+15:36:16.147 [CLF STEP 6 | select_topk_resources()]     General Relief               0.209
+15:36:16.148 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.201
+15:36:16.151 [CLF STEP 6 | select_topk_resources()]     Water                        0.081
+15:36:16.151 [CLF STEP 5 | forward()] [8] softmax per classification task (sorted, best first):
+15:36:16.151 [CLF STEP 5 | forward()]   role       -> General Info 0.963 | Volunteer 0.025 | Victim 0.012
+15:36:16.152 [CLF STEP 5 | forward()]   urgency    -> Medium 0.478 | Low 0.387 | High 0.118 | Very High 0.018
+15:36:16.153 [CLF STEP 5 | forward()]   disaster   -> flood 0.318 | typhoon 0.286 | general disaster 0.158 | earthquake 0.101 | landslide 0.080 | fire 0.055
+15:36:16.154 [CLF STEP 5 | forward()]   intent     -> none 0.738 | offer 0.154 | need 0.108
+15:36:16.196 [CLF STEP 6 | select_topk_resources()] [8] resource_count regression output = 0.519 -> rounded/clamped k = 1
+15:36:16.219 [CLF STEP 6 | select_topk_resources()] [8] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:16.223 [CLF STEP 6 | select_topk_resources()]   * Water                        0.468
+15:36:16.223 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.271
+15:36:16.223 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.260
+15:36:16.223 [CLF STEP 6 | select_topk_resources()]     General Relief               0.224
+15:36:16.225 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.203
+15:36:16.227 [CLF STEP 6 | select_topk_resources()]     Food                         0.201
+15:36:16.230 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.114
+15:36:16.243 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.086
+15:36:16.260 [CLF STEP 5 | forward()] [9] softmax per classification task (sorted, best first):
+15:36:16.261 [CLF STEP 5 | forward()]   role       -> General Info 0.949 | Volunteer 0.036 | Victim 0.015
+15:36:16.261 [CLF STEP 5 | forward()]   urgency    -> Medium 0.488 | Low 0.383 | High 0.110 | Very High 0.019
+15:36:16.262 [CLF STEP 5 | forward()]   disaster   -> flood 0.303 | typhoon 0.270 | general disaster 0.184 | earthquake 0.119 | landslide 0.072 | fire 0.053
+15:36:16.263 [CLF STEP 5 | forward()]   intent     -> none 0.699 | offer 0.184 | need 0.117
+15:36:16.263 [CLF STEP 6 | select_topk_resources()] [9] resource_count regression output = 0.418 -> rounded/clamped k = 0
+15:36:16.263 [CLF STEP 6 | select_topk_resources()] [9] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:16.264 [CLF STEP 6 | select_topk_resources()]     Water                        0.458
+15:36:16.292 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.293
+15:36:16.294 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.244
+15:36:16.296 [CLF STEP 6 | select_topk_resources()]     General Relief               0.237
+15:36:16.297 [CLF STEP 6 | select_topk_resources()]     Food                         0.218
+15:36:16.314 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.212
+15:36:16.332 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.135
+15:36:16.333 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.091
+15:36:16.333 [CLF STEP 5 | forward()] [10] softmax per classification task (sorted, best first):
+15:36:16.334 [CLF STEP 5 | forward()]   role       -> General Info 0.951 | Volunteer 0.040 | Victim 0.009
+15:36:16.334 [CLF STEP 5 | forward()]   urgency    -> Medium 0.529 | Low 0.438 | Very High 0.017 | High 0.017
+15:36:16.334 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.440 | general disaster 0.210 | flood 0.101 | landslide 0.088 | fire 0.086 | typhoon 0.075
+15:36:16.334 [CLF STEP 5 | forward()]   intent     -> none 0.641 | offer 0.332 | need 0.027
+15:36:16.354 [CLF STEP 6 | select_topk_resources()] [10] resource_count regression output = -0.093 -> rounded/clamped k = 0
+15:36:16.374 [CLF STEP 6 | select_topk_resources()] [10] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:16.374 [CLF STEP 6 | select_topk_resources()]     General Relief               0.326
+15:36:16.374 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.231
+15:36:16.386 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.137
+15:36:16.402 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.111
+15:36:16.418 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.100
+15:36:16.424 [CLF STEP 6 | select_topk_resources()]     Water                        0.095
+15:36:16.434 [CLF STEP 6 | select_topk_resources()]     Food                         0.077
+15:36:16.481 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.066
+15:36:16.490 [CLF STEP 5 | forward()] [11] softmax per classification task (sorted, best first):
+15:36:16.491 [CLF STEP 5 | forward()]   role       -> General Info 0.843 | Volunteer 0.150 | Victim 0.007
+15:36:16.495 [CLF STEP 5 | forward()]   urgency    -> Medium 0.510 | Low 0.371 | High 0.080 | Very High 0.039
+15:36:16.512 [CLF STEP 5 | forward()]   disaster   -> landslide 0.404 | earthquake 0.215 | general disaster 0.154 | flood 0.104 | typhoon 0.065 | fire 0.058
+15:36:16.544 [CLF STEP 5 | forward()]   intent     -> none 0.710 | offer 0.268 | need 0.022
+15:36:16.589 [CLF STEP 6 | select_topk_resources()] [11] resource_count regression output = 0.301 -> rounded/clamped k = 0
+15:36:16.608 [CLF STEP 6 | select_topk_resources()] [11] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:16.640 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.353
+15:36:16.647 [CLF STEP 6 | select_topk_resources()]     General Relief               0.273
+15:36:16.649 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.232
+15:36:16.650 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.220
+15:36:16.651 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.144
+15:36:16.687 [CLF STEP 6 | select_topk_resources()]     Food                         0.144
+15:36:16.689 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.079
+15:36:16.718 [CLF STEP 6 | select_topk_resources()]     Water                        0.060
+15:36:16.747 [CLF STEP 5 | forward()] [12] softmax per classification task (sorted, best first):
+15:36:16.748 [CLF STEP 5 | forward()]   role       -> Volunteer 0.984 | General Info 0.008 | Victim 0.008
+15:36:16.793 [CLF STEP 5 | forward()]   urgency    -> High 0.483 | Very High 0.276 | Low 0.141 | Medium 0.100
+15:36:16.840 [CLF STEP 5 | forward()]   disaster   -> fire 0.279 | typhoon 0.181 | general disaster 0.176 | flood 0.173 | landslide 0.137 | earthquake 0.054
+15:36:16.841 [CLF STEP 5 | forward()]   intent     -> offer 0.685 | need 0.245 | none 0.070
+15:36:17.466 [CLF STEP 6 | select_topk_resources()] [12] resource_count regression output = 0.594 -> rounded/clamped k = 1
+15:36:17.480 [CLF STEP 6 | select_topk_resources()] [12] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:17.512 [CLF STEP 6 | select_topk_resources()]   * Sanitation                   0.639
+15:36:17.528 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.594
+15:36:17.547 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.494
+15:36:17.560 [CLF STEP 6 | select_topk_resources()]     General Relief               0.452
+15:36:17.592 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.423
+15:36:17.608 [CLF STEP 6 | select_topk_resources()]     Food                         0.289
+15:36:17.639 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.190
+15:36:17.644 [CLF STEP 6 | select_topk_resources()]     Water                        0.109
+15:36:17.644 [CLF STEP 5 | forward()] [13] softmax per classification task (sorted, best first):
+15:36:17.670 [CLF STEP 5 | forward()]   role       -> Volunteer 0.909 | General Info 0.074 | Victim 0.017
+15:36:17.688 [CLF STEP 5 | forward()]   urgency    -> Very High 0.732 | Low 0.123 | High 0.108 | Medium 0.037
+15:36:17.689 [CLF STEP 5 | forward()]   disaster   -> fire 0.341 | general disaster 0.221 | landslide 0.164 | typhoon 0.109 | earthquake 0.096 | flood 0.070
+15:36:17.717 [CLF STEP 5 | forward()]   intent     -> offer 0.615 | need 0.209 | none 0.176
+15:36:17.763 [CLF STEP 6 | select_topk_resources()] [13] resource_count regression output = 0.506 -> rounded/clamped k = 1
+15:36:17.808 [CLF STEP 6 | select_topk_resources()] [13] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:17.826 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.742
+15:36:17.859 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.732
+15:36:17.873 [CLF STEP 6 | select_topk_resources()]     General Relief               0.455
+15:36:17.914 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.255
+15:36:17.915 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.249
+15:36:17.921 [CLF STEP 6 | select_topk_resources()]     Food                         0.231
+15:36:17.959 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.173
+15:36:17.962 [CLF STEP 6 | select_topk_resources()]     Water                        0.028
+15:36:17.962 [CLF STEP 5 | forward()] [14] softmax per classification task (sorted, best first):
+15:36:17.968 [CLF STEP 5 | forward()]   role       -> General Info 0.950 | Volunteer 0.027 | Victim 0.023
+15:36:18.015 [CLF STEP 5 | forward()]   urgency    -> Low 0.458 | Medium 0.305 | High 0.200 | Very High 0.038
+15:36:18.080 [CLF STEP 5 | forward()]   disaster   -> fire 0.343 | flood 0.214 | typhoon 0.142 | landslide 0.132 | general disaster 0.091 | earthquake 0.078
+15:36:18.094 [CLF STEP 5 | forward()]   intent     -> none 0.711 | offer 0.161 | need 0.127
+15:36:18.129 [CLF STEP 6 | select_topk_resources()] [14] resource_count regression output = -0.143 -> rounded/clamped k = 0
+15:36:18.129 [CLF STEP 6 | select_topk_resources()] [14] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:18.170 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.426
+15:36:18.205 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.296
+15:36:18.217 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.232
+15:36:18.218 [CLF STEP 6 | select_topk_resources()]     General Relief               0.198
+15:36:18.237 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.175
+15:36:18.253 [CLF STEP 6 | select_topk_resources()]     Food                         0.158
+15:36:18.268 [CLF STEP 6 | select_topk_resources()]     Water                        0.078
+15:36:18.288 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.057
+15:36:18.289 [CLF STEP 5 | forward()] [15] softmax per classification task (sorted, best first):
+15:36:18.290 [CLF STEP 5 | forward()]   role       -> Victim 0.723 | General Info 0.226 | Volunteer 0.051
+15:36:18.316 [CLF STEP 5 | forward()]   urgency    -> Low 0.385 | Very High 0.342 | Medium 0.171 | High 0.103
+15:36:18.336 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.357 | general disaster 0.187 | landslide 0.129 | flood 0.124 | fire 0.108 | typhoon 0.095
+15:36:18.337 [CLF STEP 5 | forward()]   intent     -> none 0.459 | offer 0.292 | need 0.250
+15:36:18.397 [CLF STEP 6 | select_topk_resources()] [15] resource_count regression output = 0.673 -> rounded/clamped k = 1
+15:36:18.432 [CLF STEP 6 | select_topk_resources()] [15] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:18.436 [CLF STEP 6 | select_topk_resources()]   * Clothing and Bedding         0.354
+15:36:18.454 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.340
+15:36:18.462 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.309
+15:36:18.470 [CLF STEP 6 | select_topk_resources()]     Water                        0.240
+15:36:18.502 [CLF STEP 6 | select_topk_resources()]     Food                         0.220
+15:36:18.511 [CLF STEP 6 | select_topk_resources()]     General Relief               0.199
+15:36:18.534 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.159
+15:36:18.566 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.149
+15:36:18.631 [CLF STEP 7 | select_topk_resources()] [0] intent = 'need' (id 0); selected resource ids = [4]
+15:36:18.635 [CLF STEP 8 | select_topk_resources()] [0] routed to: needs -> {'Rescue': 0.842}
+15:36:18.636 [CLF STEP 9 | final row] [0] FINAL = {"role": "Victim", "role_conf": 0.9921408891677856, "urgency": "Very High", "urgency_conf": 0.9719772934913635, "disaster": "landslide", "disaster_conf": 0.3662741780281067, "intent": "need", "intent_conf": 0.8897569179534912, "resource_count": 1, "needs": {"Rescue": 0.842}, "offers": {}}
+15:36:18.744 [CLF STEP 7 | select_topk_resources()] [1] intent = 'need' (id 0); selected resource ids = [3]
+15:36:18.782 [CLF STEP 8 | select_topk_resources()] [1] routed to: needs -> {'Medicines/Medical Care': 0.5}
+15:36:18.800 [CLF STEP 9 | final row] [1] FINAL = {"role": "Victim", "role_conf": 0.965183675289154, "urgency": "Very High", "urgency_conf": 0.9377682209014893, "disaster": "earthquake", "disaster_conf": 0.3250403106212616, "intent": "need", "intent_conf": 0.5199941992759705, "resource_count": 1, "needs": {"Medicines/Medical Care": 0.5}, "offers": {}}
+15:36:18.825 [CLF STEP 7 | select_topk_resources()] [2] intent = 'need' (id 0); selected resource ids = []
+15:36:18.834 [CLF STEP 8 | select_topk_resources()] [2] routed to: needs -> {}
+15:36:18.849 [CLF STEP 9 | final row] [2] FINAL = {"role": "Victim", "role_conf": 0.8381916880607605, "urgency": "Very High", "urgency_conf": 0.708311140537262, "disaster": "landslide", "disaster_conf": 0.36624330282211304, "intent": "need", "intent_conf": 0.6443414092063904, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:18.930 [CLF STEP 7 | select_topk_resources()] [3] intent = 'need' (id 0); selected resource ids = [7]
+15:36:18.943 [CLF STEP 8 | select_topk_resources()] [3] routed to: needs -> {'Water': 0.903}
+15:36:18.961 [CLF STEP 9 | final row] [3] FINAL = {"role": "Victim", "role_conf": 0.905546247959137, "urgency": "Very High", "urgency_conf": 0.6834643483161926, "disaster": "flood", "disaster_conf": 0.3803275525569916, "intent": "need", "intent_conf": 0.6072643995285034, "resource_count": 1, "needs": {"Water": 0.903}, "offers": {}}
+15:36:19.070 [CLF STEP 7 | select_topk_resources()] [4] intent = 'none' (id 2); selected resource ids = [1]
+15:36:19.073 [CLF STEP 7 | select_topk_resources()] [4] intent is neither need nor offer -> resources cleared
+15:36:19.086 [CLF STEP 8 | select_topk_resources()] [4] routed to: neither -> {}
+15:36:19.091 [CLF STEP 9 | final row] [4] FINAL = {"role": "Victim", "role_conf": 0.5211719274520874, "urgency": "Very High", "urgency_conf": 0.45079705119132996, "disaster": "earthquake", "disaster_conf": 0.3051661550998688, "intent": "none", "intent_conf": 0.3911101818084717, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:19.109 [CLF STEP 7 | select_topk_resources()] [5] intent = 'none' (id 2); selected resource ids = []
+15:36:19.110 [CLF STEP 7 | select_topk_resources()] [5] intent is neither need nor offer -> resources cleared
+15:36:19.134 [CLF STEP 8 | select_topk_resources()] [5] routed to: neither -> {}
+15:36:19.158 [CLF STEP 9 | final row] [5] FINAL = {"role": "General Info", "role_conf": 0.6644201874732971, "urgency": "Low", "urgency_conf": 0.36632040143013, "disaster": "earthquake", "disaster_conf": 0.29833757877349854, "intent": "none", "intent_conf": 0.5033515095710754, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:19.165 [CLF STEP 7 | select_topk_resources()] [6] intent = 'none' (id 2); selected resource ids = []
+15:36:19.168 [CLF STEP 7 | select_topk_resources()] [6] intent is neither need nor offer -> resources cleared
+15:36:19.169 [CLF STEP 8 | select_topk_resources()] [6] routed to: neither -> {}
+15:36:19.171 [CLF STEP 9 | final row] [6] FINAL = {"role": "Victim", "role_conf": 0.6003738045692444, "urgency": "Low", "urgency_conf": 0.3247429132461548, "disaster": "landslide", "disaster_conf": 0.34882110357284546, "intent": "none", "intent_conf": 0.46141180396080017, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:19.255 [CLF STEP 7 | select_topk_resources()] [7] intent = 'none' (id 2); selected resource ids = []
+15:36:19.255 [CLF STEP 7 | select_topk_resources()] [7] intent is neither need nor offer -> resources cleared
+15:36:19.256 [CLF STEP 8 | select_topk_resources()] [7] routed to: neither -> {}
+15:36:19.257 [CLF STEP 9 | final row] [7] FINAL = {"role": "Victim", "role_conf": 0.5326626300811768, "urgency": "Low", "urgency_conf": 0.3394632041454315, "disaster": "landslide", "disaster_conf": 0.31130024790763855, "intent": "none", "intent_conf": 0.48765674233436584, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:19.259 [CLF STEP 7 | select_topk_resources()] [8] intent = 'none' (id 2); selected resource ids = [7]
+15:36:19.260 [CLF STEP 7 | select_topk_resources()] [8] intent is neither need nor offer -> resources cleared
+15:36:19.293 [CLF STEP 8 | select_topk_resources()] [8] routed to: neither -> {}
+15:36:19.305 [CLF STEP 9 | final row] [8] FINAL = {"role": "General Info", "role_conf": 0.9630036354064941, "urgency": "Medium", "urgency_conf": 0.4775916039943695, "disaster": "flood", "disaster_conf": 0.3184259235858917, "intent": "none", "intent_conf": 0.7382354736328125, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:19.401 [CLF STEP 7 | select_topk_resources()] [9] intent = 'none' (id 2); selected resource ids = []
+15:36:19.419 [CLF STEP 7 | select_topk_resources()] [9] intent is neither need nor offer -> resources cleared
+15:36:19.431 [CLF STEP 8 | select_topk_resources()] [9] routed to: neither -> {}
+15:36:19.439 [CLF STEP 9 | final row] [9] FINAL = {"role": "General Info", "role_conf": 0.9489704966545105, "urgency": "Medium", "urgency_conf": 0.4878889322280884, "disaster": "flood", "disaster_conf": 0.30273139476776123, "intent": "none", "intent_conf": 0.699295163154602, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:19.504 [CLF STEP 7 | select_topk_resources()] [10] intent = 'none' (id 2); selected resource ids = []
+15:36:19.512 [CLF STEP 7 | select_topk_resources()] [10] intent is neither need nor offer -> resources cleared
+15:36:19.530 [CLF STEP 8 | select_topk_resources()] [10] routed to: neither -> {}
+15:36:19.532 [CLF STEP 9 | final row] [10] FINAL = {"role": "General Info", "role_conf": 0.9507296681404114, "urgency": "Medium", "urgency_conf": 0.5285609364509583, "disaster": "earthquake", "disaster_conf": 0.4395177662372589, "intent": "none", "intent_conf": 0.6405403017997742, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:19.591 [CLF STEP 7 | select_topk_resources()] [11] intent = 'none' (id 2); selected resource ids = []
+15:36:19.592 [CLF STEP 7 | select_topk_resources()] [11] intent is neither need nor offer -> resources cleared
+15:36:19.592 [CLF STEP 8 | select_topk_resources()] [11] routed to: neither -> {}
+15:36:19.593 [CLF STEP 9 | final row] [11] FINAL = {"role": "General Info", "role_conf": 0.8425729870796204, "urgency": "Medium", "urgency_conf": 0.5102200508117676, "disaster": "landslide", "disaster_conf": 0.4044850766658783, "intent": "none", "intent_conf": 0.7097160220146179, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:19.684 [CLF STEP 7 | select_topk_resources()] [12] intent = 'offer' (id 1); selected resource ids = [5]
+15:36:19.684 [CLF STEP 8 | select_topk_resources()] [12] routed to: offers -> {'Sanitation': 0.639}
+15:36:19.695 [CLF STEP 9 | final row] [12] FINAL = {"role": "Volunteer", "role_conf": 0.9839605689048767, "urgency": "High", "urgency_conf": 0.4832777678966522, "disaster": "fire", "disaster_conf": 0.2794385850429535, "intent": "offer", "intent_conf": 0.6850258708000183, "resource_count": 1, "needs": {}, "offers": {"Sanitation": 0.639}}
+15:36:19.772 [CLF STEP 7 | select_topk_resources()] [13] intent = 'offer' (id 1); selected resource ids = [4]
+15:36:19.779 [CLF STEP 8 | select_topk_resources()] [13] routed to: offers -> {'Rescue': 0.742}
+15:36:19.789 [CLF STEP 9 | final row] [13] FINAL = {"role": "Volunteer", "role_conf": 0.9088470935821533, "urgency": "Very High", "urgency_conf": 0.731978178024292, "disaster": "fire", "disaster_conf": 0.34096208214759827, "intent": "offer", "intent_conf": 0.614954948425293, "resource_count": 1, "needs": {}, "offers": {"Rescue": 0.742}}
+15:36:19.877 [CLF STEP 7 | select_topk_resources()] [14] intent = 'none' (id 2); selected resource ids = []
+15:36:19.897 [CLF STEP 7 | select_topk_resources()] [14] intent is neither need nor offer -> resources cleared
+15:36:19.898 [CLF STEP 8 | select_topk_resources()] [14] routed to: neither -> {}
+15:36:19.909 [CLF STEP 9 | final row] [14] FINAL = {"role": "General Info", "role_conf": 0.950268030166626, "urgency": "Low", "urgency_conf": 0.4578825533390045, "disaster": "fire", "disaster_conf": 0.34298211336135864, "intent": "none", "intent_conf": 0.7114576697349548, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:19.996 [CLF STEP 7 | select_topk_resources()] [15] intent = 'none' (id 2); selected resource ids = [0]
+15:36:19.997 [CLF STEP 7 | select_topk_resources()] [15] intent is neither need nor offer -> resources cleared
+15:36:20.030 [CLF STEP 8 | select_topk_resources()] [15] routed to: neither -> {}
+15:36:20.033 [CLF STEP 9 | final row] [15] FINAL = {"role": "Victim", "role_conf": 0.7233693599700928, "urgency": "Low", "urgency_conf": 0.38470274209976196, "disaster": "earthquake", "disaster_conf": 0.356719434261322, "intent": "none", "intent_conf": 0.458778440952301, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:20.050 [CLF ROUTE | /classifier/predict] chunk 3: items 32-44 ids=['at://did:plc:2br4xcdfepih3iqdueg6zwqb/app.bsky.feed.post/3mrp6lvt4g22c', 'at://did:plc:2br4xcdfepih3iqdueg6zwqb/app.bsky.feed.post/3mrp6j6cxwc2c', 'at://did:plc:dowfcgv7h2h2z3nmgjavzevy/app.bsky.feed.post/3mrooq3krss2y', 'at://did:plc:dowfcgv7h2h2z3nmgjavzevy/app.bsky.feed.post/3mrn25ej3y22w', 'at://did:plc:4huq6n4rzjpdjov5dmjt4eoa/app.bsky.feed.post/3mrhn3p5f2r2m', 'at://did:plc:hmgbggxs7iy4vcn7hgyjyjsa/app.bsky.feed.post/3mrhn3gm3or2u', 'at://did:plc:dowfcgv7h2h2z3nmgjavzevy/app.bsky.feed.post/3mrfa655y4k24', 'at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3mrcvjm4fqc2q', 'at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3mrcg7tspb22q', 'at://did:plc:5chddop2p2wqemanthnzukou/app.bsky.feed.post/3mr2v4gipcn27', 'at://did:plc:cnrneoabiu2m7so4f5f4cli7/app.bsky.feed.post/3mq7wg4d5552g', 'at://did:plc:42han5exrxyrgdsbwosrp7sy/app.bsky.feed.post/3mpartetkgg2c', 'at://did:plc:namifrcorf6hzy45phd4shvt/app.bsky.feed.post/3mnt27rnm6l25']
+15:36:20.051 [CLF MAP] ==== FOR EVERY POST ====
+15:36:20.062 [CLF STEP 1 | predict()] received 13 text(s)
+15:36:20.094 [CLF STEP 1 | predict()]   [0] 'Our coconut plantation caught fire because of the grassfire. We lost almost everything.\n📍Barili, Cebu\n#WildfirePH'
+15:36:20.106 [CLF STEP 1 | predict()]   [1] '0917-555-4328\nNeed immediate medical attention. My husband suffered severe burns while trying to save our children during the fire.\n📍Brgy. Guadalupe, Cebu City'
+15:36:20.116 [CLF STEP 1 | predict()]   [2] 'Urgent! My grandmother needs oxygen but we are stranded in Brgy. Guadalupe, Cebu City because of the flood. Please send assistance. #Cebu #FloodPH #Emergency'
+15:36:20.124 [CLF STEP 1 | predict()]   [3] 'Still looking for our missing dog after the flood.\naround Fairview Subd, Qiuot, Basak Cebu\n\n#LostPet #AnimalRescue'
+15:36:20.146 [CLF STEP 1 | predict()]   [4] '#Philippines #quake M3.0 | Province of Cebu, Central Visayas, Philippines | 12m ago | Jul 25, 2026 06:02 pm (Philippine Standard Time)\nDid you feel it? Submit a report!\n#weak #M2+ #M3+ #Philippines #Central_Visayas'
+15:36:20.154 [CLF STEP 1 | predict()]   [5] '#Earthquake (#Lindol) (#Philippines)\n🌍 New Earthquake 🌍\n📍 Location: NEGROS- CEBU REG, PHILIPPINES\n📏 Magnitude (m): 3.0\n🔽 Depth: 3.00 km\n⏰ Time: 2026-07-25 10:02:37 UTC\n🔗 Source: PIVS\nStay aware and safe. Did you feel it? Share your report with us.'
+15:36:20.154 [CLF STEP 1 | predict()]   [6] "🆘 Need Help Please\n\nWe're currently stranded because of the flood.\n\nMay kasama kaming senior citizen and two kids. Water level keeps rising, and we can't leave safely.\n\nAny rescue team nearby, please help. Brgy. Baliwagan Pob. Balamban, Cebu\n\n#RescueNeeded #FloodPH #CommunityHelp #BalambanCebu"
+15:36:20.173 [CLF STEP 1 | predict()]   [7] 'Cebu City — Flood keeps returning #CebuCity #News #Breaking'
+15:36:20.210 [CLF STEP 1 | predict()]   [8] 'Cebu City — Heavy rains flood 11 Cebu City areas, expose drainage woes #CebuCity #News #Breaking'
+15:36:20.211 [CLF STEP 1 | predict()]   [9] 'Sample post: A fire incident happened in Barangay Arong Cebu City on July 18, 2026 at around 5pm affecting 100 families.'
+15:36:20.219 [CLF STEP 1 | predict()]   [10] 'baha diri sa colon, city of naga\n#cebu'
+15:36:20.235 [CLF STEP 1 | predict()]   [11] 'At Cebu’s Cotcot River, structural errors plague Discaya-linked projects: The Department of Public Works and Highways (DPWH) Cebu 5th District Engineering Office completed a P96.4-million flood control embankment on the Cotcot River in Liloan in December 2024. Awarde… https://ranked.news/1048622?u=b'
+15:36:20.250 [CLF STEP 1 | predict()]   [12] 'The Philippines, located on the Pacific "Ring of Fire," experiences frequent seismic activity. Major recent earthquakes include a M7.6 in Mindanao (Dec 2023), M7.0 in Luzon (July 2022), and M6.9 in Cebu (Sept 2025), resulting in fatalities and damage. #earthquakes #News'
+15:36:20.253 [CLF STEP 2 | clean_text()] cleaning (excel escapes -> ftfy=OFF, not installed -> strip)
+15:36:20.266 [CLF STEP 2 | clean_text()]   [0] changed = False
+15:36:20.313 [CLF STEP 2 | clean_text()]   [0] cleaned = 'Our coconut plantation caught fire because of the grassfire. We lost almost everything.\n📍Barili, Cebu\n#WildfirePH'
+15:36:20.313 [CLF STEP 2 | clean_text()]   [1] changed = False
+15:36:20.325 [CLF STEP 2 | clean_text()]   [1] cleaned = '0917-555-4328\nNeed immediate medical attention. My husband suffered severe burns while trying to save our children during the fire.\n📍Brgy. Guadalupe, Cebu City'
+15:36:20.344 [CLF STEP 2 | clean_text()]   [2] changed = False
+15:36:20.357 [CLF STEP 2 | clean_text()]   [2] cleaned = 'Urgent! My grandmother needs oxygen but we are stranded in Brgy. Guadalupe, Cebu City because of the flood. Please send assistance. #Cebu #FloodPH #Emergency'
+15:36:20.375 [CLF STEP 2 | clean_text()]   [3] changed = False
+15:36:20.391 [CLF STEP 2 | clean_text()]   [3] cleaned = 'Still looking for our missing dog after the flood.\naround Fairview Subd, Qiuot, Basak Cebu\n\n#LostPet #AnimalRescue'
+15:36:20.406 [CLF STEP 2 | clean_text()]   [4] changed = False
+15:36:20.424 [CLF STEP 2 | clean_text()]   [4] cleaned = '#Philippines #quake M3.0 | Province of Cebu, Central Visayas, Philippines | 12m ago | Jul 25, 2026 06:02 pm (Philippine Standard Time)\nDid you feel it? Submit a report!\n#weak #M2+ #M3+ #Philippines #Central_Visayas'
+15:36:20.428 [CLF STEP 2 | clean_text()]   [5] changed = False
+15:36:20.440 [CLF STEP 2 | clean_text()]   [5] cleaned = '#Earthquake (#Lindol) (#Philippines)\n🌍 New Earthquake 🌍\n📍 Location: NEGROS- CEBU REG, PHILIPPINES\n📏 Magnitude (m): 3.0\n🔽 Depth: 3.00 km\n⏰ Time: 2026-07-25 10:02:37 UTC\n🔗 Source: PIVS\nStay aware and safe. Did you feel it? Share your report with us.'
+15:36:20.453 [CLF STEP 2 | clean_text()]   [6] changed = False
+15:36:20.459 [CLF STEP 2 | clean_text()]   [6] cleaned = "🆘 Need Help Please\n\nWe're currently stranded because of the flood.\n\nMay kasama kaming senior citizen and two kids. Water level keeps rising, and we can't leave safely.\n\nAny rescue team nearby, please help. Brgy. Baliwagan Pob. Balamban, Cebu\n\n#RescueNeeded #FloodPH #CommunityHelp #BalambanCebu"
+15:36:20.459 [CLF STEP 2 | clean_text()]   [7] changed = False
+15:36:20.469 [CLF STEP 2 | clean_text()]   [7] cleaned = 'Cebu City — Flood keeps returning #CebuCity #News #Breaking'
+15:36:20.501 [CLF STEP 2 | clean_text()]   [8] changed = False
+15:36:20.501 [CLF STEP 2 | clean_text()]   [8] cleaned = 'Cebu City — Heavy rains flood 11 Cebu City areas, expose drainage woes #CebuCity #News #Breaking'
+15:36:20.531 [CLF STEP 2 | clean_text()]   [9] changed = False
+15:36:20.548 [CLF STEP 2 | clean_text()]   [9] cleaned = 'Sample post: A fire incident happened in Barangay Arong Cebu City on July 18, 2026 at around 5pm affecting 100 families.'
+15:36:20.570 [CLF STEP 2 | clean_text()]   [10] changed = False
+15:36:20.571 [CLF STEP 2 | clean_text()]   [10] cleaned = 'baha diri sa colon, city of naga\n#cebu'
+15:36:20.580 [CLF STEP 2 | clean_text()]   [11] changed = False
+15:36:20.591 [CLF STEP 2 | clean_text()]   [11] cleaned = 'At Cebu’s Cotcot River, structural errors plague Discaya-linked projects: The Department of Public Works and Highways (DPWH) Cebu 5th District Engineering Office completed a P96.4-million flood control embankment on the Cotcot River in Liloan in December 2024. Awarde… https://ranked.news/1048622?u=b'
+15:36:20.618 [CLF STEP 2 | clean_text()]   [12] changed = False
+15:36:20.631 [CLF STEP 2 | clean_text()]   [12] cleaned = 'The Philippines, located on the Pacific "Ring of Fire," experiences frequent seismic activity. Major recent earthquakes include a M7.6 in Mindanao (Dec 2023), M7.0 in Luzon (July 2022), and M6.9 in Cebu (Sept 2025), resulting in fatalities and damage. #earthquakes #News'
+15:36:20.701 [CLF STEP 3 | tokenizer] tokenized. input_ids shape = (13, 95) (batch, padded_len)
+15:36:20.713 [CLF STEP 3 | tokenizer]   [0] 33 tokens kept (full length 33, max 256, truncated = False)
+15:36:20.719 [CLF STEP 3 | tokenizer]   [0] tokens = ['<s>', '▁Our', '▁coco', 'nut', '▁planta', 'tion', '▁caught', '▁fire', '▁because', '▁of', '▁the', '▁gras', 's', 'fire', '.', '▁We', '▁lost', '▁almost', '▁everything', '.', '▁', '📍', 'Bar', 'ili', ',', '▁Ce', 'bu', '▁#', 'Wil', 'd', 'fire', 'PH', '</s>']
+15:36:20.723 [CLF STEP 3 | tokenizer]   [1] 44 tokens kept (full length 44, max 256, truncated = False)
+15:36:20.726 [CLF STEP 3 | tokenizer]   [1] tokens = ['<s>', '▁09', '17', '-', '555', '-', '43', '28', '▁Need', '▁immediate', '▁medical', '▁attention', '.', '▁My', '▁husband', '▁suffer', 'ed', '▁severe', '▁burn', 's', '▁while', '▁trying', '▁to', '▁save', '▁our', '▁children', '▁during', '▁the', '▁fire', '.', '▁', '📍', 'B', 'r', 'gy', '.', '▁Gua', 'dal', 'upe', ',', '▁Ce', 'bu', '▁City', '</s>']
+15:36:20.728 [CLF STEP 3 | tokenizer]   [2] 48 tokens kept (full length 48, max 256, truncated = False)
+15:36:20.754 [CLF STEP 3 | tokenizer]   [2] tokens = ['<s>', '▁Ur', 'gent', '!', '▁My', '▁grand', 'mo', 'ther', '▁needs', '▁oxygen', '▁but', '▁we', '▁are', '▁strand', 'ed', '▁in', '▁Br', 'gy', '.', '▁Gua', 'dal', 'upe', ',', '▁Ce', 'bu', '▁City', '▁because', '▁of', '▁the', '▁flood', '.', '▁Please', '▁send', '▁assistance', '.', '▁#', 'Ce', 'bu', '▁#', 'F', 'lood', 'PH', '▁#', 'E', 'mer', 'gen', 'cy', '</s>']
+15:36:20.769 [CLF STEP 3 | tokenizer]   [3] 38 tokens kept (full length 38, max 256, truncated = False)
+15:36:20.797 [CLF STEP 3 | tokenizer]   [3] tokens = ['<s>', '▁Still', '▁looking', '▁for', '▁our', '▁missing', '▁dog', '▁after', '▁the', '▁flood', '.', '▁around', '▁Fair', 'view', '▁Sub', 'd', ',', '▁Qi', 'u', 'ot', ',', '▁Bas', 'ak', '▁Ce', 'bu', '▁#', 'Los', 't', 'P', 'et', '▁#', 'A', 'ni', 'mal', 'R', 'escu', 'e', '</s>']
+15:36:20.823 [CLF STEP 3 | tokenizer]   [4] 77 tokens kept (full length 77, max 256, truncated = False)
+15:36:20.847 [CLF STEP 3 | tokenizer]   [4] tokens = ['<s>', '▁#', 'Philip', 'pine', 's', '▁#', 'qua', 'ke', '▁M', '3.0', '▁', '|', '▁Province', '▁of', '▁Ce', 'bu', ',', '▁Central', '▁Visa', 'ya', 's', ',', '▁Philippines', '▁', '|', '▁12', 'm', '▁ago', '▁', '|', '▁Jul', '▁25', ',', '▁20', '26', '▁06', ':02', '▁pm', '▁(', 'Philip', 'pine', '▁Standard', '▁Time', ')', '▁Did', '▁you', '▁feel', '▁it', '?', '▁Sub', 'mit', '▁a', '▁report', '!', '▁#', 'we', 'ak', '▁#', 'M', '2', '+', '▁#', 'M', '3', '+', '▁#', 'Philip', 'pine', 's', '▁#', 'Centr', 'al', '_', 'Vi', 'saya', 's', '</s>']
+15:36:20.850 [CLF STEP 3 | tokenizer]   [5] 95 tokens kept (full length 95, max 256, truncated = False)
+15:36:20.850 [CLF STEP 3 | tokenizer]   [5] tokens = ['<s>', '▁#', 'E', 'arth', 'qua', 'ke', '▁(', '#', 'L', 'in', 'dol', ')', '▁(', '#', 'Philip', 'pine', 's', ')', '▁', '🌍', '▁New', '▁Earth', 'qua', 'ke', '▁', '🌍', '▁', '📍', '▁Location', ':', '▁NE', 'G', 'ROS', '-', '▁CE', 'BU', '▁REG', ',', '▁PH', 'ILI', 'PPI', 'NES', '▁', '<unk>', '▁Mag', 'nit', 'ude', '▁(', 'm', '):', '▁3.0', '▁', '<unk>', '▁De', 'p', 'th', ':', '▁', '3.00', '▁km', '▁', '⏰', '▁Time', ':', '▁20', '26', '-07-', '25', '▁10', ':02', ':37', '▁UTC', '▁', '🔗', '▁Source', ':', '▁PI', 'VS', '▁Stay', '▁aware', '▁and', '▁safe', '.', '▁Did', '▁you', '▁feel', '▁it', '?', '▁Share', '▁your', '▁report', '▁with', '▁us', '.', '</s>']
+15:36:20.882 [CLF STEP 3 | tokenizer]   [6] 91 tokens kept (full length 91, max 256, truncated = False)
+15:36:20.890 [CLF STEP 3 | tokenizer]   [6] tokens = ['<s>', '▁', '🆘', '▁Need', '▁Help', '▁Please', '▁We', "'", 're', '▁currently', '▁strand', 'ed', '▁because', '▁of', '▁the', '▁flood', '.', '▁May', '▁kasama', '▁kaming', '▁senior', '▁citizen', '▁and', '▁two', '▁kids', '.', '▁Water', '▁level', '▁keep', 's', '▁ris', 'ing', ',', '▁and', '▁we', '▁can', "'", 't', '▁leave', '▁safe', 'ly', '.', '▁Any', '▁', 'rescu', 'e', '▁team', '▁near', 'by', ',', '▁please', '▁help', '.', '▁Br', 'gy', '.', '▁Bali', 'wa', 'gan', '▁Po', 'b', '.', '▁Bala', 'm', 'ban', ',', '▁Ce', 'bu', '▁#', 'R', 'escu', 'e', 'Ne', 'ed', 'ed', '▁#', 'F', 'lood', 'PH', '▁#', 'Commun', 'ity', 'Hel', 'p', '▁#', 'B', 'alam', 'ban', 'Ce', 'bu', '</s>']
+15:36:20.920 [CLF STEP 3 | tokenizer]   [7] 22 tokens kept (full length 22, max 256, truncated = False)
+15:36:20.928 [CLF STEP 3 | tokenizer]   [7] tokens = ['<s>', '▁Ce', 'bu', '▁City', '▁—', '▁F', 'lood', '▁keep', 's', '▁return', 'ing', '▁#', 'Ce', 'bu', 'City', '▁#', 'News', '▁#', 'B', 'rea', 'king', '</s>']
+15:36:20.994 [CLF STEP 3 | tokenizer]   [8] 32 tokens kept (full length 32, max 256, truncated = False)
+15:36:21.003 [CLF STEP 3 | tokenizer]   [8] tokens = ['<s>', '▁Ce', 'bu', '▁City', '▁—', '▁Heavy', '▁rain', 's', '▁flood', '▁11', '▁Ce', 'bu', '▁City', '▁areas', ',', '▁expose', '▁dra', 'ina', 'ge', '▁wo', 'es', '▁#', 'Ce', 'bu', 'City', '▁#', 'News', '▁#', 'B', 'rea', 'king', '</s>']
+15:36:21.035 [CLF STEP 3 | tokenizer]   [9] 33 tokens kept (full length 33, max 256, truncated = False)
+15:36:21.054 [CLF STEP 3 | tokenizer]   [9] tokens = ['<s>', '▁Sa', 'mple', '▁post', ':', '▁A', '▁fire', '▁incident', '▁happened', '▁in', '▁Barang', 'ay', '▁A', 'rong', '▁Ce', 'bu', '▁City', '▁on', '▁July', '▁18', ',', '▁20', '26', '▁at', '▁around', '▁5', 'pm', '▁affect', 'ing', '▁100', '▁families', '.', '</s>']
+15:36:21.085 [CLF STEP 3 | tokenizer]   [10] 14 tokens kept (full length 14, max 256, truncated = False)
+15:36:21.104 [CLF STEP 3 | tokenizer]   [10] tokens = ['<s>', '▁baha', '▁diri', '▁sa', '▁colon', ',', '▁city', '▁of', '▁na', 'ga', '▁#', 'ce', 'bu', '</s>']
+15:36:21.145 [CLF STEP 3 | tokenizer]   [11] 89 tokens kept (full length 89, max 256, truncated = False)
+15:36:21.151 [CLF STEP 3 | tokenizer]   [11] tokens = ['<s>', '▁At', '▁Ce', 'bu', '’', 's', '▁Co', 't', 'cot', '▁River', ',', '▁structura', 'l', '▁error', 's', '▁pla', 'gue', '▁Disc', 'aya', '-', 'link', 'ed', '▁projects', ':', '▁The', '▁Department', '▁of', '▁Public', '▁Work', 's', '▁and', '▁Highway', 's', '▁(', 'DP', 'W', 'H', ')', '▁Ce', 'bu', '▁5', 'th', '▁District', '▁Engineering', '▁Office', '▁completed', '▁a', '▁P', '96', '.', '4-', 'm', 'illion', '▁flood', '▁control', '▁em', 'bank', 'ment', '▁on', '▁the', '▁Co', 't', 'cot', '▁River', '▁in', '▁Li', 'lo', 'an', '▁in', '▁December', '▁20', '24.', '▁Award', 'e', '...', '▁https', '://', 'rank', 'ed', '.', 'news', '/10', '486', '22', '?', 'u', '=', 'b', '</s>']
+15:36:21.205 [CLF STEP 3 | tokenizer]   [12] 75 tokens kept (full length 75, max 256, truncated = False)
+15:36:21.232 [CLF STEP 3 | tokenizer]   [12] tokens = ['<s>', '▁The', '▁Philippines', ',', '▁located', '▁on', '▁the', '▁Pacific', '▁"', 'R', 'ing', '▁of', '▁Fire', ',', '"', '▁experiences', '▁frequent', '▁seis', 'mic', '▁activity', '.', '▁Major', '▁recent', '▁earth', 'qua', 'kes', '▁include', '▁a', '▁M', '7.6', '▁in', '▁Mind', 'ana', 'o', '▁(', 'Dec', '▁2023', '),', '▁M', '7.0', '▁in', '▁Luz', 'on', '▁(', 'Jul', 'y', '▁2022', '),', '▁and', '▁M', '6.9', '▁in', '▁Ce', 'bu', '▁(', 'Se', 'pt', '▁2025', '),', '▁result', 'ing', '▁in', '▁fatal', 'ities', '▁and', '▁damage', '.', '▁#', 'e', 'arth', 'qua', 'kes', '▁#', 'News', '</s>']
+15:36:23.845 [CLF STEP 4 | forward()] forward pass done (encoder -> cls+mean pooling -> heads). logits shapes:
+15:36:23.845 [CLF STEP 4 | forward()]   role: (13, 3)
+15:36:23.845 [CLF STEP 4 | forward()]   urgency: (13, 4)
+15:36:23.845 [CLF STEP 4 | forward()]   disaster: (13, 6)
+15:36:23.845 [CLF STEP 4 | forward()]   intent: (13, 3)
+15:36:23.845 [CLF STEP 4 | forward()]   extraction: (13, 8)
+15:36:23.846 [CLF STEP 4 | forward()]   resource_count: (13, 1)
+15:36:23.848 [CLF STEP 5 | forward()] [0] softmax per classification task (sorted, best first):
+15:36:23.849 [CLF STEP 5 | forward()]   role       -> Victim 0.815 | General Info 0.161 | Volunteer 0.024
+15:36:23.849 [CLF STEP 5 | forward()]   urgency    -> Very High 0.355 | Low 0.323 | Medium 0.231 | High 0.090
+15:36:23.849 [CLF STEP 5 | forward()]   disaster   -> landslide 0.342 | fire 0.233 | typhoon 0.156 | flood 0.109 | earthquake 0.099 | general disaster 0.062
+15:36:23.849 [CLF STEP 5 | forward()]   intent     -> offer 0.372 | need 0.336 | none 0.292
+15:36:23.850 [CLF STEP 6 | select_topk_resources()] [0] resource_count regression output = 0.478 -> rounded/clamped k = 0
+15:36:23.850 [CLF STEP 6 | select_topk_resources()] [0] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.850 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.490
+15:36:23.850 [CLF STEP 6 | select_topk_resources()]     Food                         0.424
+15:36:23.851 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.332
+15:36:23.851 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.314
+15:36:23.851 [CLF STEP 6 | select_topk_resources()]     General Relief               0.314
+15:36:23.851 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.296
+15:36:23.851 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.202
+15:36:23.851 [CLF STEP 6 | select_topk_resources()]     Water                        0.031
+15:36:23.851 [CLF STEP 5 | forward()] [1] softmax per classification task (sorted, best first):
+15:36:23.852 [CLF STEP 5 | forward()]   role       -> Victim 0.927 | General Info 0.042 | Volunteer 0.030
+15:36:23.852 [CLF STEP 5 | forward()]   urgency    -> Very High 0.877 | Low 0.089 | High 0.019 | Medium 0.015
+15:36:23.853 [CLF STEP 5 | forward()]   disaster   -> fire 0.287 | landslide 0.233 | typhoon 0.195 | earthquake 0.131 | general disaster 0.086 | flood 0.067
+15:36:23.853 [CLF STEP 5 | forward()]   intent     -> need 0.643 | offer 0.191 | none 0.166
+15:36:23.854 [CLF STEP 6 | select_topk_resources()] [1] resource_count regression output = 0.738 -> rounded/clamped k = 1
+15:36:23.854 [CLF STEP 6 | select_topk_resources()] [1] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.854 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.607
+15:36:23.854 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.531
+15:36:23.854 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.392
+15:36:23.855 [CLF STEP 6 | select_topk_resources()]     General Relief               0.306
+15:36:23.855 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.304
+15:36:23.855 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.207
+15:36:23.855 [CLF STEP 6 | select_topk_resources()]     Food                         0.158
+15:36:23.855 [CLF STEP 6 | select_topk_resources()]     Water                        0.053
+15:36:23.856 [CLF STEP 5 | forward()] [2] softmax per classification task (sorted, best first):
+15:36:23.856 [CLF STEP 5 | forward()]   role       -> Victim 0.980 | Volunteer 0.017 | General Info 0.003
+15:36:23.856 [CLF STEP 5 | forward()]   urgency    -> Very High 0.978 | High 0.010 | Low 0.009 | Medium 0.002
+15:36:23.856 [CLF STEP 5 | forward()]   disaster   -> typhoon 0.307 | flood 0.255 | general disaster 0.181 | landslide 0.097 | earthquake 0.091 | fire 0.070
+15:36:23.857 [CLF STEP 5 | forward()]   intent     -> need 0.810 | offer 0.142 | none 0.049
+15:36:23.857 [CLF STEP 6 | select_topk_resources()] [2] resource_count regression output = 1.572 -> rounded/clamped k = 2
+15:36:23.858 [CLF STEP 6 | select_topk_resources()] [2] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.858 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.909
+15:36:23.858 [CLF STEP 6 | select_topk_resources()]   * Water                        0.821
+15:36:23.858 [CLF STEP 6 | select_topk_resources()]     General Relief               0.444
+15:36:23.858 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.373
+15:36:23.859 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.336
+15:36:23.859 [CLF STEP 6 | select_topk_resources()]     Food                         0.315
+15:36:23.859 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.293
+15:36:23.860 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.159
+15:36:23.860 [CLF STEP 5 | forward()] [3] softmax per classification task (sorted, best first):
+15:36:23.860 [CLF STEP 5 | forward()]   role       -> Victim 0.694 | General Info 0.153 | Volunteer 0.153
+15:36:23.860 [CLF STEP 5 | forward()]   urgency    -> Very High 0.802 | Low 0.117 | High 0.054 | Medium 0.027
+15:36:23.861 [CLF STEP 5 | forward()]   disaster   -> flood 0.386 | typhoon 0.222 | general disaster 0.134 | earthquake 0.102 | landslide 0.085 | fire 0.072
+15:36:23.861 [CLF STEP 5 | forward()]   intent     -> offer 0.440 | need 0.342 | none 0.218
+15:36:23.861 [CLF STEP 6 | select_topk_resources()] [3] resource_count regression output = 1.366 -> rounded/clamped k = 1
+15:36:23.862 [CLF STEP 6 | select_topk_resources()] [3] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.862 [CLF STEP 6 | select_topk_resources()]   * Water                        0.714
+15:36:23.862 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.687
+15:36:23.862 [CLF STEP 6 | select_topk_resources()]     Food                         0.398
+15:36:23.863 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.358
+15:36:23.863 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.333
+15:36:23.863 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.322
+15:36:23.864 [CLF STEP 6 | select_topk_resources()]     General Relief               0.296
+15:36:23.864 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.075
+15:36:23.864 [CLF STEP 5 | forward()] [4] softmax per classification task (sorted, best first):
+15:36:23.865 [CLF STEP 5 | forward()]   role       -> General Info 0.978 | Volunteer 0.017 | Victim 0.005
+15:36:23.865 [CLF STEP 5 | forward()]   urgency    -> Medium 0.635 | Low 0.336 | High 0.020 | Very High 0.008
+15:36:23.865 [CLF STEP 5 | forward()]   disaster   -> general disaster 0.316 | earthquake 0.260 | flood 0.177 | typhoon 0.105 | landslide 0.077 | fire 0.065
+15:36:23.865 [CLF STEP 5 | forward()]   intent     -> none 0.739 | offer 0.211 | need 0.050
+15:36:23.866 [CLF STEP 6 | select_topk_resources()] [4] resource_count regression output = 0.134 -> rounded/clamped k = 0
+15:36:23.872 [CLF STEP 6 | select_topk_resources()] [4] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.873 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.262
+15:36:23.874 [CLF STEP 6 | select_topk_resources()]     General Relief               0.223
+15:36:23.875 [CLF STEP 6 | select_topk_resources()]     Water                        0.168
+15:36:23.875 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.154
+15:36:23.876 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.093
+15:36:23.876 [CLF STEP 6 | select_topk_resources()]     Food                         0.086
+15:36:23.876 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.083
+15:36:23.877 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.083
+15:36:23.877 [CLF STEP 5 | forward()] [5] softmax per classification task (sorted, best first):
+15:36:23.877 [CLF STEP 5 | forward()]   role       -> General Info 0.951 | Volunteer 0.040 | Victim 0.009
+15:36:23.884 [CLF STEP 5 | forward()]   urgency    -> Medium 0.520 | Low 0.446 | Very High 0.017 | High 0.017
+15:36:23.895 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.439 | general disaster 0.205 | flood 0.105 | landslide 0.090 | fire 0.089 | typhoon 0.073
+15:36:23.898 [CLF STEP 5 | forward()]   intent     -> none 0.631 | offer 0.340 | need 0.028
+15:36:23.902 [CLF STEP 6 | select_topk_resources()] [5] resource_count regression output = -0.083 -> rounded/clamped k = 0
+15:36:23.905 [CLF STEP 6 | select_topk_resources()] [5] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.905 [CLF STEP 6 | select_topk_resources()]     General Relief               0.298
+15:36:23.906 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.257
+15:36:23.907 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.136
+15:36:23.908 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.107
+15:36:23.908 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.106
+15:36:23.908 [CLF STEP 6 | select_topk_resources()]     Water                        0.098
+15:36:23.909 [CLF STEP 6 | select_topk_resources()]     Food                         0.083
+15:36:23.909 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.068
+15:36:23.909 [CLF STEP 5 | forward()] [6] softmax per classification task (sorted, best first):
+15:36:23.910 [CLF STEP 5 | forward()]   role       -> Victim 0.958 | Volunteer 0.032 | General Info 0.010
+15:36:23.910 [CLF STEP 5 | forward()]   urgency    -> Very High 0.944 | Low 0.027 | High 0.022 | Medium 0.007
+15:36:23.911 [CLF STEP 5 | forward()]   disaster   -> flood 0.329 | typhoon 0.223 | general disaster 0.193 | landslide 0.108 | earthquake 0.086 | fire 0.061
+15:36:23.911 [CLF STEP 5 | forward()]   intent     -> need 0.699 | offer 0.215 | none 0.086
+15:36:23.912 [CLF STEP 6 | select_topk_resources()] [6] resource_count regression output = 1.461 -> rounded/clamped k = 1
+15:36:23.912 [CLF STEP 6 | select_topk_resources()] [6] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.912 [CLF STEP 6 | select_topk_resources()]   * Rescue                       0.867
+15:36:23.912 [CLF STEP 6 | select_topk_resources()]     Water                        0.844
+15:36:23.912 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.362
+15:36:23.913 [CLF STEP 6 | select_topk_resources()]     General Relief               0.349
+15:36:23.913 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.332
+15:36:23.914 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.276
+15:36:23.914 [CLF STEP 6 | select_topk_resources()]     Food                         0.269
+15:36:23.914 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.087
+15:36:23.914 [CLF STEP 5 | forward()] [7] softmax per classification task (sorted, best first):
+15:36:23.915 [CLF STEP 5 | forward()]   role       -> General Info 0.908 | Victim 0.054 | Volunteer 0.038
+15:36:23.915 [CLF STEP 5 | forward()]   urgency    -> Medium 0.459 | Low 0.400 | High 0.117 | Very High 0.025
+15:36:23.915 [CLF STEP 5 | forward()]   disaster   -> flood 0.353 | typhoon 0.249 | general disaster 0.185 | earthquake 0.106 | landslide 0.055 | fire 0.051
+15:36:23.916 [CLF STEP 5 | forward()]   intent     -> none 0.631 | need 0.202 | offer 0.167
+15:36:23.916 [CLF STEP 6 | select_topk_resources()] [7] resource_count regression output = 0.581 -> rounded/clamped k = 1
+15:36:23.916 [CLF STEP 6 | select_topk_resources()] [7] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.916 [CLF STEP 6 | select_topk_resources()]   * Water                        0.493
+15:36:23.917 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.317
+15:36:23.917 [CLF STEP 6 | select_topk_resources()]     General Relief               0.272
+15:36:23.917 [CLF STEP 6 | select_topk_resources()]     Food                         0.241
+15:36:23.917 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.228
+15:36:23.917 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.211
+15:36:23.918 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.186
+15:36:23.918 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.107
+15:36:23.918 [CLF STEP 5 | forward()] [8] softmax per classification task (sorted, best first):
+15:36:23.918 [CLF STEP 5 | forward()]   role       -> General Info 0.986 | Volunteer 0.010 | Victim 0.005
+15:36:23.919 [CLF STEP 5 | forward()]   urgency    -> Medium 0.550 | Low 0.392 | High 0.049 | Very High 0.009
+15:36:23.920 [CLF STEP 5 | forward()]   disaster   -> flood 0.324 | typhoon 0.253 | general disaster 0.169 | earthquake 0.134 | landslide 0.069 | fire 0.052
+15:36:23.921 [CLF STEP 5 | forward()]   intent     -> none 0.841 | offer 0.092 | need 0.067
+15:36:23.921 [CLF STEP 6 | select_topk_resources()] [8] resource_count regression output = 0.222 -> rounded/clamped k = 0
+15:36:23.921 [CLF STEP 6 | select_topk_resources()] [8] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.922 [CLF STEP 6 | select_topk_resources()]     General Relief               0.221
+15:36:23.922 [CLF STEP 6 | select_topk_resources()]     Water                        0.217
+15:36:23.923 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.211
+15:36:23.923 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.209
+15:36:23.923 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.183
+15:36:23.923 [CLF STEP 6 | select_topk_resources()]     Food                         0.172
+15:36:23.924 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.103
+15:36:23.924 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.088
+15:36:23.924 [CLF STEP 5 | forward()] [9] softmax per classification task (sorted, best first):
+15:36:23.924 [CLF STEP 5 | forward()]   role       -> Victim 0.750 | General Info 0.215 | Volunteer 0.035
+15:36:23.925 [CLF STEP 5 | forward()]   urgency    -> Very High 0.720 | Low 0.182 | High 0.059 | Medium 0.039
+15:36:23.925 [CLF STEP 5 | forward()]   disaster   -> fire 0.369 | landslide 0.250 | typhoon 0.141 | earthquake 0.132 | general disaster 0.056 | flood 0.052
+15:36:23.926 [CLF STEP 5 | forward()]   intent     -> need 0.453 | none 0.366 | offer 0.182
+15:36:23.926 [CLF STEP 6 | select_topk_resources()] [9] resource_count regression output = 0.471 -> rounded/clamped k = 0
+15:36:23.927 [CLF STEP 6 | select_topk_resources()] [9] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.927 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.581
+15:36:23.927 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.362
+15:36:23.928 [CLF STEP 6 | select_topk_resources()]     Food                         0.353
+15:36:23.928 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.322
+15:36:23.928 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.285
+15:36:23.929 [CLF STEP 6 | select_topk_resources()]     General Relief               0.285
+15:36:23.929 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.245
+15:36:23.930 [CLF STEP 6 | select_topk_resources()]     Water                        0.062
+15:36:23.930 [CLF STEP 5 | forward()] [10] softmax per classification task (sorted, best first):
+15:36:23.930 [CLF STEP 5 | forward()]   role       -> General Info 0.495 | Victim 0.490 | Volunteer 0.015
+15:36:23.931 [CLF STEP 5 | forward()]   urgency    -> Very High 0.335 | Low 0.312 | Medium 0.196 | High 0.157
+15:36:23.931 [CLF STEP 5 | forward()]   disaster   -> typhoon 0.462 | flood 0.273 | earthquake 0.090 | landslide 0.067 | fire 0.054 | general disaster 0.054
+15:36:23.932 [CLF STEP 5 | forward()]   intent     -> none 0.539 | need 0.390 | offer 0.071
+15:36:23.932 [CLF STEP 6 | select_topk_resources()] [10] resource_count regression output = 0.741 -> rounded/clamped k = 1
+15:36:23.933 [CLF STEP 6 | select_topk_resources()] [10] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.933 [CLF STEP 6 | select_topk_resources()]   * Water                        0.589
+15:36:23.934 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.508
+15:36:23.934 [CLF STEP 6 | select_topk_resources()]     Food                         0.355
+15:36:23.934 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.340
+15:36:23.935 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.288
+15:36:23.935 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.253
+15:36:23.935 [CLF STEP 6 | select_topk_resources()]     General Relief               0.174
+15:36:23.936 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.120
+15:36:23.936 [CLF STEP 5 | forward()] [11] softmax per classification task (sorted, best first):
+15:36:23.936 [CLF STEP 5 | forward()]   role       -> General Info 0.966 | Volunteer 0.026 | Victim 0.008
+15:36:23.937 [CLF STEP 5 | forward()]   urgency    -> Medium 0.500 | Low 0.396 | High 0.092 | Very High 0.012
+15:36:23.937 [CLF STEP 5 | forward()]   disaster   -> flood 0.341 | typhoon 0.263 | general disaster 0.135 | earthquake 0.111 | landslide 0.095 | fire 0.055
+15:36:23.938 [CLF STEP 5 | forward()]   intent     -> none 0.746 | offer 0.153 | need 0.101
+15:36:23.938 [CLF STEP 6 | select_topk_resources()] [11] resource_count regression output = 0.390 -> rounded/clamped k = 0
+15:36:23.938 [CLF STEP 6 | select_topk_resources()] [11] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.939 [CLF STEP 6 | select_topk_resources()]     Water                        0.497
+15:36:23.939 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.267
+15:36:23.940 [CLF STEP 6 | select_topk_resources()]     General Relief               0.228
+15:36:23.940 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.223
+15:36:23.940 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.215
+15:36:23.941 [CLF STEP 6 | select_topk_resources()]     Food                         0.156
+15:36:23.941 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.136
+15:36:23.942 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.085
+15:36:23.942 [CLF STEP 5 | forward()] [12] softmax per classification task (sorted, best first):
+15:36:23.943 [CLF STEP 5 | forward()]   role       -> General Info 0.959 | Volunteer 0.028 | Victim 0.013
+15:36:23.943 [CLF STEP 5 | forward()]   urgency    -> Medium 0.488 | Low 0.470 | High 0.022 | Very High 0.020
+15:36:23.944 [CLF STEP 5 | forward()]   disaster   -> earthquake 0.449 | landslide 0.143 | general disaster 0.141 | flood 0.114 | typhoon 0.083 | fire 0.070
+15:36:23.945 [CLF STEP 5 | forward()]   intent     -> none 0.741 | offer 0.223 | need 0.036
+15:36:23.945 [CLF STEP 6 | select_topk_resources()] [12] resource_count regression output = -0.199 -> rounded/clamped k = 0
+15:36:23.946 [CLF STEP 6 | select_topk_resources()] [12] top-10 extraction sigmoid probs ('*' = selected by top-k):
+15:36:23.946 [CLF STEP 6 | select_topk_resources()]     Clothing and Bedding         0.250
+15:36:23.947 [CLF STEP 6 | select_topk_resources()]     General Relief               0.211
+15:36:23.947 [CLF STEP 6 | select_topk_resources()]     Shelter                      0.160
+15:36:23.947 [CLF STEP 6 | select_topk_resources()]     Water                        0.140
+15:36:23.948 [CLF STEP 6 | select_topk_resources()]     Rescue                       0.123
+15:36:23.948 [CLF STEP 6 | select_topk_resources()]     Sanitation                   0.110
+15:36:23.948 [CLF STEP 6 | select_topk_resources()]     Medicines/Medical Care       0.098
+15:36:23.949 [CLF STEP 6 | select_topk_resources()]     Food                         0.081
+15:36:23.950 [CLF STEP 7 | select_topk_resources()] [0] intent = 'offer' (id 1); selected resource ids = []
+15:36:23.951 [CLF STEP 8 | select_topk_resources()] [0] routed to: offers -> {}
+15:36:23.951 [CLF STEP 9 | final row] [0] FINAL = {"role": "Victim", "role_conf": 0.8145831823348999, "urgency": "Very High", "urgency_conf": 0.3549008369445801, "disaster": "landslide", "disaster_conf": 0.34176158905029297, "intent": "offer", "intent_conf": 0.37180638313293457, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:23.952 [CLF STEP 7 | select_topk_resources()] [1] intent = 'need' (id 0); selected resource ids = [4]
+15:36:23.953 [CLF STEP 8 | select_topk_resources()] [1] routed to: needs -> {'Rescue': 0.607}
+15:36:23.953 [CLF STEP 9 | final row] [1] FINAL = {"role": "Victim", "role_conf": 0.9274040460586548, "urgency": "Very High", "urgency_conf": 0.8770175576210022, "disaster": "fire", "disaster_conf": 0.28715360164642334, "intent": "need", "intent_conf": 0.6431657075881958, "resource_count": 1, "needs": {"Rescue": 0.607}, "offers": {}}
+15:36:23.954 [CLF STEP 7 | select_topk_resources()] [2] intent = 'need' (id 0); selected resource ids = [4, 7]
+15:36:23.954 [CLF STEP 8 | select_topk_resources()] [2] routed to: needs -> {'Rescue': 0.909, 'Water': 0.821}
+15:36:23.955 [CLF STEP 9 | final row] [2] FINAL = {"role": "Victim", "role_conf": 0.9799873232841492, "urgency": "Very High", "urgency_conf": 0.9783908724784851, "disaster": "typhoon", "disaster_conf": 0.30662065744400024, "intent": "need", "intent_conf": 0.8095089793205261, "resource_count": 2, "needs": {"Rescue": 0.909, "Water": 0.821}, "offers": {}}
+15:36:23.955 [CLF STEP 7 | select_topk_resources()] [3] intent = 'offer' (id 1); selected resource ids = [7]
+15:36:23.955 [CLF STEP 8 | select_topk_resources()] [3] routed to: offers -> {'Water': 0.714}
+15:36:23.956 [CLF STEP 9 | final row] [3] FINAL = {"role": "Victim", "role_conf": 0.6942601203918457, "urgency": "Very High", "urgency_conf": 0.8018078207969666, "disaster": "flood", "disaster_conf": 0.38599130511283875, "intent": "offer", "intent_conf": 0.44028034806251526, "resource_count": 1, "needs": {}, "offers": {"Water": 0.714}}
+15:36:23.956 [CLF STEP 7 | select_topk_resources()] [4] intent = 'none' (id 2); selected resource ids = []
+15:36:23.957 [CLF STEP 7 | select_topk_resources()] [4] intent is neither need nor offer -> resources cleared
+15:36:23.957 [CLF STEP 8 | select_topk_resources()] [4] routed to: neither -> {}
+15:36:23.957 [CLF STEP 9 | final row] [4] FINAL = {"role": "General Info", "role_conf": 0.9780449271202087, "urgency": "Medium", "urgency_conf": 0.6348703503608704, "disaster": "general disaster", "disaster_conf": 0.31617701053619385, "intent": "none", "intent_conf": 0.7392727732658386, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:23.957 [CLF STEP 7 | select_topk_resources()] [5] intent = 'none' (id 2); selected resource ids = []
+15:36:23.958 [CLF STEP 7 | select_topk_resources()] [5] intent is neither need nor offer -> resources cleared
+15:36:23.958 [CLF STEP 8 | select_topk_resources()] [5] routed to: neither -> {}
+15:36:23.958 [CLF STEP 9 | final row] [5] FINAL = {"role": "General Info", "role_conf": 0.9511091709136963, "urgency": "Medium", "urgency_conf": 0.5196595788002014, "disaster": "earthquake", "disaster_conf": 0.43862709403038025, "intent": "none", "intent_conf": 0.6311622262001038, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:23.959 [CLF STEP 7 | select_topk_resources()] [6] intent = 'need' (id 0); selected resource ids = [4]
+15:36:23.959 [CLF STEP 8 | select_topk_resources()] [6] routed to: needs -> {'Rescue': 0.867}
+15:36:23.959 [CLF STEP 9 | final row] [6] FINAL = {"role": "Victim", "role_conf": 0.9581835865974426, "urgency": "Very High", "urgency_conf": 0.9444726705551147, "disaster": "flood", "disaster_conf": 0.3290480673313141, "intent": "need", "intent_conf": 0.6989083290100098, "resource_count": 1, "needs": {"Rescue": 0.867}, "offers": {}}
+15:36:23.960 [CLF STEP 7 | select_topk_resources()] [7] intent = 'none' (id 2); selected resource ids = [7]
+15:36:23.960 [CLF STEP 7 | select_topk_resources()] [7] intent is neither need nor offer -> resources cleared
+15:36:23.960 [CLF STEP 8 | select_topk_resources()] [7] routed to: neither -> {}
+15:36:23.960 [CLF STEP 9 | final row] [7] FINAL = {"role": "General Info", "role_conf": 0.908180296421051, "urgency": "Medium", "urgency_conf": 0.45851439237594604, "disaster": "flood", "disaster_conf": 0.35292932391166687, "intent": "none", "intent_conf": 0.6305749416351318, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:23.960 [CLF STEP 7 | select_topk_resources()] [8] intent = 'none' (id 2); selected resource ids = []
+15:36:23.960 [CLF STEP 7 | select_topk_resources()] [8] intent is neither need nor offer -> resources cleared
+15:36:23.961 [CLF STEP 8 | select_topk_resources()] [8] routed to: neither -> {}
+15:36:23.961 [CLF STEP 9 | final row] [8] FINAL = {"role": "General Info", "role_conf": 0.9856789708137512, "urgency": "Medium", "urgency_conf": 0.5500186085700989, "disaster": "flood", "disaster_conf": 0.3236255645751953, "intent": "none", "intent_conf": 0.840960681438446, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:23.961 [CLF STEP 7 | select_topk_resources()] [9] intent = 'need' (id 0); selected resource ids = []
+15:36:23.961 [CLF STEP 8 | select_topk_resources()] [9] routed to: needs -> {}
+15:36:23.962 [CLF STEP 9 | final row] [9] FINAL = {"role": "Victim", "role_conf": 0.7498502731323242, "urgency": "Very High", "urgency_conf": 0.7197884917259216, "disaster": "fire", "disaster_conf": 0.3690617084503174, "intent": "need", "intent_conf": 0.45265182852745056, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:23.962 [CLF STEP 7 | select_topk_resources()] [10] intent = 'none' (id 2); selected resource ids = [7]
+15:36:23.962 [CLF STEP 7 | select_topk_resources()] [10] intent is neither need nor offer -> resources cleared
+15:36:23.963 [CLF STEP 8 | select_topk_resources()] [10] routed to: neither -> {}
+15:36:23.963 [CLF STEP 9 | final row] [10] FINAL = {"role": "General Info", "role_conf": 0.4945893883705139, "urgency": "Very High", "urgency_conf": 0.3345130383968353, "disaster": "typhoon", "disaster_conf": 0.46181005239486694, "intent": "none", "intent_conf": 0.5394700765609741, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:23.964 [CLF STEP 7 | select_topk_resources()] [11] intent = 'none' (id 2); selected resource ids = []
+15:36:23.964 [CLF STEP 7 | select_topk_resources()] [11] intent is neither need nor offer -> resources cleared
+15:36:23.964 [CLF STEP 8 | select_topk_resources()] [11] routed to: neither -> {}
+15:36:23.965 [CLF STEP 9 | final row] [11] FINAL = {"role": "General Info", "role_conf": 0.9656084775924683, "urgency": "Medium", "urgency_conf": 0.5004826784133911, "disaster": "flood", "disaster_conf": 0.34102287888526917, "intent": "none", "intent_conf": 0.7461988925933838, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:23.966 [CLF STEP 7 | select_topk_resources()] [12] intent = 'none' (id 2); selected resource ids = []
+15:36:23.966 [CLF STEP 7 | select_topk_resources()] [12] intent is neither need nor offer -> resources cleared
+15:36:23.966 [CLF STEP 8 | select_topk_resources()] [12] routed to: neither -> {}
+15:36:23.966 [CLF STEP 9 | final row] [12] FINAL = {"role": "General Info", "role_conf": 0.9587506651878357, "urgency": "Medium", "urgency_conf": 0.48832255601882935, "disaster": "earthquake", "disaster_conf": 0.449284166097641, "intent": "none", "intent_conf": 0.7411696314811707, "resource_count": 0, "needs": {}, "offers": {}}
+15:36:23.967 [CLF ROUTE | /classifier/predict] done: 45 row(s) in 15.5s

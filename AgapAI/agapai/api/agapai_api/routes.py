@@ -8,7 +8,6 @@ from agapai_api.bluesky import (
     hydrate_social_graph,
     collect_graph_members_with_fallback,
     get_attr,
-    resolve_incremental_since,
     search_bluesky_posts,
 )
 from agapai_api.corpus import get_dialect_only_disaster_terms
@@ -252,36 +251,56 @@ def get_saved_disaster_data(
     graph_limit=10,
     date_filter_applied_since=None,
     date_filter_applied_until=None,
+    reprocess = True,
 ):
     posts_query = posts_query or {}
     users_query = users_query or {}
 
     post_cursor = posts_col.find(posts_query).sort("created_at", -1)
-    user_cursor = users_col.find(users_query).sort("fetched_at", -1)
     if search_limit >= 0:
         post_cursor = post_cursor.limit(search_limit)
-        user_cursor = user_cursor.limit(search_limit)
 
-    posts = []
-    saved_run = new_retrieval_run()
+    posts = []                       #so if reprocess kay None (di na mag new retrieval run)
+    saved_run = new_retrieval_run() if reprocess else None
     try:
         for document in post_cursor:
-            if not is_saved_disaster_post(document, saved_run):
+            if reprocess:
+             if not is_saved_disaster_post(document, saved_run):
                 continue
             document = enrich_post_with_classifier_fields(document)
             document["_id"] = str(document["_id"])
             document = apply_graph_limit(document, graph_limit)
             posts.append(document)
     except Exception as error:
-        saved_run.error("READ_SAVED_POSTS", error)
+        if saved_run is not None:
+         saved_run.error("READ_SAVED_POSTS", error)
         raise
     finally:
-        saved_run.finish()
+        if saved_run is not None:
+         saved_run.finish()
+    #saved only para display sa stored posts as stored, also para sa older records
+    # Users belong to the returned posts, not to an independent fetch-date window.
+    authors = {post["author_did"] for post in posts if post.get("author_did")}
+    user_query = {"_id": {"$in": list(authors)}}
+    users_by_did = {
+        str(document["_id"]): document
+        for document in users_col.find(user_query).sort("fetched_at", -1)
+    }
     users = []
-    for document in user_cursor:
-        document["_id"] = str(document["_id"])
-        document = apply_graph_limit(document, graph_limit)
-        users.append(document)
+    seen_authors = set()
+    for post in posts:
+        did = post.get("author_did")
+        if not did or did in seen_authors:
+            continue
+        seen_authors.add(did)
+        document = dict(users_by_did.get(did) or {
+            "_id": did,
+            "handle": post.get("author_handle", ""),
+            "display_name": post.get("display_name", ""),
+            **(post.get("social_graph") or {}),
+        })
+        document["_id"] = did
+        users.append(apply_graph_limit(document, graph_limit))
 
     return {
         "status": "success",
@@ -300,7 +319,7 @@ def get_saved_disaster_data(
         "users_collection": users,
     }
 
-
+#gikan sa frontend nga fetch data dawaton sa backend
 @router.get("/disaster-alerts")
 def get_disaster_posts(
     start: Optional[str] = None,
@@ -309,6 +328,7 @@ def get_disaster_posts(
     graph_limit: int = 10,
     force_refresh: bool = False,
     include_graph: bool = True,
+    saved_only: bool = False,
 ):
     try:
         if not mongo_connected or posts_col is None or users_col is None:
@@ -317,7 +337,7 @@ def get_disaster_posts(
                 detail="MongoDB is not connected. Start MongoDB on localhost:27017 and restart the API.",
             )
 
-        if not start and not end and not force_refresh:
+        if not start and not end and not force_refresh and not saved_only:
             return get_saved_disaster_data(
                 search_limit=search_limit,
                 graph_limit=graph_limit,
@@ -328,7 +348,7 @@ def get_disaster_posts(
                 status_code=422,
                 detail="Both start and end query parameters are required.",
             )
-
+        #if naay date range kani gamiton sa bluesky search, if wala gani default is last 24 hours
         if start and end:
             since_dt_utc = parse_date_filter(start)
             until_dt_utc = parse_date_filter(end, end_of_day=True)
@@ -344,7 +364,26 @@ def get_disaster_posts(
 
         since_value = since_dt_utc.isoformat(timespec="seconds").replace("+00:00", "Z")
         until_value = until_dt_utc.isoformat(timespec="seconds").replace("+00:00", "Z")
+        # so if nay date range mo balik dayon ang saved data
+        if saved_only:
+            posts_query ={}
 
+            if start and end:
+                posts_query["created_at"]={
+                    "$gte": since_value,
+                    "$lte": until_value,
+                }
+
+                return get_saved_disaster_data(
+                    posts_query=posts_query,
+                    search_limit=search_limit,
+                    graph_limit=graph_limit,
+
+                    date_filter_applied_since=since_value if start and end else None,
+                    date_filter_applied_until=until_value if start and end else None,
+                )
+
+        #kung dili force retrieval kay reused save data
         if not force_refresh:
             saved_result = get_saved_disaster_data(
                 posts_query={
@@ -379,7 +418,7 @@ def get_disaster_posts(
                     f"BLUESKY_PASSWORD in api/.env. Error: {get_bluesky_auth_error()}"
                 ),
             )
-
+        #prepare rani containers ug counters 
         posts_collection = []
         users_collection = []
         seen_users = set()
@@ -392,10 +431,11 @@ def get_disaster_posts(
         skipped_outside_date_window = 0
         skipped_search_queries = []
         cebu_candidates_checked = 0
-
-        run = new_retrieval_run()
+        #mo create ug retrieval run
+        run = new_retrieval_run()   
         run.log("BUILD_SEARCH_VOCABULARY")
         broad_disaster_terms = sorted({
+             #ang katon dialect disasters with 4 or more characters to avoid false positives in search queries
             term for term in get_dialect_only_disaster_terms() if len(term) >= 4
         })
         cebu_location_terms = sorted(set(get_cebu_location_search_terms()) | set(broad_disaster_terms)
@@ -404,14 +444,16 @@ def get_disaster_posts(
         existing_post_uris = set(posts_col.distinct("_id"))
         skipped_already_saved = 0
 
-        bluesky_since_value = resolve_incremental_since(posts_col, fallback_since=since_value)
-        used_incremental_fetch = bluesky_since_value != since_value
+        # Search the requested date range, regardless of the newest saved post.
+        bluesky_since_value = since_value
+        used_incremental_fetch = False
         run.log("DATE_WINDOW", since=bluesky_since_value, until=until_value,
                 incremental=used_incremental_fetch)
-
+        #loop sa search queries, mo call sa bluesky.py nga search_bluesky_posts function
         for search_query in cebu_location_terms:
             run.query(search_query)
             try:
+                #ge call ang bluesky.py 
                 search_results = search_bluesky_posts(
                     search_query,
                     search_limit,
@@ -427,7 +469,7 @@ def get_disaster_posts(
                     }
                 )
                 continue
-
+            #record
             run.query(search_query, len(search_results))
             for post_view in search_results:
                 post_uri = get_attr(post_view, "uri")
@@ -437,8 +479,9 @@ def get_disaster_posts(
                 if post_uri in existing_post_uris:
                     skipped_already_saved += 1
                     continue
-
+                #if seen na gani before filtering di na balik2on sa other search queries
                 seen_posts.add(post_uri)
+                #extract
                 record = get_attr(post_view, "record")
                 post_text = get_attr(record, "text", "")
 
@@ -450,11 +493,12 @@ def get_disaster_posts(
                 author_handle = get_attr(author, "handle")
                 display_name = get_attr(author, "display_name", author_handle)
 
-                # Validate the requested date window before context API calls.
+                # Validate TIMESTAMP para sa date range
                 created = parse_bluesky_datetime(get_attr(record, "created_at"))
                 if not created or created < since_dt_utc or created > until_dt_utc:
                     skipped_outside_date_window += 1
                     continue
+                #i call nani ang main retrieval logic
                 decision = run.evaluate(post_text, post_id=post_uri,
                                         actor=author_did or author_handle,
                                         available_bio=get_attr(author, "description"),
@@ -513,10 +557,10 @@ def get_disaster_posts(
                     t_collected = collected_dt_local.strftime(
                         "%A, %B %d, %Y, %I:%M:%S %p PHT"
                     )
-
+                    #i remove ra ang 0 
                     time_created_readable_value = t_created.replace(", 0", ", ")
                     time_collected_readable_value = t_collected.replace(", 0", ", ")
-
+                   
                     created_at_value = created_dt_utc.isoformat().replace(
                         "+00:00", "Z"
                     )
@@ -543,6 +587,7 @@ def get_disaster_posts(
                 official_follower_count = 0
                 official_following_count = 0
 
+                #empty place holders
                 if not include_graph:
                     graph_data = {
                         "follower_count": 0,
@@ -558,6 +603,7 @@ def get_disaster_posts(
                             followers_collected=len(graph_data["followers"]),
                             following_collected=len(graph_data["following"]),
                             mutual_connections_collected=len(set(graph_data["followers"]) & set(graph_data["following"])))
+                    #when needed rani
                 else:
                     graph_member_limit = (
                         None
@@ -665,6 +711,7 @@ def get_disaster_posts(
                             database=posts_col.database.name, collection=posts_col.name,
                             saved_at=datetime.now(timezone.utc).isoformat())
                     inserted_posts_count += 1
+                #kung naa na ang unique id ignore ang duplicate key error tas continue ra
                 except pymongo.errors.DuplicateKeyError:
                     pass
 
@@ -736,8 +783,7 @@ def get_disaster_posts(
             status_code=400, detail=f"API Processing Error Trace: {str(e)}"
         )
 
-
-# Study: Receive the retrieval request, run both discovery passes in order, and return their summaries.
+ #lahi nga url sa backend, mo run rani if naay request sa frontend nga mo call ani nga endpoint, para sa cebu posts lang
 @router.get("/ingest/cebu-posts")
 def ingest_cebu_posts(
     start_date: str,
@@ -747,14 +793,12 @@ def ingest_cebu_posts(
 ):
 
     try:
-        # Study: Stop if the connection supplied by clients.py is unavailable.
         if not mongo_connected or db is None:
             raise HTTPException(
                 status_code=503,
                 detail="MongoDB is not connected. Start MongoDB on localhost:27017 and restart the API.",
             )
 
-        # Study: Parse dates for validation while passing the original arguments to retrieval.py below.
         since_dt_utc = parse_date_filter(start_date)
         until_dt_utc = parse_date_filter(end_date, end_of_day=True)
         # Study: Reject a start date later than the end date.
@@ -764,11 +808,9 @@ def ingest_cebu_posts(
                 detail="start_date must be earlier than or equal to end_date.",
             )
 
-        # Study: Ask clients.py to log in when the shared session is unauthenticated.
         if not is_bluesky_authenticated():
             authenticate_bluesky()
 
-        # Study: Stop if the authentication attempt did not establish a Bluesky session.
         if not is_bluesky_authenticated():
             raise HTTPException(
                 status_code=503,
@@ -778,20 +820,16 @@ def ingest_cebu_posts(
                 ),
             )
 
-        # Study: Ask geography.py to prepare Cebu location queries with the requested barangay option.
         location_terms = get_cebu_location_search_terms(include_barangays=include_barangays)
 
-        # Study: Run the location-query pass in retrieval.py and wait for its summary.
         anchored_result = retrieve_and_filter_cebu_disaster_posts(
             start_date, end_date, max_posts=max_posts, location_terms=location_terms
         )
 
-        # Study: Run the disaster-query pass in retrieval.py after the first pass finishes.
         cascade_result = retrieve_and_cascade_filter_disaster_posts(
             start_date, end_date, max_posts=max_posts, include_barangays=include_barangays
         )
 
-        # Study: Combine both pass counters and return their individual summaries.
         return {
             "status": "success",
             "source": "bluesky_dual_condition_filter_plus_cascade",
@@ -806,10 +844,8 @@ def ingest_cebu_posts(
             "anchored_search": anchored_result,
             "cascade_search": cascade_result,
         }
-    # Study: Preserve deliberate HTTP errors for invalid inputs or unavailable services.
     except HTTPException:
         raise
-    # Study: Convert other unhandled failures into a retrieval error response.
     except Exception as e:
         raise HTTPException(
             status_code=400, detail=f"API Processing Error Trace: {str(e)}"

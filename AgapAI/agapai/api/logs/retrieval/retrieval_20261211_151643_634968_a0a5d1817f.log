@@ -1,0 +1,287 @@
+[RETRIEVAL_TRACE] run=a0a5d1817f START_RETRIEVAL {"log_file": "C:\\AgapAII\\AgapAI_Thesis2026-2027\\AgapAI\\agapai\\api\\logs\\retrieval\\retrieval_20261211_151643_634968_a0a5d1817f.log"}
+[RETRIEVAL_TRACE] run=a0a5d1817f BUILD_SEARCH_VOCABULARY {}
+[RETRIEVAL_TRACE] run=a0a5d1817f DATE_WINDOW {"incremental": false, "since": "2026-11-01T00:00:00Z", "until": "2026-12-11T23:59:59Z"}
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Alcantara Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Alcantara Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Alcantara Cebu' candidates_returned=0
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 0, "query": "Alcantara Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Alcoy Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Alcoy Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Alcoy Cebu' candidates_returned=0
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 0, "query": "Alcoy Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Alegria Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Alegria Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Alegria Cebu' candidates_returned=0
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 0, "query": "Alegria Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Aloguinsan Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Aloguinsan Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Aloguinsan Cebu' candidates_returned=0
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 0, "query": "Aloguinsan Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Argao Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Argao Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Argao Cebu' candidates_returned=3
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 3, "query": "Argao Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:2qjij4etp5jrqyelyynq7eoc/app.bsky.feed.post/3n4etto3yvm2g"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:2qjij4etp5jrqyelyynq7eoc/app.bsky.feed.post/3n4etto3yvm2g"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:2qjij4etp5jrqyelyynq7eoc", "author_handle": "bworldph.bsky.social", "post_id": "at://did:plc:2qjij4etp5jrqyelyynq7eoc/app.bsky.feed.post/3n4etto3yvm2g", "reason": "NO_DISASTER_MATCH", "search_query": "Argao Cebu", "text": "PLDT Inc., through its wireless subsidiary Smart Communications, Inc., has activated a new cell site in Argao, Cebu, as part of efforts to expand network coverage in underserved communities. zurl.co/uaw1r", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:2qjij4etp5jrqyelyynq7eoc/app.bsky.feed.post/3n4etto3yvm2g
+Author DID: did:plc:2qjij4etp5jrqyelyynq7eoc
+Author handle: bworldph.bsky.social
+Search query: Argao Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+PLDT Inc., through its wireless subsidiary Smart Communications, Inc., has activated a new cell site in Argao, Cebu, as part of efforts to expand network coverage in underserved communities. zurl.co/uaw1r
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n47vc3ldnk2g"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n47vc3ldnk2g"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:uf47ftrc23tu3xodw2bxda24", "author_handle": "en-ph.pds.netasgard.com", "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n47vc3ldnk2g", "reason": "NO_DISASTER_MATCH", "search_query": "Argao Cebu", "text": "Cebu \u2014 PLDT expands mobile network in Cebu with new cell site in Argao #Cebu #News", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n47vc3ldnk2g
+Author DID: did:plc:uf47ftrc23tu3xodw2bxda24
+Author handle: en-ph.pds.netasgard.com
+Search query: Argao Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Cebu — PLDT expands mobile network in Cebu with new cell site in Argao #Cebu #News
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3mzpnhwge242p"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3mzpnhwge242p"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:qvidzz7dm76lanyikijwp4c4", "author_handle": "themanilatimes.bsky.social", "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3mzpnhwge242p", "reason": "NO_DISASTER_MATCH", "search_query": "Argao Cebu", "text": "MANILA, Philippines \u2014 A 39-year-old American facing seven counts of alleged violations of the Anti-Violence Against Women and Their Children Act was arrested by police in Argao, Cebu, the Philippine National Police (PNP) said.\n\nFull story in the comments.", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Argao Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3mzpnhwge242p
+Author DID: did:plc:qvidzz7dm76lanyikijwp4c4
+Author handle: themanilatimes.bsky.social
+Search query: Argao Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+MANILA, Philippines — A 39-year-old American facing seven counts of alleged violations of the Anti-Violence Against Women and Their Children Act was arrested by police in Argao, Cebu, the Philippine National Police (PNP) said.
+
+Full story in the comments.
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Asturias Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Asturias Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Asturias Cebu' candidates_returned=0
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 0, "query": "Asturias Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Badian Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Badian Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Badian Cebu' candidates_returned=0
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 0, "query": "Badian Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Balamban Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Balamban Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Balamban Cebu' candidates_returned=2
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 2, "query": "Balamban Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n3yznjdcc22g"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n3yznjdcc22g"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:uf47ftrc23tu3xodw2bxda24", "author_handle": "en-ph.pds.netasgard.com", "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n3yznjdcc22g", "reason": "NO_DISASTER_MATCH", "search_query": "Balamban Cebu", "text": "THE Cebu Provincial Government \u2014 cebu province targets accident-prone stretch with new enforcement measures #THECebuProvincialGovernment #News", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Balamban Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n3yznjdcc22g
+Author DID: did:plc:uf47ftrc23tu3xodw2bxda24
+Author handle: en-ph.pds.netasgard.com
+Search query: Balamban Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+THE Cebu Provincial Government — cebu province targets accident-prone stretch with new enforcement measures #THECebuProvincialGovernment #News
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:2vblhszps5ggq7fgn7cogakg/app.bsky.feed.post/3n2ax2x4wlc2c"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:2vblhszps5ggq7fgn7cogakg/app.bsky.feed.post/3n2ax2x4wlc2c"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:2vblhszps5ggq7fgn7cogakg", "author_handle": "sloeginpudding.bsky.social", "post_id": "at://did:plc:2vblhszps5ggq7fgn7cogakg/app.bsky.feed.post/3n2ax2x4wlc2c", "reason": "NO_DISASTER_MATCH", "search_query": "Balamban Cebu", "text": "It still riles me up that I was an expat in Ceb\u00fa for two years and didn\u2019t even venture from rural Balamb\u00e1n for the festivities of Sinulog.", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Balamban Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:2vblhszps5ggq7fgn7cogakg/app.bsky.feed.post/3n2ax2x4wlc2c
+Author DID: did:plc:2vblhszps5ggq7fgn7cogakg
+Author handle: sloeginpudding.bsky.social
+Search query: Balamban Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+It still riles me up that I was an expat in Cebú for two years and didn’t even venture from rural Balambán for the festivities of Sinulog.
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Bantayan Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Bantayan Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Bantayan Cebu' candidates_returned=4
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 4, "query": "Bantayan Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:2qchxr4iaa4k7qbid2dz6hwm/app.bsky.feed.post/3n3n67tjmz22b"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:2qchxr4iaa4k7qbid2dz6hwm/app.bsky.feed.post/3n3n67tjmz22b"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:2qchxr4iaa4k7qbid2dz6hwm", "author_handle": "travelermike.bsky.social", "post_id": "at://did:plc:2qchxr4iaa4k7qbid2dz6hwm/app.bsky.feed.post/3n3n67tjmz22b", "reason": "NO_DISASTER_MATCH", "search_query": "Bantayan Cebu", "text": "Congrats on hitting 5k!  Thanks for doing this.\n\nHi, My name is Mike.  Ink and graphite artist.\nInspiration comes from mother nature, and travels on the far side of the world.\nInk on paper.  \nPrints for sale, link in my bio.\n#inkonpaper #handdrawn #artshare #sketchbook #art", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Bantayan Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:2qchxr4iaa4k7qbid2dz6hwm/app.bsky.feed.post/3n3n67tjmz22b
+Author DID: did:plc:2qchxr4iaa4k7qbid2dz6hwm
+Author handle: travelermike.bsky.social
+Search query: Bantayan Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Congrats on hitting 5k!  Thanks for doing this.
+
+Hi, My name is Mike.  Ink and graphite artist.
+Inspiration comes from mother nature, and travels on the far side of the world.
+Ink on paper.  
+Prints for sale, link in my bio.
+#inkonpaper #handdrawn #artshare #sketchbook #art
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:2qchxr4iaa4k7qbid2dz6hwm/app.bsky.feed.post/3n3iafnjm3k2k"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:2qchxr4iaa4k7qbid2dz6hwm/app.bsky.feed.post/3n3iafnjm3k2k"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:2qchxr4iaa4k7qbid2dz6hwm", "author_handle": "travelermike.bsky.social", "post_id": "at://did:plc:2qchxr4iaa4k7qbid2dz6hwm/app.bsky.feed.post/3n3iafnjm3k2k", "reason": "NO_DISASTER_MATCH", "search_query": "Bantayan Cebu", "text": "Thanks for doing this Tisha!\n\nHi, My name is Mike I draw in ink and graphite.  Currently inspired by travel. Drawn by hand, I am not a robot.\n\nCheck out my website, prints are available for those looking for unique ink drawings.\n\nwww.mikeharrisillustration.com", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Bantayan Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:2qchxr4iaa4k7qbid2dz6hwm/app.bsky.feed.post/3n3iafnjm3k2k
+Author DID: did:plc:2qchxr4iaa4k7qbid2dz6hwm
+Author handle: travelermike.bsky.social
+Search query: Bantayan Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Thanks for doing this Tisha!
+
+Hi, My name is Mike I draw in ink and graphite.  Currently inspired by travel. Drawn by hand, I am not a robot.
+
+Check out my website, prints are available for those looking for unique ink drawings.
+
+www.mikeharrisillustration.com
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:4huq6n4rzjpdjov5dmjt4eoa/app.bsky.feed.post/3n2kfqprolf2x"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": true, "matches": {"earthquake": ["quake"]}, "post_id": "at://did:plc:4huq6n4rzjpdjov5dmjt4eoa/app.bsky.feed.post/3n2kfqprolf2x"}
+[RETRIEVAL_TRACE] run=a0a5d1817f LOCATION_CHECK {"explicit_cebu": true, "locations": ["bantayan", "cebu", "central"], "post_id": "at://did:plc:4huq6n4rzjpdjov5dmjt4eoa/app.bsky.feed.post/3n2kfqprolf2x", "source": "CEBU_GAZETTEER"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:4huq6n4rzjpdjov5dmjt4eoa", "author_handle": "philippines.earthquakes.live", "post_id": "at://did:plc:4huq6n4rzjpdjov5dmjt4eoa/app.bsky.feed.post/3n2kfqprolf2x", "reason": "CONFLICTING_LOCATION", "search_query": "Bantayan Cebu", "text": "#Philippines #quake M3.3 | 30 km N of Bantayan, Province of Cebu, Central Visayas, Philippines | 15m ago | Nov 18, 2026 09:13 am (Manila time)\nDid you feel it? Submit a report!\n#weak #M2+ #M3+ #Philippines #Central_Visayas", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Bantayan Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:4huq6n4rzjpdjov5dmjt4eoa/app.bsky.feed.post/3n2kfqprolf2x
+Author DID: did:plc:4huq6n4rzjpdjov5dmjt4eoa
+Author handle: philippines.earthquakes.live
+Search query: Bantayan Cebu
+Decision reason: The post mentions a conflicting location outside Cebu.
+Cebu verification method: Not verified
+Full post text:
+#Philippines #quake M3.3 | 30 km N of Bantayan, Province of Cebu, Central Visayas, Philippines | 15m ago | Nov 18, 2026 09:13 am (Manila time)
+Did you feel it? Submit a report!
+#weak #M2+ #M3+ #Philippines #Central_Visayas
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:wu35ez52oqgjl65hw6ayjrqq/app.bsky.feed.post/3n26q5uxav326"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:wu35ez52oqgjl65hw6ayjrqq/app.bsky.feed.post/3n26q5uxav326"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:wu35ez52oqgjl65hw6ayjrqq", "author_handle": "donquijotel.com", "post_id": "at://did:plc:wu35ez52oqgjl65hw6ayjrqq/app.bsky.feed.post/3n26q5uxav326", "reason": "NO_DISASTER_MATCH", "search_query": "Bantayan Cebu", "text": "Where to Stay in Cebu (2026): Mactan vs Cebu City vs Moalboal vs the Islands\n\nWhere to stay in Cebu: Mactan Island, Cebu City, Moalboal, Malapascua and Bantayan compared for resorts, diving, food and families, with airport transfers, seasons and sample plans.\n\n#WhereToStay", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Bantayan Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:wu35ez52oqgjl65hw6ayjrqq/app.bsky.feed.post/3n26q5uxav326
+Author DID: did:plc:wu35ez52oqgjl65hw6ayjrqq
+Author handle: donquijotel.com
+Search query: Bantayan Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Where to Stay in Cebu (2026): Mactan vs Cebu City vs Moalboal vs the Islands
+
+Where to stay in Cebu: Mactan Island, Cebu City, Moalboal, Malapascua and Bantayan compared for resorts, diving, food and families, with airport transfers, seasons and sample plans.
+
+#WhereToStay
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Barili Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Barili Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Barili Cebu' candidates_returned=2
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 2, "query": "Barili Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n4bk6jsg7c2g"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n4bk6jsg7c2g"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:uf47ftrc23tu3xodw2bxda24", "author_handle": "en-ph.pds.netasgard.com", "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n4bk6jsg7c2g", "reason": "NO_DISASTER_MATCH", "search_query": "Barili Cebu", "text": "Barili \u2014 Poultry farm in Cebu upgrades facilities to meet environmental standards #Barili #News", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Barili Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n4bk6jsg7c2g
+Author DID: did:plc:uf47ftrc23tu3xodw2bxda24
+Author handle: en-ph.pds.netasgard.com
+Search query: Barili Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Barili — Poultry farm in Cebu upgrades facilities to meet environmental standards #Barili #News
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n3eicrvook24"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n3eicrvook24"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:uf47ftrc23tu3xodw2bxda24", "author_handle": "en-ph.pds.netasgard.com", "post_id": "at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n3eicrvook24", "reason": "NO_DISASTER_MATCH", "search_query": "Barili Cebu", "text": "Barili \u2014 Cebu province plans to use treatment plants to refill water trucks as El Ni\u00f1o worsens #Government #ElNi\u00f1o #Barili #News", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Barili Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:uf47ftrc23tu3xodw2bxda24/app.bsky.feed.post/3n3eicrvook24
+Author DID: did:plc:uf47ftrc23tu3xodw2bxda24
+Author handle: en-ph.pds.netasgard.com
+Search query: Barili Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Barili — Cebu province plans to use treatment plants to refill water trucks as El Niño worsens #Government #ElNiño #Barili #News
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Bogo Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Bogo Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z
+[RETRIEVAL_TRACE] SEARCH_RESULTS query='Bogo Cebu' candidates_returned=3
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": 3, "query": "Bogo Cebu"}
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:iec3rtfoosjzwc3hjldepkba/app.bsky.feed.post/3n3mieb3m4k2v"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:iec3rtfoosjzwc3hjldepkba/app.bsky.feed.post/3n3mieb3m4k2v"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:iec3rtfoosjzwc3hjldepkba", "author_handle": "bansot.bsky.social", "post_id": "at://did:plc:iec3rtfoosjzwc3hjldepkba/app.bsky.feed.post/3n3mieb3m4k2v", "reason": "NO_DISASTER_MATCH", "search_query": "Bogo Cebu", "text": "Bogo City, Cebu Province \ud83d\ude12", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Bogo Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:iec3rtfoosjzwc3hjldepkba/app.bsky.feed.post/3n3mieb3m4k2v
+Author DID: did:plc:iec3rtfoosjzwc3hjldepkba
+Author handle: bansot.bsky.social
+Search query: Bogo Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+Bogo City, Cebu Province 😒
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2vijdidkw2t"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": true, "matches": {"earthquake": ["earthquake"]}, "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2vijdidkw2t"}
+[RETRIEVAL_TRACE] run=a0a5d1817f LOCATION_CHECK {"explicit_cebu": true, "locations": ["bogo", "cebu", "san remigio"], "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2vijdidkw2t", "source": "CEBU_GAZETTEER"}
+[RETRIEVAL_TRACE] run=a0a5d1817f SEMANTIC_CHECK_START {"post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2vijdidkw2t"}
+[RETRIEVAL_TRACE] run=a0a5d1817f ERROR {"error": "RuntimeError", "failed_stage": "SEMANTIC_CHECK", "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2vijdidkw2t"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:qvidzz7dm76lanyikijwp4c4", "author_handle": "themanilatimes.bsky.social", "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2vijdidkw2t", "reason": "MODEL_CHECK_FAILED", "search_query": "Bogo Cebu", "text": "MANILA, Philippines \u2014 The Philippine Red Cross (PRC) on Sunday said that it turned over \u20b156.1 million worth of shelter and livelihood aid to residents of Bogo and San Remigio in Cebu affected by typhoons and an earthquake.\n\nRead more: https://mrf.lu/2BzWL", "verification": "EXPLICIT_CEBU"}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Bogo Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2vijdidkw2t
+Author DID: did:plc:qvidzz7dm76lanyikijwp4c4
+Author handle: themanilatimes.bsky.social
+Search query: Bogo Cebu
+Decision reason: The model relevance check failed; the post was not accepted.
+Cebu verification method: Explicit Cebu mention in the post
+Full post text:
+MANILA, Philippines — The Philippine Red Cross (PRC) on Sunday said that it turned over ₱56.1 million worth of shelter and livelihood aid to residents of Bogo and San Remigio in Cebu affected by typhoons and an earthquake.
+
+Read more: https://mrf.lu/2BzWL
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f CANDIDATE_FOUND {"post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2onzynjzh2j"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DISASTER_CHECK {"matched": false, "matches": {}, "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2onzynjzh2j"}
+[RETRIEVAL_TRACE] run=a0a5d1817f DECISION=REJECT {"author_did": "did:plc:qvidzz7dm76lanyikijwp4c4", "author_handle": "themanilatimes.bsky.social", "post_id": "at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2onzynjzh2j", "reason": "NO_DISASTER_MATCH", "search_query": "Bogo Cebu", "text": "CEBU CITY \u2014 Bogo City in northern Cebu is setting its sights on hosting major athletic competitions as it develops its own 400-meter rubberized track oval.\n\nRead more: https://mrf.lu/2MDQ4", "verification": null}
+[RETRIEVAL POST] run=a0a5d1817f
+Search query: Bogo Cebu
+Status: DECLINED
+Post ID or URI: at://did:plc:qvidzz7dm76lanyikijwp4c4/app.bsky.feed.post/3n2onzynjzh2j
+Author DID: did:plc:qvidzz7dm76lanyikijwp4c4
+Author handle: themanilatimes.bsky.social
+Search query: Bogo Cebu
+Decision reason: No supported disaster keywords matched.
+Cebu verification method: Not verified
+Full post text:
+CEBU CITY — Bogo City in northern Cebu is setting its sights on hosting major athletic competitions as it develops its own 400-meter rubberized track oval.
+
+Read more: https://mrf.lu/2MDQ4
+[END RETRIEVAL POST]
+[RETRIEVAL_TRACE] run=a0a5d1817f SEARCH_QUERY {"candidates_returned": null, "query": "Boljoon Cebu"}
+[RETRIEVAL_TRACE] SEARCH_QUERY query='Boljoon Cebu' since=2026-11-01T00:00:00Z until=2026-12-11T23:59:59Z

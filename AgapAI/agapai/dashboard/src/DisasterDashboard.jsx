@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_FILTERS, DISASTER_OPTIONS, ROLE_OPTIONS,
-  matchesHandle, normalizeHandle, postMatches,
+  matchesHandle, postMatches,
 } from "./filters";
 import NERTableContent from "./NERTableView";
 import NERMapContent from "./NERMapView";
@@ -94,6 +94,7 @@ function sortByNewestDate(rows, dateKey) {
   });
 }
 
+
 export default function DisasterDashboard() {
   const [view, setView] = useState("table");
   const [highlightedPostIds, setHighlightedPostIds] = useState(null);
@@ -109,6 +110,7 @@ export default function DisasterDashboard() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [loadMessage, setLoadMessage] = useState("");
+  const [createdAt, setCreatedAt] = useState("");
   const [nerData, setNerData] = useState({ rows: [], events: [] });
   const [nerError, setNerError] = useState("");
   const [disasterType, setDisasterType] = useState(DEFAULT_FILTERS.disasterType);
@@ -137,13 +139,15 @@ export default function DisasterDashboard() {
 
   const filteredPosts = useMemo(() => posts.filter((post) => postMatches(post, filters)), [posts, filters]);
   const filteredUsers = useMemo(() => {
-    const narrowed = disasterType !== "all" || roleFilter !== "all";
-    const authors = narrowed ? new Set(filteredPosts.map((post) => normalizeHandle(post.author_handle))) : null;
-    return users.filter((user) => (
-      matchesHandle(user.handle, authorHandleQuery)
-      && (!authors || authors.has(normalizeHandle(user.handle)))
-    ));
-  }, [users, filteredPosts, disasterType, roleFilter, authorHandleQuery]);
+    const authors = new Set(filteredPosts.map((post) => post.author_did).filter(Boolean));
+    const seen = new Set();
+    return users.filter((user) => {
+      const did = user._id;
+      if (!authors.has(did) || seen.has(did) || !matchesHandle(user.handle, authorHandleQuery)) return false;
+      seen.add(did);
+      return true;
+    });
+  }, [users, filteredPosts, disasterType, roleFilter, authorHandleQuery]);  
 
   const columns = activeCollection === "posts" ? POST_COLUMNS : USER_COLUMNS;
 
@@ -192,6 +196,36 @@ export default function DisasterDashboard() {
     }
   }
 
+  async function loadStoredData(start, end, signal) {
+    const params = new URLSearchParams({
+      saved_only: "true",
+      search_limit: "-1",
+      graph_limit: "10",
+      include_graph: "false"
+    });
+
+    if (start && end){
+      params.set("start", start);
+      params.set("end", end);
+    }
+
+    const response = await fetch(`${API_ENDPOINT}?${params.toString()}`, {
+      signal}
+    );
+
+    const data = await response.json();
+    if (!response.ok)throw new Error(data.detail || "Failed to load saved data");
+
+  
+    signal.throwIfAborted();
+    
+    return {
+      posts: sortByNewestDate(data.posts_collection || [], "created_at"),
+      users: sortByNewestDate(data.users_collection || [], "fetched_at"),
+    }
+  };
+  
+
   async function fetchData() {
     if ((fromDate && !toDate) || (!fromDate && toDate)) {
       setError("Select both From and To dates, or leave both empty.");
@@ -201,23 +235,33 @@ export default function DisasterDashboard() {
       setError("From date must be earlier than or equal to To date.");
       return;
     }
-
+    
     setLoading(true);
     setError("");
-    setLoadMessage("Please wait. Collecting data from Bluesky.");
+    setLoadMessage("Loading saved posts");
     const abortController = new AbortController();
     abortControllerRef.current = abortController;
 
     try {
+      // load sa saved data ug show sa dashboard
+      const stored = await loadStoredData(fromDate, toDate, abortController.signal);
+      setPosts(stored.posts);
+      setUsers(stored.users);
+
+      setCurrentPage(1);
+      setLoadMessage("Checking bluesky for new posts");
+
       const params = new URLSearchParams();
       if (fromDate && toDate) {
         params.set("start", fromDate);
         params.set("end", toDate);
       }
+      //mangayo sa backend para mo search sa bluesky
       params.set("force_refresh", "true");
       params.set("include_graph", "true");
       params.set("search_limit", String(LIVE_SEARCH_LIMIT));
-
+      
+      
       const response = await fetch(`${API_ENDPOINT}?${params.toString()}`, {
         signal: abortController.signal,
       });
@@ -225,25 +269,10 @@ export default function DisasterDashboard() {
       if (!response.ok) throw new Error(data.detail || `Request failed with status ${response.status}`);
       if (abortController.signal.aborted) return;
 
-      const savedParams = new URLSearchParams();
-      if (fromDate && toDate) {
-        savedParams.set("start", fromDate);
-        savedParams.set("end", toDate);
-      }
-      savedParams.set("include_graph", "false");
-      savedParams.set("search_limit", "-1");
+      const refreshed = await loadStoredData(fromDate, toDate, abortController.signal);
+      const nextPosts = refreshed.posts;
+      const nextUsers = refreshed.users;
 
-      const savedResponse = await fetch(`${API_ENDPOINT}?${savedParams.toString()}`, {
-        signal: abortController.signal,
-      });
-      const savedData = await savedResponse.json();
-      if (!savedResponse.ok) {
-        throw new Error(savedData.detail || `Request failed with status ${savedResponse.status}`);
-      }
-      if (abortController.signal.aborted) return;
-
-      const nextPosts = sortByNewestDate(savedData.posts_collection || [], "created_at");
-      const nextUsers = sortByNewestDate(savedData.users_collection || [], "fetched_at");
       setPosts(nextPosts);
       setClassifierRows([]);
       setUsers(nextUsers);
@@ -406,6 +435,12 @@ export default function DisasterDashboard() {
         />
       </section>
 
+      <label className="LatestPostCreatedAt">
+        Latest Post Created At:
+        {posts[0]?.time_created_readable || "None"}
+
+      </label>
+     
       {error && <div className="status error">{error}</div>}
       {nerError && <div className="status error">{nerError}</div>}
       {loading && (
@@ -505,6 +540,7 @@ export default function DisasterDashboard() {
         />
       </div>
       <div style={{ display: view === "sna" ? "block" : "none" }}>
+        "mao ni mo pass sa post didto sa SNA dasboard"
         <SnaDashboard posts={filteredPosts} />
       </div>
     </main>
